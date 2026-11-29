@@ -1,7 +1,6 @@
 // Shared data for Melbourne 12/21–12/29 Travel Dashboard & Full-Screen OpenStreetMap
 window.MELBOURNE_DATA = {
   CBD_CENTER: [-37.8183, 144.9671], // Flinders St Station / Federation Square
-  SYDNEY_CENTER: [-33.8700, 151.2012], // Sydney Darling Harbour / Cockle Bay & King St Wharf
   STAYS: [
     {
       id: 'stay-atlantis',
@@ -819,96 +818,87 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/27'
     },
 
-    // --- SYDNEY: DARLING HARBOUR ---
+    // --- DOCKLANDS (濱海港區：景點、餐廳、咖啡廳) ---
     {
-      id: 'syd-ev-fireworks', city: 'sydney', cat: 'event', name: '達令港免費煙火秀（Darling Harbour Fireworks）',
-      zone: '雪梨達令港', distCBD: 0.3, distStay: 0.3, lat: -33.8725, lng: 151.1995,
-      dates: '每週六 21:00 ＆ 12/31 跨年夜（免費觀賞）', price: '免費',
-      transport: 'Cockle Bay 水面／Pyrmont Bridge 與港灣步道皆可欣賞',
-      desc: '達令港最經典的免費海上煙火！平時週六晚間 9 點施放，12/31 跨年夜更是雪梨超熱門官方煙火區之一（跨年夜人潮多建議提早進場卡位）。',
-      tags: ['雪梨', '免費煙火', '跨年必看'],
-      suggestedDay: '12/29'
+      id: 'si-docklands-walk', cat: 'sight', name: 'NewQuay & Victoria Harbour 濱海港區步道（Docklands）',
+      zone: 'Docklands', distCBD: 2.3, distStay: 1.6, lat: -37.8152, lng: 144.9410,
+      dates: '24 小時開放（Free Tram Zone 免費電車直達）', price: '免費',
+      transport: 'Tram 35 / 70 / 86 免費搭至 NewQuay 或 Harbour Esplanade',
+      desc: '墨爾本最摩登的遊艇港灣散步道！沿著水岸欣賞現代建築、公共藝術雕塑與開闊海港夕陽，全程在免費電車區內，離你第一晚飯店與南墨爾本住宿都很近。',
+      tags: ['Docklands', '免費海港散步', 'Free Tram'],
+      suggestedDay: '12/21'
     },
     {
-      id: 'syd-si-barangaroo', city: 'sydney', cat: 'sight', name: 'Barangaroo Reserve 巴蘭加魯海濱公園',
-      zone: '雪梨達令港', distCBD: 1.4, distStay: 1.4, lat: -33.8576, lng: 151.2016,
-      dates: '24 小時開放', price: '免費',
-      transport: '從 King Street Wharf 沿水岸往北步行約 10 分鐘',
-      desc: '由巨型砂岩階梯打造的現代海濱保護區，視野開闊且能免費遠眺雪梨港灣大橋！夏日午後吹海風、散步與拍夕陽超舒服。',
-      tags: ['雪梨', '免費海景', '港灣大橋遠景'],
-      suggestedDay: '12/29'
+      id: 'si-docklands-lib', cat: 'sight', name: 'Library at The Dock（Docklands 海景木造圖書館）',
+      zone: 'Docklands', distCBD: 2.1, distStay: 0.9, lat: -37.8214, lng: 144.9437,
+      dates: '每日白天開放（免費入內，12/25–26 休）', price: '免費',
+      transport: '107 Victoria Harbour Promenade（Tram 11 / 48 直達，離你住宿僅 0.9km！）',
+      desc: '獲獎無數的三層樓再生木造海景圖書館！大片落地窗直面 Victoria Harbour 遊艇碼頭，走累了免費進來吹冷氣、看海景放空超享受。',
+      tags: ['Docklands', '海景建築', '離住宿超近'],
+      suggestedDay: '12/28'
     },
     {
-      id: 'syd-si-aquarium', city: 'sydney', cat: 'sight', name: 'SEA LIFE 雪梨水族館 & WILD LIFE 雪梨野生動物園',
-      zone: '雪梨達令港', distCBD: 0.1, distStay: 0.1, lat: -33.8696, lng: 151.2022,
-      dates: '每日 10:00–17:00（建議線上買聯票較划算）', price: '單館約 A$45 起（雙館聯票更省）',
-      transport: '1–5 Wheat Rd, Darling Harbour（Cockle Bay 與 King St Wharf 交界）',
-      desc: '就在達令港同一排水岸步道上！SEA LIFE 主打壯觀海底玻璃隧道看鯊魚與儒艮，隔壁 WILD LIFE 則可室內吹冷氣近距離看無尾熊與袋鼠。',
-      tags: ['雪梨', '室內避暑', '水族館＆動物園'],
-      suggestedDay: '12/29'
+      id: 'si-district-docklands', cat: 'sight', name: 'The District Docklands（ArtVo 3D 美術館＆露天商場）',
+      zone: 'Docklands', distCBD: 2.6, distStay: 1.8, lat: -37.8135, lng: 144.9375,
+      dates: '每日 10:00–18:00（部分餐飲開至晚間，12/25 休）', price: '商場免費（ArtVo 約 A$30）',
+      transport: '440 Docklands Dr（Tram 35 / 70 / 86 免費直達終點站）',
+      desc: 'Docklands 最大的露天休閒商場！裡面有超好拍的 ArtVo 3D 錯覺藝術館、復古遊樂場 Archie Brothers，旁邊還有室內滑冰場 O’Brien Icehouse。',
+      tags: ['Docklands', '室內雨備', 'Free Tram'],
+      suggestedDay: '12/26'
     },
     {
-      id: 'syd-si-coles-worldsq', city: 'sydney', cat: 'sight', name: 'Coles World Square（雪梨市中心大型超市）',
-      zone: '雪梨達令港', distCBD: 0.9, distStay: 0.9, lat: -33.8769, lng: 151.2066,
-      dates: '每日 06:00–00:00（營業到午夜！）', price: '超市採買',
-      transport: '644 George St（從達令港／唐人街步行約 6 分鐘）',
-      desc: '雪梨市中心營業時間超長的 Coles 大型超市！跨年夜前買水、零食、野餐食物或回國伴手禮都非常方便。',
-      tags: ['雪梨', 'Coles超市', '開到午夜'],
-      suggestedDay: '12/29'
+      id: 'si-marvel', cat: 'sight', name: 'Harbour Esplanade & Marvel Stadium（港灣藝術＆巨蛋）',
+      zone: 'Docklands', distCBD: 1.7, distStay: 1.5, lat: -37.8165, lng: 144.9475,
+      dates: '24 小時開放外觀與步道', price: '免費散步',
+      transport: 'Southern Cross 車站天橋步行 3 分鐘（近 Atlantis 飯店）',
+      desc: '緊鄰南十字星車站的濱海大道！除了壯觀的 Marvel Stadium 巨蛋外觀，步道上還有著名超現實雕塑「樹上的牛 Cow Up a Tree」與大片港灣視野。',
+      tags: ['Docklands', '公共藝術', '近南十字星'],
+      suggestedDay: '12/21'
     },
     {
-      id: 'syd-si-coles-wynyard', city: 'sydney', cat: 'sight', name: 'Coles Wynyard（King St Wharf 旁超市）',
-      zone: '雪梨達令港', distCBD: 0.6, distStay: 0.6, lat: -33.8662, lng: 151.2063,
-      dates: '每日 06:00–22:00', price: '超市採買',
-      transport: '301 George St（從 King Street Wharf 步行約 5 分鐘）',
-      desc: '離達令港北側 King Street Wharf 與 Barangaroo 最近的 Coles 超市，散步順路補給飲料與日常用品超方便。',
-      tags: ['雪梨', 'Coles超市', 'King St Wharf旁'],
-      suggestedDay: '12/29'
+      id: 'di-saluministi', cat: 'dining', name: 'Saluministi（Docklands 傳奇義式帕尼尼＆咖啡）',
+      zone: 'Docklands', distCBD: 1.9, distStay: 1.3, lat: -37.8184, lng: 144.9455,
+      dates: '週一至週五 07:00–15:00（建議先查聖誕週營業日）', price: 'A$12–20', budget: 'cafe', xmasOpen: false,
+      transport: '892 Bourke St, Docklands（Tram 11 / 48）',
+      desc: 'Docklands 口碑第一的義式街頭美食咖啡館！必點現切脆皮烤乳豬帕尼尼（Porchetta Panino）、義式爆漿甜甜圈配香濃義式濃縮。',
+      tags: ['Docklands', '咖啡烘焙', '≤A$20'],
+      suggestedDay: '12/22'
     },
     {
-      id: 'syd-di-nicks', city: 'sydney', cat: 'dining', name: "Nick's Seafood Restaurant（Cockle Bay 招牌海鮮）",
-      zone: '雪梨達令港', distCBD: 0.2, distStay: 0.2, lat: -33.8719, lng: 151.2019,
-      dates: '每日午餐／晚餐（建議提前訂位）', price: 'A$45–85', budget: 'mid', xmasOpen: false,
-      transport: 'The Promenade, Cockle Bay Wharf',
-      desc: 'Cockle Bay Wharf 最具代表性的水岸海鮮地標！擁有緊貼港灣的大露台座位，招牌現開雪梨岩蠔、烤龍蝦與豪華海鮮塔非常適合慶祝聚餐。',
-      tags: ['雪梨', 'Cockle Bay', '水岸海鮮'],
-      suggestedDay: '12/29'
+      id: 'di-codeblack-dock', cat: 'dining', name: 'Code Black Coffee（Docklands 精品烘豆咖啡館）',
+      zone: 'Docklands', distCBD: 1.6, distStay: 1.2, lat: -37.8205, lng: 144.9488,
+      dates: '平日早晨至下午（12/25 休）', price: 'A$5–18', budget: 'cafe', xmasOpen: false,
+      transport: '727 Collins St, Docklands（近 Victoria Harbour）',
+      desc: '墨爾本指標性精品烘豆品牌 Code Black 的 Docklands 時尚分店！空間簡約有型，單品手沖與 Flat White 水準極高，散步順喝超棒。',
+      tags: ['Docklands', '咖啡烘焙', '≤A$20'],
+      suggestedDay: '12/22'
     },
     {
-      id: 'syd-di-cafedelmar', city: 'sydney', cat: 'dining', name: 'Café del Mar（Cockle Bay 地中海景觀餐酒館）',
-      zone: '雪梨達令港', distCBD: 0.3, distStay: 0.3, lat: -33.8723, lng: 151.2022,
-      dates: '每日午餐／晚餐／夕陽調酒', price: 'A$35–65', budget: 'mid', xmasOpen: false,
-      transport: 'Rooftop Terrace, Cockle Bay Wharf',
-      desc: '走西班牙 Ibiza 度假風的高空水岸露台餐廳！俯瞰整個達令港夕陽與夜景，供應地中海分享餐、干貝與特調雞尾酒，氣氛一流。',
-      tags: ['雪梨', 'Cockle Bay', '夕陽露台'],
-      suggestedDay: '12/29'
+      id: 'di-berth', cat: 'dining', name: 'Berth（Docklands NewQuay 全景海港餐廳）',
+      zone: 'Docklands', distCBD: 2.3, distStay: 1.6, lat: -37.8147, lng: 144.9414,
+      dates: '每日午餐／晚餐（建議預約窗邊位）', price: 'A$28–50', budget: 'mid', xmasOpen: false,
+      transport: '45 NewQuay Promenade, Docklands（Free Tram Zone）',
+      desc: 'NewQuay 水岸人氣景觀餐廳！挑高落地窗直眺遊艇碼頭與 CBD 天際線，主打地中海與現代澳式料理，海鮮燉飯與牛排份量實在。',
+      tags: ['Docklands', 'A$20-50', '海港景觀'],
+      suggestedDay: '12/21'
     },
     {
-      id: 'syd-di-malaya', city: 'sydney', cat: 'dining', name: 'The Malaya（King Street Wharf 傳奇馬來西亞料理）',
-      zone: '雪梨達令港', distCBD: 0.4, distStay: 0.4, lat: -33.8669, lng: 151.2018,
-      dates: '每日午餐／晚餐', price: 'A$28–50', budget: 'mid', xmasOpen: false,
-      transport: '39 Lime St, King Street Wharf',
-      desc: '開業數十年的雪梨傳奇東南亞名店！位在 King Street Wharf 水岸，必點濃郁海鮮叻沙（Laksa）、仁當牛肉與香辣螃蟹，午餐氣氛超棒。',
-      tags: ['雪梨', 'King St Wharf', '人氣名店'],
-      suggestedDay: '12/29'
+      id: 'di-cargo', cat: 'dining', name: 'Cargo（NewQuay 港畔啤酒花園＆窯烤披薩）',
+      zone: 'Docklands', distCBD: 2.4, distStay: 1.6, lat: -37.8146, lng: 144.9403,
+      dates: '每日午餐／晚餐', price: 'A$22–40', budget: 'mid', xmasOpen: false,
+      transport: '55A NewQuay Promenade, Docklands（Berth 隔壁）',
+      desc: '輕鬆熱鬧的水岸露天餐酒館！坐在港邊木棧露台吃現烤薄皮披薩、漢堡、炸花枝配冰涼啤酒，夏日傍晚吹海風非常愜意。',
+      tags: ['Docklands', 'A$20-50', '水岸露天'],
+      suggestedDay: '12/21'
     },
     {
-      id: 'syd-di-casa', city: 'sydney', cat: 'dining', name: 'Casa Ristorante Italiano（King Street Wharf 窯烤義式）',
-      zone: '雪梨達令港', distCBD: 0.3, distStay: 0.3, lat: -33.8676, lng: 151.2018,
-      dates: '每日午餐／晚餐', price: 'A$26–45', budget: 'mid', xmasOpen: false,
-      transport: '42–48 The Promenade, King Street Wharf',
-      desc: 'King Street Wharf 中段的人氣拿坡里義式餐廳，現場柴燒窯烤披薩與手工義大利麵份量實在，戶外座位看港景吃午晚餐很放鬆。',
-      tags: ['雪梨', 'King St Wharf', '窯烤披薩'],
-      suggestedDay: '12/29'
-    },
-    {
-      id: 'syd-di-georges', city: 'sydney', cat: 'dining', name: 'Georges Mediterranean（King Street Wharf 水岸咖啡早午餐）',
-      zone: '雪梨達令港', distCBD: 0.3, distStay: 0.3, lat: -33.8673, lng: 151.2018,
-      dates: '週末 08:00 起早午餐 · 每日午餐／晚餐', price: 'A$16–38', budget: 'cafe', xmasOpen: false,
-      transport: 'The Promenade, King Street Wharf',
-      desc: '想在達令港邊喝咖啡吃早午餐的好選擇！提供香濃希臘咖啡、班尼迪克蛋、鬆餅與地中海輕食，早晨人潮還沒湧入時看海景最愜意。',
-      tags: ['雪梨', 'King St Wharf', '咖啡早午餐'],
-      suggestedDay: '12/29'
+      id: 'di-urbanalley', cat: 'dining', name: 'Urban Alley Brewery（Docklands 精釀啤酒餐廳）',
+      zone: 'Docklands', distCBD: 2.6, distStay: 1.8, lat: -37.8133, lng: 144.9380,
+      dates: '每日 12:00 至晚間', price: 'A$24–42', budget: 'mid', xmasOpen: false,
+      transport: 'The District Docklands 內（Star Crescent）',
+      desc: '墨爾本在地精釀啤酒廠直營的大型工業風餐廳，現拉多款自家精釀啤酒（有試飲組 Tasting Paddle）配美式肋排、炸雞與漢堡超爽快！',
+      tags: ['Docklands', 'A$20-50', '精釀啤酒'],
+      suggestedDay: '12/26'
     }
   ],
   DAYS: [
