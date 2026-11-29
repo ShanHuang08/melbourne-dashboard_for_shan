@@ -40,6 +40,24 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/21'
     },
     {
+      id: 'ev-crownshow', cat: 'event', name: 'Crown 聖誕河上水秀（Christmas River Show）',
+      zone: 'South Melbourne & Southbank', distCBD: 0.8, distStay: 1.8, lat: -37.8225, lng: 144.9592,
+      dates: '12/04 – 12/25（每晚 21:00–23:00，免費！）', price: '免費',
+      transport: 'Southbank Promenade（Crown 外側雅拉河畔，Queens Bridge 與 Kings Bridge 間）',
+      desc: '入夜後雅拉河畔最熱鬧的免費視覺饗宴！結合噴泉水柱、雷射光影投射與經典聖誕音樂。因南半球夏天約 20:45 才天黑，21:00 來看剛剛好，且離你住宿超近！',
+      tags: ['12/25截止', '免費水舞雷射', '離住宿超近'],
+      suggestedDay: '12/23'
+    },
+    {
+      id: 'ev-fedcinema', cat: 'event', name: 'Fed Square 免費戶外聖誕電影院',
+      zone: 'CBD', distCBD: 0.2, distStay: 2.8, lat: -37.8179, lng: 144.9687,
+      dates: '12/19 – 12/25（每日 17:00–19:00，免費！）', price: '免費',
+      transport: 'Federation Square 主廣場大螢幕',
+      desc: '聯邦廣場傍晚限定的免費露天聖誕電影，現場提供躺椅（也可自備野餐墊）。看完電影剛好接天黑後的 17.5m 巨型聖誕樹點燈秀！',
+      tags: ['12/25截止', '免費電影', '傍晚順遊'],
+      suggestedDay: '12/21'
+    },
+    {
       id: 'ev-carnival', cat: 'event', name: 'Christmas Carnival 聖誕嘉年華（Birrarung Marr）',
       zone: 'CBD', distCBD: 0.5, distStay: 3.1, lat: -37.8184, lng: 144.9728,
       dates: '12/11 – 12/24（平安夜最後一天！）', price: '免費入場（遊樂設施另計）',
@@ -671,7 +689,7 @@ window.MELBOURNE_DATA = {
       ],
       recs: [
         { id: 'si-yarracruise', note: '已標記於地圖！點此可直接查看 2 號泊位位置並開啟路線導航' },
-        { id: 'si-smm', note: '時間充裕也可逛住宿旁 South Melbourne Market 吃 A$7 Borek' },
+        { id: 'ev-crownshow', note: '21:00–23:00 免費看 Crown 聖誕河上水秀（噴泉＋雷射光影），離住宿超近！' },
         { id: 'ev-moonlight', note: '晚間彈性提案：植物園 Moonlight Cinema 聖誕經典電影最後一晚！' }
       ]
     },
