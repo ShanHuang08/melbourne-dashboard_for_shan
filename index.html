@@ -172,6 +172,12 @@
       </div>
     </div>
 
+    <!-- Sync Notification Banner -->
+    <div id="sync-toast-banner" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3" style="background:#E6F0EC; color:#1E5649; border:1px solid #B7DDD0;">
+      <span id="sync-toast-msg"></span>
+      <button type="button" onclick="document.getElementById('sync-toast-banner').classList.add('hidden')" class="text-xs opacity-75 hover:opacity-100 shrink-0">✕</button>
+    </div>
+
     <!-- Segmented Pill Navigation -->
     <nav class="nav-shell p-1.5 rounded-2xl flex flex-wrap gap-1.5" role="tablist">
       <button data-tab="map" class="tab-btn tab-active flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🗺️ OpenStreetMap 地圖</button>
@@ -183,6 +189,14 @@
 
     <!-- TAB 1: REAL OPENSTREETMAP INTERACTIVE MAP -->
     <section id="tab-map" class="tab-panel space-y-5">
+      <!-- Picking Mode Banner (shown when jumping from a specific day) -->
+      <div id="pick-day-banner" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2" style="background:#FFF3EB; color:#9A3E24; border:1px solid #F0C4AE;">
+        <span id="pick-day-text" class="font-semibold"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="pick-day-back-btn" type="button" class="btn-terracotta px-3 py-1.5 rounded-xl text-xs font-semibold">← 返回每日行程</button>
+          <button id="pick-day-exit-btn" type="button" class="btn-soft px-2.5 py-1.5 rounded-xl text-xs">結束挑選</button>
+        </div>
+      </div>
       <!-- Map Filter Bar -->
       <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2">
@@ -272,7 +286,16 @@
     </section>
 
     <!-- TAB 2: 9-DAY TIMELINE -->
-    <section id="tab-timeline" class="tab-panel hidden space-y-5">
+    <section id="tab-timeline" class="tab-panel hidden space-y-4">
+      <div class="surface-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="text-xs ink-muted">
+          <strong class="ink-main">自由排程模式</strong> · 修改會自動存在本機瀏覽器；要換手機或電腦請點右側「複製同步連結」。
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="timeline-sync-btn" type="button" class="btn-terracotta px-3.5 py-1.5 rounded-xl text-xs font-semibold">🔗 複製同步連結</button>
+          <button id="timeline-md-btn" type="button" class="btn-soft px-3 py-1.5 rounded-xl text-xs font-semibold">📋 複製 Markdown</button>
+        </div>
+      </div>
       <div class="flex gap-2.5 overflow-x-auto pb-2" id="day-selector"></div>
       <div id="day-detail-view" class="grid grid-cols-1 lg:grid-cols-12 gap-5"></div>
     </section>
@@ -355,8 +378,9 @@
               <h3 class="text-base font-bold ink-main">📌 我的自訂加入行程清單</h3>
               <p class="text-xs ink-muted mt-0.5">你在各分頁與全螢幕地圖點擊「加入行程」的項目都會同步在此。</p>
             </div>
-            <div class="flex gap-2">
-              <button id="copy-md-btn" class="btn-terracotta px-3.5 py-2 rounded-xl text-xs font-semibold">📋 複製 Markdown</button>
+            <div class="flex flex-wrap gap-2">
+              <button id="planner-sync-btn" type="button" class="btn-terracotta px-3.5 py-2 rounded-xl text-xs font-semibold">🔗 複製同步連結</button>
+              <button id="copy-md-btn" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-semibold">📋 複製 Markdown</button>
               <button id="clear-saved-btn" class="btn-soft px-3 py-2 rounded-xl text-xs font-medium">清空</button>
             </div>
           </div>
@@ -412,9 +436,11 @@
       selectedDay: '12/21',
       dineFilter: 'all',
       saved: {},
+      plan: {},
       checked: {},
       userLoc: null,
-      sortByMe: false
+      sortByMe: false,
+      pickingDay: null
     };
 
     function calcDistKm(lat1, lng1, lat2, lng2) {
@@ -432,23 +458,93 @@
       return `${Math.round(km).toLocaleString()} km`;
     }
 
+    function syncSavedFromPlan() {
+      const nextSaved = {};
+      Object.entries(state.plan).forEach(([date, items]) => {
+        const placeIds = (items || []).filter(it => it.type === 'place' && it.id).map(it => it.id);
+        if (placeIds.length > 0) nextSaved[date] = placeIds;
+      });
+      state.saved = nextSaved;
+    }
+
+    function mergeSavedIntoPlan(savedObj) {
+      if (!savedObj) return;
+      Object.entries(savedObj).forEach(([date, ids]) => {
+        if (!state.plan[date]) state.plan[date] = [];
+        (ids || []).forEach(id => {
+          if (!state.plan[date].some(it => it.type === 'place' && it.id === id)) {
+            state.plan[date].push({ type: 'place', id, time: '' });
+          }
+        });
+      });
+    }
+
+    function encodeSyncPayload(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeSyncPayload(str) {
+      const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+      const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/') + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function showSyncBanner(msg) {
+      const banner = document.getElementById('sync-toast-banner');
+      const msgEl = document.getElementById('sync-toast-msg');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed.saved) state.saved = parsed.saved;
+          state.plan = parsed.plan && typeof parsed.plan === 'object' ? parsed.plan : {};
+          if (parsed.saved) mergeSavedIntoPlan(parsed.saved);
+          syncSavedFromPlan();
           if (parsed.checked) state.checked = parsed.checked;
         }
       } catch (e) {}
     }
+
+    let loadedFromSyncLink = false;
+    function checkSyncHash() {
+      if (!window.location.hash || !window.location.hash.startsWith('#sync=')) return;
+      try {
+        const encoded = window.location.hash.slice('#sync='.length);
+        const data = decodeSyncPayload(encoded);
+        if (data && typeof data === 'object') {
+          if (data.p && typeof data.p === 'object') state.plan = data.p;
+          if (data.c && typeof data.c === 'object') state.checked = data.c;
+          syncSavedFromPlan();
+          persist();
+          loadedFromSyncLink = true;
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+    }
+
     loadState();
+    checkSyncHash();
 
     window.addEventListener('storage', () => { loadState(); renderAll(); });
 
     function persist() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ saved: state.saved, checked: state.checked }));
+        syncSavedFromPlan();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          saved: state.saved,
+          plan: state.plan,
+          checked: state.checked
+        }));
       } catch (e) {}
     }
 
@@ -456,8 +552,11 @@
     const catColor = c => c === 'event' ? '#2563EB' : c === 'sight' ? '#3E7B6E' : '#D97706';
     const catTint  = c => c === 'event' ? '#EFF6FF' : c === 'sight' ? '#E4F0ED' : '#FEF3C7';
 
-    const getTotalSavedCount = () => Object.values(state.saved).reduce((s, a) => s + a.length, 0);
-    const getSavedDaysForPlace = id => Object.entries(state.saved).filter(([, ids]) => ids.includes(id)).map(([d]) => d);
+    const getDayPlan = date => state.plan[date] || [];
+    const getTotalSavedCount = () => Object.values(state.plan).reduce((s, a) => s + (a ? a.length : 0), 0);
+    const getSavedDaysForPlace = id => Object.entries(state.plan)
+      .filter(([, items]) => (items || []).some(it => it.type === 'place' && it.id === id))
+      .map(([d]) => d);
 
     function updateKPIs() {
       document.getElementById('kpi-events').textContent = PLACES.filter(p => p.cat === 'event').length;
@@ -567,14 +666,88 @@
     document.getElementById('day-modal').addEventListener('click', e => { if (e.target.id === 'day-modal') closeDayModal(); });
 
     function toggleSave(date, placeId) {
-      if (!state.saved[date]) state.saved[date] = [];
-      const idx = state.saved[date].indexOf(placeId);
-      if (idx >= 0) state.saved[date].splice(idx, 1);
-      else state.saved[date].push(placeId);
+      if (!state.plan[date]) state.plan[date] = [];
+      const idx = state.plan[date].findIndex(it => it.type === 'place' && it.id === placeId);
+      if (idx >= 0) state.plan[date].splice(idx, 1);
+      else state.plan[date].push({ type: 'place', id: placeId, time: '' });
       persist();
       renderAll();
     }
     window.toggleSave = toggleSave;
+
+    function addCustomPlanItem(date, time, text) {
+      const trimmed = (text || '').trim();
+      if (!trimmed) return;
+      if (!state.plan[date]) state.plan[date] = [];
+      state.plan[date].push({ type: 'custom', time: (time || '').trim(), text: trimmed });
+      persist();
+      renderAll();
+    }
+    window.addCustomPlanItem = addCustomPlanItem;
+
+    function removePlanItem(date, idx) {
+      if (!state.plan[date]) return;
+      state.plan[date].splice(idx, 1);
+      persist();
+      renderAll();
+    }
+    window.removePlanItem = removePlanItem;
+
+    function movePlanItem(date, idx, dir) {
+      const arr = state.plan[date];
+      if (!arr) return;
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      persist();
+      renderAll();
+    }
+    window.movePlanItem = movePlanItem;
+
+    function editPlanTime(date, idx) {
+      const arr = state.plan[date];
+      if (!arr || !arr[idx]) return;
+      const next = prompt('設定時間（例如 10:00、上午、晚上，留空可清除）：', arr[idx].time || '');
+      if (next === null) return;
+      arr[idx].time = next.trim();
+      persist();
+      renderAll();
+    }
+    window.editPlanTime = editPlanTime;
+
+    function editCustomText(date, idx) {
+      const arr = state.plan[date];
+      if (!arr || !arr[idx] || arr[idx].type !== 'custom') return;
+      const next = prompt('修改行程內容：', arr[idx].text || '');
+      if (next === null || !next.trim()) return;
+      arr[idx].text = next.trim();
+      persist();
+      renderAll();
+    }
+    window.editCustomText = editCustomText;
+
+    function importDefaultDay(date) {
+      const day = DAYS.find(d => d.date === date);
+      if (!day || !day.docPlans) return;
+      if (!state.plan[date]) state.plan[date] = [];
+      day.docPlans.forEach(dp => {
+        if (!state.plan[date].some(it => it.type === 'custom' && it.text === dp.text)) {
+          state.plan[date].push({ type: 'custom', time: dp.time || '', text: dp.text });
+        }
+      });
+      persist();
+      renderAll();
+    }
+    window.importDefaultDay = importDefaultDay;
+
+    function clearDayPlan(date) {
+      if (!state.plan[date] || state.plan[date].length === 0) return;
+      if (!confirm(`確定要清空 ${date} 的所有行程嗎？`)) return;
+      state.plan[date] = [];
+      persist();
+      renderAll();
+    }
+    window.clearDayPlan = clearDayPlan;
 
     // =========================================================================
     // TAB 1: RENDER MAP & LIST
@@ -718,9 +891,17 @@
             <div class="col-span-2"><span class="ink-subtle">交通方式：</span><span class="ink-main">${sel.transport}</span></div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#EDE3D7]">
-            <button onclick="openDayModal('${sel.id}')" class="btn-terracotta px-4 py-2 rounded-xl text-xs font-semibold">
-              ${savedDays.length ? `✓ 已加入 ${savedDays.join(', ')}` : '＋ 加入指定日期行程'}
-            </button>
+            ${state.pickingDay
+              ? (() => {
+                  const inPick = savedDays.includes(state.pickingDay);
+                  return `<button onclick="toggleSave('${state.pickingDay}', '${sel.id}')" class="px-4 py-2 rounded-xl text-xs font-semibold ${inPick ? 'btn-soft' : 'btn-terracotta'}">
+                    ${inPick ? `✓ 已加入 ${state.pickingDay}（點此移除）` : `＋ 直接加入 ${state.pickingDay}`}
+                  </button>`;
+                })()
+              : `<button onclick="openDayModal('${sel.id}')" class="btn-terracotta px-4 py-2 rounded-xl text-xs font-semibold">
+                  ${savedDays.length ? `✓ 已加入 ${savedDays.join(', ')}` : '＋ 加入指定日期行程'}
+                </button>`
+            }
             <div class="flex items-center gap-3 text-xs font-semibold">
               <a href="./map.html?focus=${sel.id}" target="_blank" class="underline" style="color: #C86D51;">全螢幕定位 ↗</a>
               <a href="${osmUrl}" target="_blank" rel="noopener" class="underline" style="color: #3E7B6E;">OSM ↗</a>
@@ -876,66 +1057,122 @@
     };
 
     // =========================================================================
-    // TAB 2: TIMELINE
+    // TAB 2: TIMELINE (BLANK-FIRST FREELY EDITABLE)
     // =========================================================================
     function renderTimeline() {
       document.getElementById('day-selector').innerHTML = DAYS.map(d => {
         const active = d.date === state.selectedDay;
-        const addedCount = (state.saved[d.date] || []).length;
+        const count = getDayPlan(d.date).length;
         return `
           <button onclick="selectDay('${d.date}')" class="shrink-0 px-4 py-2.5 rounded-2xl text-xs font-semibold transition flex flex-col items-center min-w-[88px] ${
             active ? 'btn-terracotta shadow-sm' : 'surface-card ink-muted hover:border-[#C86D51]'
           }">
             <span class="text-sm">${d.date}</span>
-            <span class="text-xs font-normal opacity-85 mt-0.5">${d.weekday}${addedCount ? ` · ★${addedCount}` : (d.date === '12/29' ? ' · 補齊' : '')}</span>
+            <span class="text-xs font-normal opacity-85 mt-0.5">${d.weekday}${count ? ` · ${count}項` : ''}</span>
           </button>
         `;
       }).join('');
 
       const day = DAYS.find(d => d.date === state.selectedDay) || DAYS[0];
-      const addedIds = state.saved[day.date] || [];
+      const items = getDayPlan(day.date);
+      const addedPlaceIds = items.filter(it => it.type === 'place').map(it => it.id);
 
       document.getElementById('day-detail-view').innerHTML = `
         <div class="lg:col-span-7 space-y-5">
-          <div class="surface-card rounded-2xl p-6 space-y-4">
+          <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-lg font-bold ink-main">${day.date}（${day.weekday}）｜${day.title}</h2>
+              <h2 class="text-lg font-bold ink-main">${day.date}（${day.weekday}）我的行程</h2>
               <span class="text-xs px-3 py-1 rounded-full surface-soft ink-muted">🏨 ${day.stay}</span>
             </div>
-            <div class="text-sm px-4 py-3 rounded-xl surface-soft ink-main" style="border-left: 4px solid ${day.alertColor};">${day.alert}</div>
-            <div class="space-y-2.5 pt-1">
-              <div class="text-xs font-bold tracking-wider uppercase ink-subtle">📄 來自你的 Google Doc 既有規劃</div>
-              ${day.docPlans.map(item => `
-                <div class="flex items-start gap-3 p-3 rounded-xl surface-soft text-sm">
-                  <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FFFBF5] border border-[#E2D5C5] ink-main shrink-0">${item.time}</span>
-                  <span class="ink-main leading-relaxed">${item.text}</span>
-                </div>
-              `).join('')}
+            <div class="text-xs sm:text-sm px-3.5 py-2.5 rounded-xl surface-soft ink-muted" style="border-left: 4px solid ${day.alertColor};">${day.alert}</div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" onclick="startPickingForDay('${day.date}')" class="btn-terracotta px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+                🗺️ 去地圖／地點清單挑選加入
+              </button>
+              <button type="button" onclick="document.getElementById('custom-form-wrap').classList.toggle('hidden'); document.getElementById('custom-text-input')?.focus();" class="btn-soft px-3.5 py-2 rounded-xl text-xs font-semibold">
+                ＋ 手動輸入行程
+              </button>
             </div>
-            <div class="space-y-2.5 pt-3 border-t border-[#EDE3D7]">
-              <div class="text-xs font-bold tracking-wider uppercase ink-subtle">★ 你在這天新增收藏的項目 (${addedIds.length})</div>
-              ${addedIds.length === 0
-                ? `<div class="text-xs ink-subtle italic py-2">尚未從儀表板新增項目到這一天，可點擊右側推薦卡片的「＋ 加入這天」。</div>`
-                : addedIds.map(id => {
-                    const p = PLACES.find(x => x.id === id);
-                    if (!p) return '';
-                    return `
-                      <div class="flex items-center justify-between gap-2 p-3 rounded-xl text-sm" style="background:#F9EAE4; border:1px solid #EBC7B8;">
-                        <div><strong class="ink-main">${p.name}</strong> <span class="text-xs ink-muted ml-1">(${p.zone})</span></div>
-                        <button onclick="toggleSave('${day.date}', '${p.id}')" class="btn-soft text-xs px-2.5 py-1 rounded-lg shrink-0">移除</button>
+
+            <!-- Inline Custom Item Form -->
+            <form id="custom-form-wrap" onsubmit="event.preventDefault(); submitCustomPlan('${day.date}');" class="hidden surface-soft rounded-xl p-3.5 space-y-2.5">
+              <div class="text-xs font-semibold ink-main">新增自訂行程到 ${day.date}</div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="custom-time-input" type="text" placeholder="時間（如 10:00、下午）" class="sm:w-36 text-xs px-3 py-2 rounded-xl bg-[#FFFBF5] border border-[#E2D5C5] focus:outline-none focus:border-[#C86D51]" />
+                <input id="custom-text-input" type="text" placeholder="輸入行程內容（如：亞拉河遊船 2 號泊位）" class="flex-1 text-xs px-3 py-2 rounded-xl bg-[#FFFBF5] border border-[#E2D5C5] focus:outline-none focus:border-[#C86D51]" required />
+                <button type="submit" class="btn-terracotta px-4 py-2 rounded-xl text-xs font-semibold shrink-0">新增</button>
+              </div>
+            </form>
+
+            <!-- Day Plan List -->
+            <div class="space-y-2.5 pt-2 border-t border-[#EDE3D7]">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-bold tracking-wider uppercase ink-subtle">📌 當日已安排項目 (${items.length})</div>
+                ${items.length > 0 ? `<span class="text-[11px] ink-subtle">點時間標籤可編輯時間</span>` : ''}
+              </div>
+              ${items.length === 0
+                ? `<div class="surface-soft rounded-xl p-6 text-center space-y-2 border-dashed">
+                    <div class="text-sm font-semibold ink-main">${day.date} 目前是空白行程</div>
+                    <p class="text-xs ink-muted leading-relaxed">點上方「🗺️ 去地圖／地點清單挑選加入」把想去的景點、咖啡或餐廳加進來，或點「＋ 手動輸入行程」自由填寫！</p>
+                  </div>`
+                : items.map((it, idx) => {
+                    const timeBtn = `<button type="button" onclick="editPlanTime('${day.date}', ${idx})" title="點擊設定或修改時間" class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFFBF5] border border-[#E2D5C5] hover:border-[#C86D51] shrink-0 ${it.time ? 'ink-main' : 'ink-subtle'}">${it.time || '＋ 時間'}</button>`;
+                    const controls = `
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="movePlanItem('${day.date}', ${idx}, -1)" ${idx === 0 ? 'disabled class="opacity-30 px-1.5 py-1 text-xs"' : 'class="btn-soft px-1.5 py-1 rounded-lg text-xs"'} title="上移">↑</button>
+                        <button type="button" onclick="movePlanItem('${day.date}', ${idx}, 1)" ${idx === items.length - 1 ? 'disabled class="opacity-30 px-1.5 py-1 text-xs"' : 'class="btn-soft px-1.5 py-1 rounded-lg text-xs"'} title="下移">↓</button>
+                        <button type="button" onclick="removePlanItem('${day.date}', ${idx})" class="btn-soft px-2 py-1 rounded-lg text-xs hover:text-[#B84A58]" title="刪除">✕</button>
                       </div>`;
+                    if (it.type === 'place') {
+                      const p = PLACES.find(x => x.id === it.id);
+                      if (!p) return '';
+                      return `
+                        <div class="flex items-center justify-between gap-2.5 p-3 rounded-xl surface-soft text-sm">
+                          <div class="flex items-start gap-2.5 min-w-0">
+                            ${timeBtn}
+                            <div class="min-w-0">
+                              <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="w-2.5 h-2.5 rounded-full shrink-0 inline-block" style="background:${catColor(p.cat)};"></span>
+                                <strong class="ink-main text-xs sm:text-sm">${p.name}</strong>
+                              </div>
+                              <div class="text-[11px] ink-muted mt-0.5 flex flex-wrap items-center gap-2">
+                                <span>${p.zone} · ${p.price}</span>
+                                <a href="./map.html?focus=${p.id}" target="_blank" class="underline font-medium" style="color:#3E7B6E;">地圖 ↗</a>
+                              </div>
+                            </div>
+                          </div>
+                          ${controls}
+                        </div>`;
+                    } else {
+                      return `
+                        <div class="flex items-center justify-between gap-2.5 p-3 rounded-xl surface-soft text-sm">
+                          <div class="flex items-start gap-2.5 min-w-0">
+                            ${timeBtn}
+                            <button type="button" onclick="editCustomText('${day.date}', ${idx})" class="text-left ink-main text-xs sm:text-sm leading-relaxed hover:underline" title="點擊修改文字">${it.text}</button>
+                          </div>
+                          ${controls}
+                        </div>`;
+                    }
                   }).join('')
               }
             </div>
+
+            <!-- Subtle Bottom Utilities -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#EDE3D7] text-xs">
+              <button type="button" onclick="importDefaultDay('${day.date}')" class="ink-muted hover:underline">📥 匯入原先建議行程</button>
+              ${items.length > 0 ? `<button type="button" onclick="clearDayPlan('${day.date}')" class="ink-subtle hover:text-[#B84A58]">清空這天</button>` : ''}
+            </div>
           </div>
         </div>
-        <div class="lg:col-span-5 surface-card rounded-2xl p-6 space-y-4">
-          <div class="text-xs font-bold tracking-wider uppercase ink-subtle">💡 當日精選加碼推薦（順路／期間限定）</div>
+        <div class="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="text-xs font-bold tracking-wider uppercase ink-subtle">💡 當日靈感參考（點一下即可加入這天）</div>
           <div class="space-y-3.5">
             ${day.recs.map(r => {
               const p = PLACES.find(x => x.id === r.id);
               if (!p) return '';
-              const isAdded = addedIds.includes(p.id);
+              const isAdded = addedPlaceIds.includes(p.id);
               return `
                 <div class="p-4 rounded-xl surface-soft space-y-2.5">
                   <div class="flex items-start justify-between gap-2">
@@ -954,6 +1191,11 @@
       `;
     }
     window.selectDay = d => { state.selectedDay = d; renderTimeline(); };
+    window.submitCustomPlan = date => {
+      const tEl = document.getElementById('custom-time-input');
+      const txtEl = document.getElementById('custom-text-input');
+      addCustomPlanItem(date, tEl?.value || '', txtEl?.value || '');
+    };
 
     // =========================================================================
     // TAB 3: DINING
@@ -1022,21 +1264,32 @@
     function renderPlanner() {
       const savedContainer = document.getElementById('saved-itinerary-list');
       if (getTotalSavedCount() === 0) {
-        savedContainer.innerHTML = `<div class="text-sm ink-muted surface-soft rounded-xl p-8 text-center border-dashed">目前尚未收藏任何項目。<br/><span class="text-xs ink-subtle">去「OpenStreetMap 地圖」、「餐廳」或「景點」點「＋ 加入行程」，就能組裝專屬清單！</span></div>`;
+        savedContainer.innerHTML = `<div class="text-sm ink-muted surface-soft rounded-xl p-8 text-center border-dashed">目前尚未安排任何行程。<br/><span class="text-xs ink-subtle">去「OpenStreetMap 地圖」、「每日行程」、「餐廳」或「景點」點「＋ 加入行程」，就能組裝專屬清單！</span></div>`;
       } else {
-        savedContainer.innerHTML = DAYS.filter(d => (state.saved[d.date] || []).length > 0).map(d => {
-          const ids = state.saved[d.date];
+        savedContainer.innerHTML = DAYS.filter(d => getDayPlan(d.date).length > 0).map(d => {
+          const items = getDayPlan(d.date);
           return `
             <div class="surface-soft rounded-xl p-4 space-y-2.5">
-              <div class="text-sm font-bold ink-main">${d.date}（${d.weekday}）｜${d.title}</div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-sm font-bold ink-main">${d.date}（${d.weekday}）· ${items.length} 項</div>
+                <button type="button" onclick="state.selectedDay='${d.date}'; switchTab('timeline');" class="text-xs underline font-medium" style="color:#C86D51;">編輯這天 →</button>
+              </div>
               <div class="space-y-1.5">
-                ${ids.map(id => {
-                  const p = PLACES.find(x => x.id === id);
-                  if (!p) return '';
+                ${items.map((it, idx) => {
+                  const tBadge = it.time ? `<span class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#F4ECE1] ink-main mr-1.5">${it.time}</span>` : '';
+                  if (it.type === 'place') {
+                    const p = PLACES.find(x => x.id === it.id);
+                    if (!p) return '';
+                    return `
+                      <div class="flex items-center justify-between gap-2 text-xs surface-card rounded-lg px-3 py-2">
+                        <span>${tBadge}${catLabel(p.cat)} <strong class="ink-main">${p.name}</strong> <span class="ink-subtle">(${p.price})</span></span>
+                        <button onclick="removePlanItem('${d.date}', ${idx})" class="text-xs ink-subtle hover:text-[#B84A58]">✕</button>
+                      </div>`;
+                  }
                   return `
                     <div class="flex items-center justify-between gap-2 text-xs surface-card rounded-lg px-3 py-2">
-                      <span>${catLabel(p.cat)} <strong class="ink-main">${p.name}</strong> <span class="ink-subtle">(${p.price})</span></span>
-                      <button onclick="toggleSave('${d.date}', '${p.id}')" class="text-xs ink-subtle hover:text-[#B84A58]">✕</button>
+                      <span>${tBadge}📝 <strong class="ink-main">${it.text}</strong></span>
+                      <button onclick="removePlanItem('${d.date}', ${idx})" class="text-xs ink-subtle hover:text-[#B84A58]">✕</button>
                     </div>`;
                 }).join('')}
               </div>
@@ -1059,37 +1312,117 @@
     }
     window.toggleCheck = id => { state.checked[id] = !state.checked[id]; persist(); renderPlanner(); };
 
-    document.getElementById('copy-md-btn').onclick = () => {
-      let md = '# 墨爾本 12/21–12/29 新增行程清單\n\n';
+    function buildMarkdownExport() {
+      let md = '# 墨爾本 12/21–12/29 我的行程清單\n\n';
       DAYS.forEach(d => {
-        const ids = state.saved[d.date] || [];
-        if (ids.length > 0) {
-          md += `## ${d.date}（${d.weekday}）${d.title}\n`;
-          ids.forEach(id => {
-            const p = PLACES.find(x => x.id === id);
-            if (p) md += `- ${p.name}（${p.zone}，距CBD ${p.distCBD}km，${p.price}）\n`;
+        const items = getDayPlan(d.date);
+        if (items.length > 0) {
+          md += `## ${d.date}（${d.weekday}）｜🏨 ${d.stay}\n`;
+          items.forEach(it => {
+            const prefix = it.time ? `[${it.time}] ` : '';
+            if (it.type === 'place') {
+              const p = PLACES.find(x => x.id === it.id);
+              if (p) md += `- ${prefix}${p.name}（${p.zone}，距CBD ${p.distCBD}km，${p.price}）\n`;
+            } else {
+              md += `- ${prefix}${it.text}\n`;
+            }
           });
           md += '\n';
         }
       });
-      navigator.clipboard?.writeText(md).then(() => {
-        const btn = document.getElementById('copy-md-btn');
-        btn.textContent = '✓ 已複製 Markdown！';
-        setTimeout(() => btn.textContent = '📋 複製 Markdown', 2000);
-      });
+      return md;
+    }
+
+    function copyTextWithFallback(text, onSuccess, fallbackPrompt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => prompt(fallbackPrompt, text));
+      } else {
+        prompt(fallbackPrompt, text);
+      }
+    }
+
+    function copyMarkdown(btnEl) {
+      const md = buildMarkdownExport();
+      copyTextWithFallback(md, () => {
+        const orig = btnEl.textContent;
+        btnEl.textContent = '✓ 已複製 Markdown！';
+        setTimeout(() => btnEl.textContent = orig, 2000);
+      }, '請複製以下 Markdown 行程：');
+    }
+
+    function copySyncLink(btnEl) {
+      const encoded = encodeSyncPayload({ p: state.plan, c: state.checked });
+      const base = window.location.origin + window.location.pathname;
+      const syncUrl = `${base}#sync=${encoded}`;
+      copyTextWithFallback(syncUrl, () => {
+        const orig = btnEl.textContent;
+        btnEl.textContent = '✓ 已複製同步連結！';
+        showSyncBanner('✓ 已複製同步連結！把這串網址傳到手機或電腦打開，就會自動載入你目前的整份行程。');
+        setTimeout(() => btnEl.textContent = orig, 2500);
+      }, '請複製以下同步連結並傳到其他裝置打開：');
+    }
+
+    document.getElementById('copy-md-btn').onclick = function() { copyMarkdown(this); };
+    document.getElementById('timeline-md-btn').onclick = function() { copyMarkdown(this); };
+    document.getElementById('planner-sync-btn').onclick = function() { copySyncLink(this); };
+    document.getElementById('timeline-sync-btn').onclick = function() { copySyncLink(this); };
+    document.getElementById('clear-saved-btn').onclick = () => {
+      if (!confirm('確定要清空全部 9 天的已排行程嗎？')) return;
+      state.plan = {};
+      state.saved = {};
+      persist();
+      renderAll();
     };
-    document.getElementById('clear-saved-btn').onclick = () => { state.saved = {}; persist(); renderAll(); };
+
+    function updatePickingBanner() {
+      const banner = document.getElementById('pick-day-banner');
+      const text = document.getElementById('pick-day-text');
+      if (!banner || !text) return;
+      if (state.pickingDay) {
+        const d = DAYS.find(x => x.date === state.pickingDay);
+        text.textContent = `📌 正在為 ${state.pickingDay}（${d ? d.weekday : ''}）挑選行程 — 點選任何地點的「＋ 直接加入 ${state.pickingDay}」即可`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function switchTab(target) {
+      state.activeTab = target;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('tab-active', b.dataset.tab === target);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${target}`).classList.remove('hidden');
+      if (target === 'map' && osmMap) setTimeout(() => osmMap.invalidateSize(), 100);
+    }
+    window.switchTab = switchTab;
+
+    window.startPickingForDay = date => {
+      state.pickingDay = date;
+      updatePickingBanner();
+      switchTab('map');
+      renderMap(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.getElementById('pick-day-back-btn')?.addEventListener('click', () => {
+      if (state.pickingDay) state.selectedDay = state.pickingDay;
+      state.pickingDay = null;
+      updatePickingBanner();
+      switchTab('timeline');
+      renderTimeline();
+    });
+    document.getElementById('pick-day-exit-btn')?.addEventListener('click', () => {
+      state.pickingDay = null;
+      updatePickingBanner();
+      renderMap(false);
+    });
 
     // Tab switching (invalidate Leaflet map size when returning to map tab!)
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        state.activeTab = target;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
-        btn.classList.add('tab-active');
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById(`tab-${target}`).classList.remove('hidden');
-        if (target === 'map' && osmMap) setTimeout(() => osmMap.invalidateSize(), 100);
+        switchTab(btn.dataset.tab);
       });
     });
 
@@ -1114,6 +1447,7 @@
 
     function renderAll() {
       updateKPIs();
+      updatePickingBanner();
       renderMap(false);
       renderTimeline();
       renderDining();
@@ -1123,6 +1457,10 @@
 
     initMap();
     renderAll();
+    if (loadedFromSyncLink) {
+      switchTab('timeline');
+      showSyncBanner('✓ 已成功從同步連結載入你的 9 天行程，並自動儲存到本裝置瀏覽器！');
+    }
   </script>
 </body>
 </html>
