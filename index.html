@@ -200,6 +200,10 @@
       <!-- Map Filter Bar -->
       <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-full p-0.5 mr-1" style="background:#EFE5D8; border:1px solid #E2D5C5;">
+            <button data-city="melbourne" type="button" class="city-btn px-3 py-1 rounded-full text-xs font-bold transition" style="background:#3D322B; color:#FFFBF7;">🇦🇺 墨爾本</button>
+            <button data-city="sydney" type="button" class="city-btn px-3 py-1 rounded-full text-xs font-bold transition ink-muted">🎆 雪梨達令港</button>
+          </div>
           <span class="text-xs font-semibold ink-muted mr-1">分類：</span>
           <button data-map-cat="all" class="map-cat-btn pill-btn pill-active px-3.5 py-1.5 rounded-full text-xs font-medium">全部地點</button>
           <button data-map-cat="event" class="map-cat-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🎉 限定活動</button>
@@ -232,7 +236,7 @@
         <div class="lg:col-span-7 surface-card rounded-2xl p-3.5 sm:p-5 flex flex-col gap-2.5 sm:gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center justify-between w-full lg:w-auto gap-2">
-              <h2 class="text-sm sm:text-base font-bold ink-main">墨爾本 CBD 10km 實景地圖</h2>
+              <h2 id="map-title" class="text-sm sm:text-base font-bold ink-main">墨爾本 CBD 實景地圖</h2>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button id="geo-locate-btn" type="button" class="btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1">
                   📍 定位我
@@ -424,11 +428,12 @@
   </div>
 
   <script>
-    const { CBD_CENTER, STAYS, PLACES, DAYS, DEFAULT_CHECKLIST } = window.MELBOURNE_DATA;
+    const { CBD_CENTER, SYDNEY_CENTER, STAYS, PLACES, DAYS, DEFAULT_CHECKLIST } = window.MELBOURNE_DATA;
     const STORAGE_KEY = 'melbourne_dashboard_2026_v1';
 
     let state = {
       activeTab: 'map',
+      city: 'melbourne',
       mapCat: 'all',
       mapRadius: 12,
       mapZone: 'all',
@@ -752,11 +757,16 @@
     // =========================================================================
     // TAB 1: RENDER MAP & LIST
     // =========================================================================
+    function getActiveCenter() {
+      return state.city === 'sydney' ? (SYDNEY_CENTER || [-33.8700, 151.2012]) : CBD_CENTER;
+    }
+
     function getFilteredMapPlaces() {
       return PLACES.filter(p => {
+        if ((p.city || 'melbourne') !== state.city) return false;
         if (state.mapCat !== 'all' && p.cat !== state.mapCat) return false;
         if (p.distCBD > state.mapRadius) return false;
-        if (state.mapZone !== 'all' && p.zone !== state.mapZone) return false;
+        if (state.city === 'melbourne' && state.mapZone !== 'all' && p.zone !== state.mapZone) return false;
         return true;
       }).sort((a, b) => {
         if (state.sortByMe && state.userLoc) {
@@ -1038,7 +1048,29 @@
       if (state.userLoc && osmMap) osmMap.flyTo([state.userLoc.lat, state.userLoc.lng], 15, { duration: 0.65 });
     });
     document.getElementById('geo-fly-cbd-btn')?.addEventListener('click', () => {
-      if (osmMap) osmMap.flyTo(CBD_CENTER, 13, { duration: 0.65 });
+      if (osmMap) osmMap.flyTo(getActiveCenter(), state.city === 'sydney' ? 15 : 13, { duration: 0.65 });
+    });
+
+    function switchCity(city) {
+      state.city = city;
+      document.querySelectorAll('.city-btn').forEach(b => {
+        const active = b.dataset.city === city;
+        b.style.backgroundColor = active ? '#3D322B' : 'transparent';
+        b.style.color = active ? '#FFFBF7' : '#78675B';
+      });
+      const zoneSel = document.getElementById('zone-select');
+      if (zoneSel) zoneSel.classList.toggle('hidden', city === 'sydney');
+      const titleEl = document.getElementById('map-title');
+      if (titleEl) titleEl.textContent = city === 'sydney' ? '雪梨達令港實景地圖' : '墨爾本 CBD 實景地圖';
+      if (osmMap && radiusCircle) {
+        const center = getActiveCenter();
+        radiusCircle.setLatLng(center);
+        osmMap.flyTo(center, city === 'sydney' ? 15 : 13, { duration: 0.7 });
+      }
+      renderMap(false);
+    }
+    document.querySelectorAll('.city-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchCity(btn.dataset.city));
     });
     if (sortByMeBtn) {
       sortByMeBtn.addEventListener('click', () => {

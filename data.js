@@ -1,6 +1,7 @@
 // Shared data for Melbourne 12/21–12/29 Travel Dashboard & Full-Screen OpenStreetMap
 window.MELBOURNE_DATA = {
   CBD_CENTER: [-37.8183, 144.9671], // Flinders St Station / Federation Square
+  SYDNEY_CENTER: [-33.8700, 151.2012], // Sydney Darling Harbour / Cockle Bay & King St Wharf
   STAYS: [
     {
       id: 'stay-atlantis',
@@ -789,6 +790,80 @@ window.MELBOURNE_DATA = {
       desc: 'St Kilda 看完小企鵝後的晚餐好選擇！主打現代印度街頭小點、香氣濃郁的奶油雞咖哩與現烤蒜香 Naan，份量實在價格親切。',
       tags: ['A$20-50', 'St Kilda晚餐', '看完企鵝吃'],
       suggestedDay: '12/27'
+    },
+
+    // --- SYDNEY: DARLING HARBOUR ---
+    {
+      id: 'syd-ev-fireworks', city: 'sydney', cat: 'event', name: '達令港免費煙火秀（Darling Harbour Fireworks）',
+      zone: '雪梨達令港', distCBD: 0.3, distStay: 0.3, lat: -33.8725, lng: 151.1995,
+      dates: '每週六 21:00 ＆ 12/31 跨年夜（免費觀賞）', price: '免費',
+      transport: 'Cockle Bay 水面／Pyrmont Bridge 與港灣步道皆可欣賞',
+      desc: '達令港最經典的免費海上煙火！平時週六晚間 9 點施放，12/31 跨年夜更是雪梨超熱門官方煙火區之一（跨年夜人潮多建議提早進場卡位）。',
+      tags: ['雪梨', '免費煙火', '跨年必看'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'syd-si-barangaroo', city: 'sydney', cat: 'sight', name: 'Barangaroo Reserve 巴蘭加魯海濱公園',
+      zone: '雪梨達令港', distCBD: 1.4, distStay: 1.4, lat: -33.8576, lng: 151.2016,
+      dates: '24 小時開放', price: '免費',
+      transport: '從 King Street Wharf 沿水岸往北步行約 10 分鐘',
+      desc: '由巨型砂岩階梯打造的現代海濱保護區，視野開闊且能免費遠眺雪梨港灣大橋！夏日午後吹海風、散步與拍夕陽超舒服。',
+      tags: ['雪梨', '免費海景', '港灣大橋遠景'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'syd-si-aquarium', city: 'sydney', cat: 'sight', name: 'SEA LIFE 雪梨水族館 & WILD LIFE 雪梨野生動物園',
+      zone: '雪梨達令港', distCBD: 0.1, distStay: 0.1, lat: -33.8696, lng: 151.2022,
+      dates: '每日 10:00–17:00（建議線上買聯票較划算）', price: '單館約 A$45 起（雙館聯票更省）',
+      transport: '1–5 Wheat Rd, Darling Harbour（Cockle Bay 與 King St Wharf 交界）',
+      desc: '就在達令港同一排水岸步道上！SEA LIFE 主打壯觀海底玻璃隧道看鯊魚與儒艮，隔壁 WILD LIFE 則可室內吹冷氣近距離看無尾熊與袋鼠。',
+      tags: ['雪梨', '室內避暑', '水族館＆動物園'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'syd-di-nicks', city: 'sydney', cat: 'dining', name: "Nick's Seafood Restaurant（Cockle Bay 招牌海鮮）",
+      zone: '雪梨達令港', distCBD: 0.2, distStay: 0.2, lat: -33.8719, lng: 151.2019,
+      dates: '每日午餐／晚餐（建議提前訂位）', price: 'A$45–85', budget: 'mid', xmasOpen: false,
+      transport: 'The Promenade, Cockle Bay Wharf',
+      desc: 'Cockle Bay Wharf 最具代表性的水岸海鮮地標！擁有緊貼港灣的大露台座位，招牌現開雪梨岩蠔、烤龍蝦與豪華海鮮塔非常適合慶祝聚餐。',
+      tags: ['雪梨', 'Cockle Bay', '水岸海鮮'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'syd-di-cafedelmar', city: 'sydney', cat: 'dining', name: 'Café del Mar（Cockle Bay 地中海景觀餐酒館）',
+      zone: '雪梨達令港', distCBD: 0.3, distStay: 0.3, lat: -33.8723, lng: 151.2022,
+      dates: '每日午餐／晚餐／夕陽調酒', price: 'A$35–65', budget: 'mid', xmasOpen: false,
+      transport: 'Rooftop Terrace, Cockle Bay Wharf',
+      desc: '走西班牙 Ibiza 度假風的高空水岸露台餐廳！俯瞰整個達令港夕陽與夜景，供應地中海分享餐、干貝與特調雞尾酒，氣氛一流。',
+      tags: ['雪梨', 'Cockle Bay', '夕陽露台'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'syd-di-malaya', city: 'sydney', cat: 'dining', name: 'The Malaya（King Street Wharf 傳奇馬來西亞料理）',
+      zone: '雪梨達令港', distCBD: 0.4, distStay: 0.4, lat: -33.8669, lng: 151.2018,
+      dates: '每日午餐／晚餐', price: 'A$28–50', budget: 'mid', xmasOpen: false,
+      transport: '39 Lime St, King Street Wharf',
+      desc: '開業數十年的雪梨傳奇東南亞名店！位在 King Street Wharf 水岸，必點濃郁海鮮叻沙（Laksa）、仁當牛肉與香辣螃蟹，午餐氣氛超棒。',
+      tags: ['雪梨', 'King St Wharf', '人氣名店'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'syd-di-casa', city: 'sydney', cat: 'dining', name: 'Casa Ristorante Italiano（King Street Wharf 窯烤義式）',
+      zone: '雪梨達令港', distCBD: 0.3, distStay: 0.3, lat: -33.8676, lng: 151.2018,
+      dates: '每日午餐／晚餐', price: 'A$26–45', budget: 'mid', xmasOpen: false,
+      transport: '42–48 The Promenade, King Street Wharf',
+      desc: 'King Street Wharf 中段的人氣拿坡里義式餐廳，現場柴燒窯烤披薩與手工義大利麵份量實在，戶外座位看港景吃午晚餐很放鬆。',
+      tags: ['雪梨', 'King St Wharf', '窯烤披薩'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'syd-di-georges', city: 'sydney', cat: 'dining', name: 'Georges Mediterranean（King Street Wharf 水岸咖啡早午餐）',
+      zone: '雪梨達令港', distCBD: 0.3, distStay: 0.3, lat: -33.8673, lng: 151.2018,
+      dates: '週末 08:00 起早午餐 · 每日午餐／晚餐', price: 'A$16–38', budget: 'cafe', xmasOpen: false,
+      transport: 'The Promenade, King Street Wharf',
+      desc: '想在達令港邊喝咖啡吃早午餐的好選擇！提供香濃希臘咖啡、班尼迪克蛋、鬆餅與地中海輕食，早晨人潮還沒湧入時看海景最愜意。',
+      tags: ['雪梨', 'King St Wharf', '咖啡早午餐'],
+      suggestedDay: '12/29'
     }
   ],
   DAYS: [
