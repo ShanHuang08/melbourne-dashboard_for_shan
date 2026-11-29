@@ -1,0 +1,523 @@
+// Shared data for Melbourne 12/21–12/29 Travel Dashboard & Full-Screen OpenStreetMap
+window.MELBOURNE_DATA = {
+  CBD_CENTER: [-37.8183, 144.9671], // Flinders St Station / Federation Square
+  STAYS: [
+    {
+      id: 'stay-atlantis',
+      name: 'Atlantis Hotel Melbourne（墨爾本亞特蘭蒂斯酒店）',
+      dates: '12/21 – 12/22（1 晚）',
+      lat: -37.8145,
+      lng: 144.9536,
+      desc: '近 Southern Cross Station（SkyBus 終點站），第一晚抵達最省力。'
+    },
+    {
+      id: 'stay-airbnb',
+      name: 'Montague St Airbnb（Comfy Room with Husky love 🐶）',
+      dates: '12/22 – 12/30（8 晚）',
+      lat: -37.8286,
+      lng: 144.9519,
+      desc: '靠近 Montague St Light Rail (Tram 109)，步行 8 分鐘到 South Melbourne Market、10 分鐘到 DFO South Wharf！'
+    }
+  ],
+  PLACES: [
+    // --- EVENTS ---
+    {
+      id: 'ev-myer', cat: 'event', name: 'Myer Christmas Windows 2026（玩具總動員主題）',
+      zone: 'CBD', distCBD: 0.4, distStay: 2.3, lat: -37.8136, lng: 144.9642,
+      dates: '11/07 – 01/05（10:00–20:00 每日）', price: '免費',
+      transport: 'Free Tram Zone / Bourke St Mall',
+      desc: '第 71 屆墨爾本聖誕傳統！2026 年與迪士尼皮克斯合作打造《Toy Story 玩具總動員》動態櫥窗，胡迪、巴斯光年超好拍，聖誕節後至 1/5 都有展出。',
+      tags: ['聖誕限定', '免費', '早晚皆宜'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'ev-fedsq', cat: 'event', name: 'Federation Square 聖誕廣場 & 17.5m 巨型聖誕樹',
+      zone: 'CBD', distCBD: 0.1, distStay: 2.1, lat: -37.8180, lng: 144.9691,
+      dates: '11/27 – 12/25（12/25 後撤展！）', price: '免費',
+      transport: 'Flinders St Station 對面 / Tram 109 轉步行',
+      desc: '墨爾本聖誕節核心地標，夜晚有 17.5 公尺聲光編程聖誕樹與燈光秀。注意只展到 12/25，務必在 12/21–24 晚上來看點燈！',
+      tags: ['12/25截止', '聖誕點燈', '免費'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'ev-carnival', cat: 'event', name: 'Christmas Carnival 聖誕嘉年華（Birrarung Marr）',
+      zone: 'CBD', distCBD: 0.5, distStay: 2.3, lat: -37.8184, lng: 144.9728,
+      dates: '12/11 – 12/24（平安夜最後一天！）', price: '免費入場（遊樂設施另計）',
+      transport: 'Fed Square 沿亞拉河步行 3 分鐘',
+      desc: '亞拉河畔期間限定嘉年華，有高空旋轉設施 Sky Flyer、經典遊戲攤位與夏日河畔節慶氣氛，12/24 結束。',
+      tags: ['12/24截止', '河畔夜景', '期間限定'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'ev-ngv', cat: 'event', name: 'NGV Triennial 2026 三年展',
+      zone: 'South Melbourne & Southbank', distCBD: 0.8, distStay: 1.9, lat: -37.8226, lng: 144.9689,
+      dates: '12/13 – 2027/04/11（每日 10:00–17:00，12/25休）', price: '免費入場',
+      transport: 'St Kilda Rd 電車 / 住宿步行 20 分鐘',
+      desc: '三年一度的國際當代藝術盛事！橫跨 NGV International 全部 4 層樓、集結 35 國近百位藝術家超過 80 件大型裝置與時尚設計作品，建議留 2–4 小時。',
+      tags: ['你的行程', '免費大展', '室內避暑'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'ev-acmi', cat: 'event', name: 'ACMI《Lifelike: Puppets, Movies & Magic》特展',
+      zone: 'CBD', distCBD: 0.1, distStay: 2.1, lat: -37.8176, lng: 144.9690,
+      dates: '12/21–29 期間展期中（12/25休）', price: '約 A$27',
+      transport: 'Federation Square 內',
+      desc: '澳洲動態影像中心年度特展，探索電影木偶、定格動畫與特效魔力，常設展免費，特展可與 NGV 排同一天。',
+      tags: ['你的行程', '室內展覽'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'ev-barbie', cat: 'event', name: 'Melbourne Museum《Barbie: The Exhibition》',
+      zone: 'Carlton', distCBD: 1.9, distStay: 4.0, lat: -37.8033, lng: 144.9717,
+      dates: '12/21–29 期間展期中（12/25休）', price: '博物館＋特展套票',
+      transport: 'Tram 86 / 96 至 Melbourne Museum',
+      desc: '室內雨天與避暑首選！位在世界遺產皇家展覽館旁，可順逛 Carlton Gardens 與 Lygon St 小義大利。',
+      tags: ['你的行程', '博物館', '室內'],
+      suggestedDay: '12/22'
+    },
+    {
+      id: 'ev-carols', cat: 'event', name: 'Carols by Candlelight 燭光聖誕頌歌',
+      zone: 'Botanic & Parkville', distCBD: 1.2, distStay: 2.3, lat: -37.8233, lng: 144.9746,
+      dates: '12/23 彩排夜 / 12/24 平安夜正式演出', price: '需購票（草坪票較親民）',
+      transport: 'Sidney Myer Music Bowl，St Kilda Rd 電車',
+      desc: '墨爾本最具代表性的夏日平安夜盛事！萬人在星空草坪上點亮電子燭光齊唱聖誕頌歌。若 12/24 票滿可選 12/23 彩排夜。',
+      tags: ['你的行程', '平安夜必去', '需先訂票'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'ev-moonlight', cat: 'event', name: 'Moonlight Cinema 植物園星空電影院',
+      zone: 'Botanic & Parkville', distCBD: 2.2, distStay: 2.6, lat: -37.8304, lng: 144.9796,
+      dates: '12/02 – 04/11（12/21–23 放聖誕經典片！）', price: '約 A$25–40（可自帶野餐）',
+      transport: 'Royal Botanic Gardens Central Lawn（Domain Rd 入口）',
+      desc: '澳洲最受歡迎露天電影院！12/21–23 放映《愛是您愛是我》、《小鬼當家》、《戀愛沒有假期》等聖誕片，12/26 後播夏季強檔。可自備食物野餐。',
+      tags: ['新增推薦', '露天野餐', '夏日體驗'],
+      suggestedDay: '12/23'
+    },
+    {
+      id: 'ev-arborist', cat: 'event', name: 'The Arborist Gin Pop-Up 植物園琴酒快閃吧',
+      zone: 'Botanic & Parkville', distCBD: 2.1, distStay: 2.7, lat: -37.8295, lng: 144.9825,
+      dates: '12/05 起整個 12 月夏日限定', price: '單點調酒／無酒精飲',
+      transport: 'Royal Botanic Gardens Australian Drylands 區',
+      desc: '與本地品牌 Brunswick Aces 合作的植物系快閃酒吧，提供澳洲原生植物琴酒與無酒精特調，下午散步微醺超愜意。',
+      tags: ['新增推薦', '快閃酒吧', '無酒精選項'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'ev-mcg', cat: 'event', name: 'MCG Boxing Day Test 板球對抗賽（澳洲 vs 紐西蘭）',
+      zone: 'CBD', distCBD: 1.6, distStay: 3.4, lat: -37.8200, lng: 144.9834,
+      dates: '12/26 Day 1 · 12/27 Day 2 · 12/28 Day 3（10:30 開賽）', price: 'A$30 起',
+      transport: 'Tram 48/75 或由 Flinders St 步行 15 分鐘',
+      desc: '澳洲年度最狂體育盛事，十萬人湧入 MCG 球場！就算不懂板球也非常值得進場感受 2–3 小時的國慶級氣氛。',
+      tags: ['你的行程', '體育盛事', 'Boxing Day'],
+      suggestedDay: '12/26'
+    },
+    {
+      id: 'ev-shakespeare', cat: 'event', name: '戶外莎劇《仲夏夜之夢》Under The Stars',
+      zone: 'Botanic & Parkville', distCBD: 2.3, distStay: 2.8, lat: -37.8318, lng: 144.9780,
+      dates: '12/18 起整個夏季晚間（19:30）', price: '約 A$45–80',
+      transport: 'Royal Botanic Gardens',
+      desc: 'Australian Shakespeare Company 經典夏日露天劇，帶著野餐墊與紅酒在星空下看喜劇，超適合作為 12/28 收尾！',
+      tags: ['你的行程', '夜間活動', '露天劇場'],
+      suggestedDay: '12/28'
+    },
+    {
+      id: 'ev-nbl', cat: 'event', name: 'NBL 職籃：Melbourne United vs Cairns Taipans',
+      zone: 'CBD', distCBD: 1.3, distStay: 2.9, lat: -37.8229, lng: 144.9820,
+      dates: '12/23（三）20:00', price: '約 A$35 起',
+      transport: 'John Cain Arena / Tram 70',
+      desc: '墨爾本奧林匹克公園室內籃球賽，氣氛熱血，與 12/23 燭光彩排夜或星空電影院可依喜好挑選。',
+      tags: ['你的行程', '室內運動'],
+      suggestedDay: '12/23'
+    },
+
+    // --- ATTRACTIONS ---
+    {
+      id: 'si-smm', cat: 'sight', name: 'South Melbourne Market 南墨爾本市場',
+      zone: 'South Melbourne & Southbank', distCBD: 2.0, distStay: 0.7, lat: -37.8318, lng: 144.9565,
+      dates: '週三/五/六/日 + 12/24 早上 6:00 加開（12/25休）', price: '免費入場',
+      transport: '從 Montague St Airbnb 步行 8 分鐘！',
+      desc: '離你住宿最近的百年寶藏市場！比女王市場更受在地人喜愛，必吃現烤 Borek、手工點心 Dim Sims、新鮮生蠔與買伴手禮。',
+      tags: ['離住宿超近', '必逛市場', '12/24加開'],
+      suggestedDay: '12/23'
+    },
+    {
+      id: 'si-dfo', cat: 'sight', name: 'DFO South Wharf Outlet',
+      zone: 'South Melbourne & Southbank', distCBD: 1.5, distStay: 0.9, lat: -37.8249, lng: 144.9502,
+      dates: '12/26 Boxing Day 提早開門血拼！', price: '免費入場',
+      transport: '從 Montague St Airbnb 步行 10 分鐘',
+      desc: '緊鄰你住處的室內大型 Outlet！Boxing Day 當天不用千里迢迢擠 Chadstone，早起步行就能搶第一波折扣。',
+      tags: ['你的行程', 'Boxing Day', '離住宿超近'],
+      suggestedDay: '12/26'
+    },
+    {
+      id: 'si-skydeck', cat: 'sight', name: 'Melbourne Skydeck 尤里卡 88 樓觀景台',
+      zone: 'South Melbourne & Southbank', distCBD: 0.6, distStay: 1.6, lat: -37.8213, lng: 144.9646,
+      dates: '每日營業（含 12/25 聖誕節！）', price: '約 A$32 起',
+      transport: 'Southbank 河岸，住宿步行 18 分鐘',
+      desc: '南半球最高觀景台之一，可挑戰懸空玻璃屋 The Edge。12/25 聖誕節有開，適合排在聖誕日下午看夕陽。',
+      tags: ['你的行程', '12/25有開', '夜景'],
+      suggestedDay: '12/25'
+    },
+    {
+      id: 'si-shrine', cat: 'sight', name: 'Shrine of Remembrance 戰爭紀念館 & 免費觀景台',
+      zone: 'Botanic & Parkville', distCBD: 1.9, distStay: 2.1, lat: -37.8305, lng: 144.9734,
+      dates: '每日 10:00–17:00（12/25休）', price: '免費',
+      transport: 'St Kilda Rd 電車 / 與植物園連逛',
+      desc: '莊嚴的新古典建築，頂樓陽台可免費眺望筆直的 Swanston St 與整片 CBD 天際線，是攝影師私房取景點。',
+      tags: ['免費觀景', '建築攝影', '順遊植物園'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'si-fitzroy', cat: 'sight', name: 'Fitzroy 文青塗鴉區（Brunswick St & Gertrude St）',
+      zone: 'Fitzroy & Collingwood', distCBD: 2.7, distStay: 4.8, lat: -37.8005, lng: 144.9785,
+      dates: '每日（週六日有 Rose St 藝術市集）', price: '免費散步',
+      transport: 'Tram 11 或 Tram 86 直達（約 15 分鐘）',
+      desc: '墨爾本最酷的獨立文化聚落！滿街大型壁畫、古著店、獨立書店、黑膠唱片行與精品咖啡，完全不同於 CBD 的鬆弛節奏。',
+      tags: ['跳出CBD首選', '文青逛街', '塗鴉壁畫'],
+      suggestedDay: '12/22'
+    },
+    {
+      id: 'si-carlton', cat: 'sight', name: 'Carlton Gardens & Lygon St 小義大利',
+      zone: 'Carlton', distCBD: 2.0, distStay: 4.1, lat: -37.8047, lng: 144.9715,
+      dates: '每日開放', price: '免費',
+      transport: 'Tram 1 / 6 / 86 / 96',
+      desc: '世界文化遺產皇家展覽館、歐式噴泉花園，走兩步就是百年義大利街 Lygon St，喝義式濃縮配手工義式冰淇淋超享受。',
+      tags: ['世界遺產', '小義大利', '順遊博物館'],
+      suggestedDay: '12/22'
+    },
+    {
+      id: 'si-zoo', cat: 'sight', name: 'Melbourne Zoo 墨爾本動物園',
+      zone: 'Botanic & Parkville', distCBD: 4.2, distStay: 6.1, lat: -37.7841, lng: 144.9515,
+      dates: '全年無休（12/25 聖誕節正常開放！）', price: '約 A$49',
+      transport: 'Tram 58 或 Upfield 線火車至 Royal Park 站',
+      desc: '距離 CBD 僅 4 公里的百年動物園，可近距離看無尾熊、袋鼠、鴨嘴獸與熱帶雨林區，是 12/25 限制營業日的最佳白天去處！',
+      tags: ['你的行程', '12/25有開', '澳洲動物'],
+      suggestedDay: '12/25'
+    },
+    {
+      id: 'si-stkilda', cat: 'sight', name: 'St Kilda Pier 企鵝碼頭 & Point Ormond 夕陽',
+      zone: 'St Kilda & Albert Park', distCBD: 6.0, distStay: 4.3, lat: -37.8648, lng: 144.9659,
+      dates: '每日開放（日落後約 20:45 看小企鵝歸巢）', price: '免費（看企鵝禁閃光燈）',
+      transport: '騎 Lime / Blue Tongue 單車約 25 分鐘，或 Tram 96',
+      desc: '結合 Albert Park 湖、Luna Park 笑臉大門、Acland St 歐式蛋糕街與免費野生小藍企鵝，是墨爾本必排海岸線單車日！',
+      tags: ['你的行程', '單車路線', '野生企鵝'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'si-abbotsford', cat: 'sight', name: 'Abbotsford Convent 修道院文創聚落 & 亞拉河划船',
+      zone: 'Fitzroy & Collingwood', distCBD: 4.6, distStay: 6.5, lat: -37.8024, lng: 145.0044,
+      dates: '每日開放（12/25 部分店休）', price: '免費入場',
+      transport: '沿 Main Yarra Trail 騎單車 25 分鐘，或火車至 Victoria Park',
+      desc: '百年歷史修道院改建的藝文園區，有麵包坊、藝廊、市集與相鄰的 Collingwood 城市農場，往前騎 5 分鐘還能到 Studley Park 划木船！',
+      tags: ['跳出CBD私房', '單車絕佳', '文青秘境'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'si-williamstown', cat: 'sight', name: 'Williamstown 歷史海港小鎮（搭亞拉河渡輪！）',
+      zone: 'Port & Williamstown', distCBD: 8.5, distStay: 6.8, lat: -37.8620, lng: 144.9022,
+      dates: '渡輪每日多班次（12/25休）', price: '渡輪來回約 A$35',
+      transport: 'Southbank 碼頭搭 Melbourne River Cruises 渡輪約 50 分鐘',
+      desc: '超推給 12/29！搭船順遊亞拉河與港口直達 19 世紀海港小鎮，逛古董小店、吃現炸 Fish & Chips，隔海遠眺墨爾本 CBD 天際線！',
+      tags: ['跳出CBD首選', '搭船看天際線', '適合12/29'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'si-portmelb', cat: 'sight', name: 'Port Melbourne 海灘 & Station Pier 夕陽',
+      zone: 'Port & Williamstown', distCBD: 3.6, distStay: 2.0, lat: -37.8421, lng: 144.9325,
+      dates: '每日開放', price: '免費',
+      transport: '家門口 Tram 109 往西坐 6 站直達海邊！',
+      desc: '住 Montague St 的隱藏福利！搭 Tram 109 只要 8 分鐘就到沙灘與郵輪碼頭，傍晚散步吹海風完全不用人擠人。',
+      tags: ['Tram 109直達', '夕陽海灘', '離住宿超近'],
+      suggestedDay: '12/28'
+    },
+    {
+      id: 'si-qvm', cat: 'sight', name: 'Queen Victoria Market 維多利亞女王市場（白天）',
+      zone: 'CBD', distCBD: 1.3, distStay: 3.1, lat: -37.8076, lng: 144.9568,
+      dates: '週二/四/五/六/日（12/23 週三聖誕週通常加開白天；12/25休）', price: '免費入場',
+      transport: 'Free Tram Zone 內',
+      desc: '南半球最大露天市場！注意 12/23 晚間沒有聖誕夜市（已於 12/16 結束），建議白天來吃美式熱狗甜甜圈與買袋鼠肉乾。',
+      tags: ['你的行程', '白天市場', '伴手禮'],
+      suggestedDay: '12/23'
+    },
+
+    // --- DINING ---
+    {
+      id: 'di-lune', cat: 'dining', name: 'Lune Croissanterie 世界級可頌（Fitzroy 總店）',
+      zone: 'Fitzroy & Collingwood', distCBD: 2.5, distStay: 4.5, lat: -37.7975, lng: 144.9799,
+      dates: '每日營業（建議早點去免久候）', price: 'A$8–18', budget: 'cafe', xmasOpen: false,
+      transport: 'Fitzroy Rose St 總店（CBD Russell St 亦有分店）',
+      desc: '紐約時報盛讚「世界最好吃可頌」！Fitzroy 總店有太空艙風格烘焙實驗室，原味與杏仁可頌必點。',
+      tags: ['你的行程', '世界名店', '早午餐'],
+      suggestedDay: '12/22'
+    },
+    {
+      id: 'di-borek', cat: 'dining', name: 'South Melbourne Market Borek Shop 土耳其捲餅',
+      zone: 'South Melbourne & Southbank', distCBD: 2.0, distStay: 0.7, lat: -37.8315, lng: 144.9560,
+      dates: '市場營業日（含 12/24 早晨）', price: 'A$6–8', budget: 'budget', xmasOpen: false,
+      transport: 'South Melbourne Market 內（住宿步行 8 分鐘）',
+      desc: '墨爾本在地人公認 CP 值之王！現烤辣羊肉或菠菜起司 Borek 燙手又酥脆，只要 A$6–7 就能吃超飽。',
+      tags: ['≤A$20', '市場必吃', '離住宿超近'],
+      suggestedDay: '12/23'
+    },
+    {
+      id: 'di-proper', cat: 'dining', name: 'Proper & Son（南墨爾本市場質感早午餐）',
+      zone: 'South Melbourne & Southbank', distCBD: 2.0, distStay: 0.8, lat: -37.8321, lng: 144.9570,
+      dates: '市場營業日', price: 'A$16–28', budget: 'mid', xmasOpen: false,
+      transport: 'South Melbourne Market Cecil St 側',
+      desc: '使用當日市場新鮮食材製作的澳式派、溫沙拉與早午餐拼盤，搭配附近 Padre Coffee 堪稱完美早晨。',
+      tags: ['A$20-50', '市場早午餐', '離住宿超近'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'di-shandong', cat: 'dining', name: 'ShanDong MaMa 山東媽媽（CBD 巷弄水餃）',
+      zone: 'CBD', distCBD: 0.6, distStay: 2.4, lat: -37.8126, lng: 144.9669,
+      dates: '每日午餐／晚餐', price: 'A$15–22', budget: 'budget', xmasOpen: false,
+      transport: 'Mid-City Arcade, Bourke St',
+      desc: '墨爾本 CBD 超人氣手工水餃名店，招牌「鯖魚水餃」鮮嫩多汁，預算 A$20 內吃飽又滿足！',
+      tags: ['≤A$20', 'CBD午餐', '高CP值'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'di-soi38', cat: 'dining', name: 'Soi 38（停車場裡的曼谷船麵）',
+      zone: 'CBD', distCBD: 0.5, distStay: 2.2, lat: -37.8154, lng: 144.9614,
+      dates: '每日午餐／晚餐', price: 'A$14–22', budget: 'budget', xmasOpen: false,
+      transport: 'McKillop St 巷弄',
+      desc: '從停車場起家的超道地泰式船麵與街頭小炒，湯頭濃郁道地，午餐時段大排長龍但翻桌快。',
+      tags: ['≤A$20', '泰式船麵', 'CBD必吃'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'di-mamak', cat: 'dining', name: 'Mamak（CBD 馬來西亞印度煎餅）',
+      zone: 'CBD', distCBD: 0.9, distStay: 2.7, lat: -37.8108, lng: 144.9658,
+      dates: '每日營業', price: 'A$15–25', budget: 'budget', xmasOpen: false,
+      transport: 'Lonsdale St / Melbourne Central 旁',
+      desc: '現甩酥脆 Roti Canai 配三種咖哩沾醬與椰漿飯 Nasi Lemak，深夜也營業，超適合看完表演或逛街後補充熱量。',
+      tags: ['≤A$20', '宵夜友善', 'CBD人氣店'],
+      suggestedDay: '12/26'
+    },
+    {
+      id: 'di-nicos', cat: 'dining', name: "Nico's Sandwich Deli（Fitzroy 神級三明治）",
+      zone: 'Fitzroy & Collingwood', distCBD: 2.6, distStay: 4.7, lat: -37.7988, lng: 144.9760,
+      dates: '每日白天', price: 'A$16–20', budget: 'budget', xmasOpen: false,
+      transport: 'Kerr St, Fitzroy',
+      desc: '墨爾本最受追捧的厚切古巴三明治與義式帕尼尼，份量超大、麵包焦香，逛 Fitzroy 必拿一個在路邊吃！',
+      tags: ['≤A$20', 'Fitzroy必吃', '外帶方便'],
+      suggestedDay: '12/22'
+    },
+    {
+      id: 'di-alimentari', cat: 'dining', name: 'Smith Street Alimentari（義式熟食咖啡館）',
+      zone: 'Fitzroy & Collingwood', distCBD: 2.5, distStay: 4.5, lat: -37.8013, lng: 144.9838,
+      dates: '每日白天', price: 'A$18–32', budget: 'mid', xmasOpen: false,
+      transport: 'Smith St, Collingwood/Fitzroy',
+      desc: '櫃檯擺滿繽紛義式烤蔬菜、燉飯球與手工帕尼尼，質感滿分且價格合理，非常道地的墨爾本早午餐氛圍。',
+      tags: ['A$20-50', '咖啡烘焙', 'Fitzroy'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'di-chirico', cat: 'dining', name: 'Baker D. Chirico + Market Lane Coffee（Carlton）',
+      zone: 'Carlton', distCBD: 2.2, distStay: 4.3, lat: -37.7991, lng: 144.9675,
+      dates: '每日早晨至下午', price: 'A$12–22', budget: 'cafe', xmasOpen: false,
+      transport: 'Faraday St, Carlton',
+      desc: '墨爾本頂尖歐式麵包名店（必買義式爆漿甜甜圈 Bomboloni），隔壁就是精品咖啡名店 Market Lane，一站解鎖兩大傳奇。',
+      tags: ['咖啡烘焙', '≤A$20', 'Carlton必去'],
+      suggestedDay: '12/22'
+    },
+    {
+      id: 'di-heartcarlton', cat: 'dining', name: 'The Heart of Carlton（傳奇 A$5 溫馨義麵）',
+      zone: 'Carlton', distCBD: 2.3, distStay: 4.4, lat: -37.7966, lng: 144.9688,
+      dates: '平日／週末白天（建議先查營業日）', price: 'A$5–15', budget: 'budget', xmasOpen: false,
+      transport: '189 Elgin St, Carlton',
+      desc: '像復古博物館般的社區小店，一碗肉醬義大利麵或咖哩只要約 A$4–5，是在高物價墨爾本中超暖心的隱藏體驗。',
+      tags: ['≤A$20', '超平價奇蹟', 'Carlton'],
+      suggestedDay: '12/22'
+    },
+    {
+      id: 'di-derby', cat: 'dining', name: 'Derby Thai & Acland St 蛋糕街（St Kilda）',
+      zone: 'St Kilda & Albert Park', distCBD: 5.7, distStay: 4.0, lat: -37.8679, lng: 144.9793,
+      dates: '每日營業', price: 'A$18–32', budget: 'mid', xmasOpen: false,
+      transport: 'Fitzroy St / Acland St, St Kilda',
+      desc: '騎 St Kilda 單車圈的中午補給首選！Derby Thai 泰式熱炒穩定美味，下午再到 Acland St 百年歐式餅店 Monarch Cakes 吃波蘭起司蛋糕。',
+      tags: ['A$20-50', '單車午餐', 'St Kilda'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'di-yassas', cat: 'dining', name: 'Yassas Southbank（🎄 12/25 河畔希臘聖誕餐）',
+      zone: 'South Melbourne & Southbank', distCBD: 0.4, distStay: 1.8, lat: -37.8202, lng: 144.9665,
+      dates: '12/25 12:00 起供應聖誕套餐（需預約）', price: '聖誕套餐（中價位）', budget: 'xmas', xmasOpen: true,
+      transport: 'Southgate 河岸，住宿步行可達',
+      desc: '12/25 聖誕節有營業！4 道式希臘分享餐（慢烤羊肩、炭烤 Meze），就在亞拉河畔且離你住宿很近，需提早官網訂位。',
+      tags: ['12/25有開', '需先預約', '亞拉河景'],
+      suggestedDay: '12/25'
+    },
+    {
+      id: 'di-ludlow', cat: 'dining', name: 'Ludlow Bar / Hophaus（🎄 12/25 河畔聖誕午餐）',
+      zone: 'South Melbourne & Southbank', distCBD: 0.5, distStay: 1.7, lat: -37.8205, lng: 144.9636,
+      dates: '12/25 聖誕午餐（需預約）', price: '3 道式聖誕套餐', budget: 'xmas', xmasOpen: true,
+      transport: 'Riverside Quay, Southbank',
+      desc: '兩家都在 Southbank 河畔，提供 3 道式經典澳式聖誕分享午餐，氣氛比飯店 Buffet 更輕鬆自在，喝杯啤酒看河景很舒服。',
+      tags: ['12/25有開', '需先預約', '輕鬆微醺'],
+      suggestedDay: '12/25'
+    },
+    {
+      id: 'di-leftbank', cat: 'dining', name: 'Left Bank Melbourne（🎄 12/25 聖誕晚餐＋無限生蠔）',
+      zone: 'South Melbourne & Southbank', distCBD: 0.7, distStay: 1.5, lat: -37.8214, lng: 144.9616,
+      dates: '12/25 17:00 起晚間場（需預約）', price: '聖誕晚宴套餐', budget: 'xmas', xmasOpen: true,
+      transport: 'Southbank Promenade，住宿步行 15 分鐘',
+      desc: '如果 12/25 白天去動物園，晚上回來剛好接 17:00 的 Left Bank 聖誕晚宴，主打分享餐＋無限生蠔與義式冰淇淋！',
+      tags: ['12/25有開', '晚餐場次', '離住宿近'],
+      suggestedDay: '12/25'
+    },
+    {
+      id: 'di-chinatown', cat: 'dining', name: 'Melbourne Chinatown 唐人街（🎄 12/25 彈性備案）',
+      zone: 'CBD', distCBD: 0.6, distStay: 2.5, lat: -37.8117, lng: 144.9685,
+      dates: '12/25 多數中餐廳／飲茶照常營業（建議當天確認）', price: 'A$20–40', budget: 'mid', xmasOpen: true,
+      transport: 'Little Bourke St, CBD',
+      desc: '不想花大錢吃西式聖誕套餐？唐人街是墨爾本 12/25 最可靠的平價熱食救星，燒臘、港點、火鍋選擇多，但可能有 15% 國定假日附加費。',
+      tags: ['12/25有開', 'A$20-50', '無需高價套餐'],
+      suggestedDay: '12/25'
+    }
+  ],
+  DAYS: [
+    {
+      date: '12/21', weekday: '週一', title: '城市藝術開場 × 聖誕點燈初探',
+      stay: '入住 Atlantis Hotel (Southern Cross)',
+      alert: 'Fed Square 聖誕樹 12/25 結束，這幾天晚上優先逛燈飾！',
+      alertColor: '#3E7B6E',
+      docPlans: [
+        { time: '上午', text: 'NGV Triennial 2026（免費當代藝術三年展，建議 2–4 小時）' },
+        { time: '下午', text: 'ACMI《Lifelike: Puppets, Movies & Magic》特展（Fed Square）' },
+        { time: '晚上', text: 'CBD 聖誕燈飾散步 & Federation Square 17.5m 聖誕樹' }
+      ],
+      recs: [
+        { id: 'ev-myer', note: '順路看 Bourke St Mall《玩具總動員》聖誕櫥窗（開到 20:00）' },
+        { id: 'di-shandong', note: '午餐推薦：山東媽媽鯖魚水餃 或 Soi 38 泰式船麵（≤A$20）' }
+      ]
+    },
+    {
+      date: '12/22', weekday: '週二', title: '換宿南墨爾本 × Carlton 博物館 × Fitzroy 文青',
+      stay: '退房 Atlantis ➔ 入住 Montague St Airbnb（哈士奇小屋 🐶）',
+      alert: '今天換宿！可先寄放行李或搭 Tram 109 輕鬆移動',
+      alertColor: '#3E7B6E',
+      docPlans: [
+        { time: '白天', text: 'Melbourne Museum《Barbie: The Exhibition》（室內避暑首選）' },
+        { time: '19:00', text: '《My Fair Lady》經典音樂劇（Arts Centre Melbourne，約 3 小時）' }
+      ],
+      recs: [
+        { id: 'si-carlton', note: '博物館出來順逛 Carlton Gardens 與 Lygon St 小義大利' },
+        { id: 'di-chirico', note: '下午茶：Baker D. Chirico 爆漿甜甜圈 + Market Lane Coffee' },
+        { id: 'si-fitzroy', note: '有空檔可散步 10 分鐘到 Fitzroy 逛塗鴉壁畫與 Lune 可頌' }
+      ]
+    },
+    {
+      date: '12/23', weekday: '週三', title: '雙市場美食日 × 聖誕彩排夜 / 星空電影 / NBL',
+      stay: 'Montague St Airbnb',
+      alert: '⚠️ 女王市場聖誕夜市只到 12/16！今天改逛白天市場最對味',
+      alertColor: '#C4842D',
+      docPlans: [
+        { time: '白天', text: 'Queen Victoria Market 維多利亞女王市場（白天逛熟食與伴手禮）' },
+        { time: '晚上', text: '二選一：Carols by Candlelight 彩排夜 OR 20:00 NBL 職籃（John Cain Arena）' }
+      ],
+      recs: [
+        { id: 'si-smm', note: '早上先在住宿旁 South Melbourne Market 吃 A$7 Borek 當早餐！' },
+        { id: 'ev-moonlight', note: '晚間新選項 C：植物園 Moonlight Cinema 聖誕經典電影最後一晚！' }
+      ]
+    },
+    {
+      date: '12/24', weekday: '週四', title: '🎄 Christmas Eve 平安夜氛圍最高峰',
+      stay: 'Montague St Airbnb',
+      alert: 'Birrarung Marr 聖誕嘉年華今天最後一天！南墨爾本市場 6:00 加開',
+      alertColor: '#C4842D',
+      docPlans: [
+        { time: '上午', text: 'The Wind in the Willows 戶外劇（Royal Botanic Gardens）' },
+        { time: '下午', text: 'CBD / Southbank / Federation Square 聖誕裝置散步' },
+        { time: '晚上', text: 'Carols by Candlelight 平安夜正式演出（Sidney Myer Music Bowl）' }
+      ],
+      recs: [
+        { id: 'si-shrine', note: '植物園旁免費上戰爭紀念館頂樓拍 CBD 中軸線風景' },
+        { id: 'ev-arborist', note: '下午在植物園 The Arborist Gin Pop-Up 喝杯原生植物調酒' },
+        { id: 'ev-carnival', note: '把握最後一天去 Birrarung Marr 聖誕嘉年華拍河岸夜景' }
+      ]
+    },
+    {
+      date: '12/25', weekday: '週五', title: '🎅 Christmas Day 慢步調聖誕日（限制營業日）',
+      stay: 'Montague St Airbnb',
+      alert: '🚨 商店與多數餐廳公休！務必提前預訂聖誕餐，切勿安排購物',
+      alertColor: '#B84A58',
+      docPlans: [
+        { time: '白天', text: 'Melbourne Zoo / SEA LIFE 水族館 / Melbourne Skydeck / 雅拉河畔散步' },
+        { time: '餐飲', text: '事先預訂好的 Christmas Day 聖誕大餐' }
+      ],
+      recs: [
+        { id: 'si-zoo', note: '墨爾本動物園 12/25 正常營業，搭 Tram 58 直達看無尾熊' },
+        { id: 'di-leftbank', note: '晚間 17:00 Left Bank 河畔聖誕餐（無限生蠔）或中午 Yassas / Ludlow' },
+        { id: 'di-chinatown', note: '不想吃貴價套餐？Chinatown 唐人街多數中餐館照常營業' }
+      ]
+    },
+    {
+      date: '12/26', weekday: '週六', title: '🏏 Boxing Day 瘋狂折扣血拼 × 板球國慶日',
+      stay: 'Montague St Airbnb',
+      alert: '💡 血拼指南：清晨 5–6 點出發、穿好套試衣物；DFO South Wharf 走路 10 分鐘就到！',
+      alertColor: '#C4842D',
+      docPlans: [
+        { time: '清晨', text: 'DFO South Wharf Outlet / Chadstone / DFO Moorabbin 搶折扣' },
+        { time: '10:30', text: 'MCG Boxing Day Test Day 1（Australia vs New Zealand）' }
+      ],
+      recs: [
+        { id: 'si-dfo', note: '住 Montague St 超有優勢！先走去 DFO South Wharf 掃完貨回家放戰利品再去看球' },
+        { id: 'di-mamak', note: '晚上體力消耗大，去 Mamak 吃印度甩餅＋咖哩補能量' }
+      ]
+    },
+    {
+      date: '12/27', weekday: '週日', title: '🚴 St Kilda 海岸單車企鵝日 × 舞台表演',
+      stay: 'Montague St Airbnb',
+      alert: '傍晚日落約 20:45 在 St Kilda Pier 可免費看野生小藍企鵝歸巢！',
+      alertColor: '#3E7B6E',
+      docPlans: [
+        { time: '白天', text: 'MCG Test Day 2 或 執行你的 St Kilda 海岸線單車行程' },
+        { time: '下午/晚', text: '《The Nutcracker 胡桃鉗》(Regent Theatre) 或《My Fair Lady》' }
+      ],
+      recs: [
+        { id: 'si-stkilda', note: '建議今天排你的 St Kilda 單車圈（Albert Park ➔ 企鵝碼頭 ➔ Point Ormond 夕陽）' },
+        { id: 'di-derby', note: '中午在 St Kilda 吃 Derby Thai + Acland St 百年蛋糕店' }
+      ]
+    },
+    {
+      date: '12/28', weekday: '週一', title: '🌳 國定假日（補假）× 海風放空 × 星空莎劇',
+      stay: 'Montague St Airbnb',
+      alert: '今天是 Boxing Day 補假（Public Holiday），部分小店可能加收 15% 附加費',
+      alertColor: '#C4842D',
+      docPlans: [
+        { time: '白天', text: 'MCG Test Day 3 或彈性慢遊' },
+        { time: '19:30', text: '戶外莎劇《仲夏夜之夢 Under The Stars》（Royal Botanic Gardens）' }
+      ],
+      recs: [
+        { id: 'si-portmelb', note: '白天搭家門口 Tram 109 往西 8 分鐘到 Port Melbourne 沙灘放空' },
+        { id: 'di-lune', note: '上午悠閒去吃 Lune 可頌，下午買好紅酒點心準備晚上草坪看劇' }
+      ]
+    },
+    {
+      date: '12/29', weekday: '週二', title: '⛵ 墨爾本壓軸日：海港渡輪 OR 亞拉河文創單車',
+      stay: 'Montague St Airbnb（最後一晚，準備 12/30 飛雪梨！）',
+      alert: '✨ 你的 Google Doc 原本未排這天！精選 2 條跳出 CBD 的 10km 壓軸玩法',
+      alertColor: '#3E7B6E',
+      docPlans: [
+        { time: '全日', text: '（原文件尚未安排 — 建議從右側 2 條跳出 CBD 路線擇一，傍晚打包行李）' }
+      ],
+      recs: [
+        { id: 'si-williamstown', note: '方案 A：Southbank 搭渡輪去 Williamstown 歷史海港小鎮吃炸魚薯條看天際線' },
+        { id: 'si-abbotsford', note: '方案 B：騎單車走 Main Yarra Trail ➔ Abbotsford 修道院＋Studley Park 划船' },
+        { id: 'di-alimentari', note: '順遊 Fitzroy / Collingwood 吃 Smith Street Alimentari 買最後伴手禮' }
+      ]
+    }
+  ],
+  DEFAULT_CHECKLIST: [
+    { id: 'chk-esim', text: '預訂 Optus 14 天 eSIM（可通話約 $744 / 純網卡 $894，Doc 標註尚未預定！）', urgent: true },
+    { id: 'chk-xmas', text: '立刻預約 12/25 聖誕節餐廳（Left Bank / Yassas / Ludlow，越晚越難訂）', urgent: true },
+    { id: 'chk-tickets', text: '確認票券：Carols by Candlelight、My Fair Lady、Boxing Day Test、Moonlight Cinema', urgent: true },
+    { id: 'chk-ptv', text: '下載 Public Transport Victoria (PTV) App，確認信用卡支援感應 Tap-and-Go', urgent: false },
+    { id: 'chk-foodapp', text: '下載 EatClub & First Table App（墨爾本餐廳 20–50% 折扣神器）', urgent: false },
+    { id: 'chk-bike', text: '註冊 Lime App（考慮 LimePrime $113）或預約 Blue Tongue Bikes 單車', urgent: false },
+    { id: 'chk-boxing', text: '準備 Boxing Day 血拼穿搭（好套試衣物、大購物袋、水壺）', urgent: false },
+    { id: 'chk-syd', text: '12/29 晚上確認 12/30 JetStar JQ520 飛雪梨托運與 SkyBus 回機場時間', urgent: false }
+  ]
+};

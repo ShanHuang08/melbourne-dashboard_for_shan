@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨爾本 12/21–12/29 旅遊儀表板｜CBD 方圓 10km 攻略</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
+  <script src="./data.js"></script>
+  <style>
+    body {
+      background-color: #FAF4EC;
+      color: #3D322B;
+      font-family: "PingFang TC", "Hiragino Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      letter-spacing: 0.015em;
+    }
+    .surface-card {
+      background-color: #FFFBF5;
+      border: 1px solid #E8DDD0;
+      box-shadow: 0 2px 12px rgba(109, 82, 58, 0.045);
+    }
+    .surface-soft {
+      background-color: #F4ECE1;
+      border: 1px solid #E7DACE;
+    }
+    .surface-hero {
+      background: linear-gradient(135deg, #F5E8D8 0%, #FFFBF5 55%, #F2E4D3 100%);
+      border: 1px solid #E4D5C3;
+      box-shadow: 0 6px 24px rgba(122, 92, 66, 0.07);
+    }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(109, 82, 58, 0.09); border-color: #D7C2AE; }
+    .ink-main { color: #3D322B; }
+    .ink-muted { color: #78675B; }
+    .ink-subtle { color: #9A887B; }
+    .btn-terracotta {
+      background-color: #C86D51; color: #FFFBF7; border: 1px solid #C86D51;
+      transition: background-color 0.18s ease;
+    }
+    .btn-terracotta:hover { background-color: #B45C41; }
+    .btn-soft {
+      background-color: #FFFBF5; color: #5C4B3F; border: 1px solid #E2D5C5;
+      transition: all 0.18s ease;
+    }
+    .btn-soft:hover { background-color: #F4ECE1; border-color: #C86D51; color: #3D322B; }
+    .nav-shell { background-color: #EFE5D8; border: 1px solid #E4D6C5; }
+    .tab-btn { color: #6B5A4E; transition: all 0.2s ease; }
+    .tab-btn:hover { color: #3D322B; }
+    .tab-active { background-color: #FFFBF5; color: #B45C41; box-shadow: 0 2px 8px rgba(109, 82, 58, 0.1); }
+    .pill-btn { background-color: #FFFBF5; color: #6B5A4E; border: 1px solid #E2D5C5; transition: all 0.18s ease; }
+    .pill-btn:hover { border-color: #C86D51; color: #3D322B; }
+    .pill-active { background-color: #C86D51 !important; color: #FFFBF7 !important; border-color: #C86D51 !important; }
+    input[type="range"], input[type="checkbox"] { accent-color: #C86D51; }
+
+    /* Leaflet Warm Styling */
+    #osm-map {
+      width: 100%;
+      height: 520px;
+      border-radius: 16px;
+      border: 1px solid #E2D5C5;
+      z-index: 1;
+    }
+    .custom-dot {
+      border-radius: 9999px;
+      border: 2.5px solid #FFFBF5;
+      box-shadow: 0 2px 6px rgba(61, 50, 43, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .custom-dot.selected {
+      transform: scale(1.38);
+      border-color: #3D322B;
+    }
+    .leaflet-popup-content-wrapper {
+      background: #FFFBF5; color: #3D322B; border-radius: 14px; border: 1px solid #E6D9C8;
+    }
+    .leaflet-popup-tip { background: #FFFBF5; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F4ECE1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #D6C5B3; border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Warm Editorial Hero Header -->
+    <header class="surface-hero rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="space-y-2.5 max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide" style="background:#C86D51; color:#FFFBF7;">2026 / 12 / 21 – 12 / 29</span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium" style="background:#FFFBF5; color:#6B5A4E; border:1px solid #E2D5C5;">OpenStreetMap 10km 實景地圖</span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium" style="background:#E6F0EC; color:#346A5E;">✓ 已整合 Google Doc 行程</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight ink-main">墨爾本夏日聖誕自由行儀表板</h1>
+        <p class="text-sm ink-muted leading-relaxed">
+          住宿移動：<strong class="ink-main">12/21–22 Atlantis Hotel</strong>（南十字星車站）➔ <strong class="ink-main">12/22–30 Montague St Airbnb</strong>（南墨爾本 · Tram 109）· 12/30 飛往雪梨跨年
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+        <div class="surface-card rounded-xl px-4 py-3 text-center min-w-[92px]">
+          <div class="text-2xl font-bold tabular-nums" style="color: #C86D51;" id="kpi-events">0</div>
+          <div class="text-xs ink-muted mt-0.5">限定活動</div>
+        </div>
+        <div class="surface-card rounded-xl px-4 py-3 text-center min-w-[92px]">
+          <div class="text-2xl font-bold tabular-nums" style="color: #3E7B6E;" id="kpi-sights">0</div>
+          <div class="text-xs ink-muted mt-0.5">10km 景點</div>
+        </div>
+        <div class="surface-card rounded-xl px-4 py-3 text-center min-w-[92px]">
+          <div class="text-2xl font-bold tabular-nums" style="color: #B87B28;" id="kpi-dining">0</div>
+          <div class="text-xs ink-muted mt-0.5">精選餐飲</div>
+        </div>
+        <div class="surface-card rounded-xl px-4 py-3 text-center min-w-[92px]">
+          <div class="text-2xl font-bold tabular-nums" style="color: #8C5A7C;" id="kpi-saved">0</div>
+          <div class="text-xs ink-muted mt-0.5">已加入行程</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Gentle Holiday Notes Strip -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+      <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #C4842D;">
+        <span class="text-lg leading-none mt-0.5">🎄</span>
+        <div class="space-y-1">
+          <div class="font-semibold text-sm" style="color: #9E671C;">聖誕點燈截止提醒</div>
+          <p class="text-xs ink-muted leading-relaxed">Fed Square 聖誕樹展至 <strong class="ink-main">12/25</strong>、Birrarung Marr 嘉年華到 <strong class="ink-main">12/24</strong>；<strong class="ink-main">12/25 餐廳請務必先預約</strong>。</p>
+        </div>
+      </div>
+      <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #C86D51;">
+        <span class="text-lg leading-none mt-0.5">🗓️</span>
+        <div class="space-y-1">
+          <div class="font-semibold text-sm" style="color: #A85238;">女王市場夜市時間修正</div>
+          <p class="text-xs ink-muted leading-relaxed">2026 聖誕夜市為 12/2、9、16，<strong class="ink-main">12/23（三）建議逛白天市場</strong>，或步行去住宿旁的 <strong class="ink-main">South Melbourne Market</strong>。</p>
+        </div>
+      </div>
+      <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #3E7B6E;">
+        <span class="text-lg leading-none mt-0.5">⛵</span>
+        <div class="space-y-1">
+          <div class="font-semibold text-sm" style="color: #2F6358;">已補齊原空白日 12/29</div>
+          <p class="text-xs ink-muted leading-relaxed">推薦搭渡輪遊 <strong class="ink-main">Williamstown 海港</strong>，或騎單車走 <strong class="ink-main">Abbotsford 修道院＋亞拉河道</strong>，悠閒收尾。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segmented Pill Navigation -->
+    <nav class="nav-shell p-1.5 rounded-2xl flex flex-wrap gap-1.5" role="tablist">
+      <button data-tab="map" class="tab-btn tab-active flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🗺️ OpenStreetMap 地圖</button>
+      <button data-tab="timeline" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">📅 12/21–29 每日行程</button>
+      <button data-tab="dining" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🍽️ 餐廳與聖誕飲食</button>
+      <button data-tab="sights" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🏛️ 10km 景點與單車</button>
+      <button data-tab="planner" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🎒 我的收藏與檢查表</button>
+    </nav>
+
+    <!-- TAB 1: REAL OPENSTREETMAP INTERACTIVE MAP -->
+    <section id="tab-map" class="tab-panel space-y-5">
+      <!-- Map Filter Bar -->
+      <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold ink-muted mr-1">分類：</span>
+          <button data-map-cat="all" class="map-cat-btn pill-btn pill-active px-3.5 py-1.5 rounded-full text-xs font-medium">全部地點</button>
+          <button data-map-cat="event" class="map-cat-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🎉 限定活動</button>
+          <button data-map-cat="sight" class="map-cat-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🏛️ 必逛景點</button>
+          <button data-map-cat="dining" class="map-cat-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🍽️ 推薦餐飲</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="flex items-center gap-2 text-xs ink-muted">
+            <span>半徑：<strong id="radius-val" class="ink-main tabular-nums text-sm">10 km</strong></span>
+            <input id="radius-slider" type="range" min="1" max="10" step="0.5" value="10" class="w-24" />
+          </label>
+          <select id="zone-select" class="text-xs surface-soft ink-main rounded-xl px-3 py-2 focus:outline-none">
+            <option value="all">所有區域（7 大生活圈）</option>
+            <option value="CBD">Melbourne CBD (0–1.5km)</option>
+            <option value="South Melbourne & Southbank">South Melbourne / Southbank (1–3km)</option>
+            <option value="Carlton">Carlton 小義大利 (2–3km)</option>
+            <option value="Fitzroy & Collingwood">Fitzroy / Collingwood 文青區 (2.5–4km)</option>
+            <option value="Botanic & Parkville">植物園 / 動物園 / 亞拉河 (2–6km)</option>
+            <option value="St Kilda & Albert Park">St Kilda / Albert Park 海岸 (3–7km)</option>
+            <option value="Port & Williamstown">Port Melbourne / Williamstown (3.5–9km)</option>
+          </select>
+          <a href="./map.html" target="_blank" rel="noopener" class="btn-terracotta px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+            ↗ 另開全螢幕地圖分頁
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Real OpenStreetMap Container -->
+        <div class="lg:col-span-7 surface-card rounded-2xl p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold ink-main">墨爾本 CBD 10km OpenStreetMap 實景地圖</h2>
+            <div class="flex flex-wrap items-center gap-3 text-xs ink-muted">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #C86D51;"></span>活動</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #3E7B6E;"></span>景點</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #C4842D;"></span>餐飲</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: #B84A58;"></span>住宿</span>
+            </div>
+          </div>
+          <div id="osm-map"></div>
+          <div class="flex items-center justify-between text-xs ink-subtle">
+            <span>可縮放拖曳地圖、切換右上角底圖樣式，點擊任意圓點查看詳情。</span>
+            <a href="./map.html" target="_blank" rel="noopener" class="font-semibold underline" style="color:#C86D51;">展開全螢幕地圖 ↗</a>
+          </div>
+        </div>
+
+        <!-- Detail Panel & List -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div id="map-detail-card" class="surface-card rounded-2xl p-5 space-y-3.5"></div>
+          <div class="surface-card rounded-2xl p-5 flex-1 flex flex-col min-h-[230px] max-h-[300px]">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-bold tracking-wider uppercase ink-muted">符合條件地點 (<span id="map-list-count">0</span>)</h3>
+              <span class="text-xs ink-subtle">點擊立即飛到地圖位置</span>
+            </div>
+            <div id="map-item-list" class="overflow-y-auto space-y-1.5 pr-1 flex-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 9-DAY TIMELINE -->
+    <section id="tab-timeline" class="tab-panel hidden space-y-5">
+      <div class="flex gap-2.5 overflow-x-auto pb-2" id="day-selector"></div>
+      <div id="day-detail-view" class="grid grid-cols-1 lg:grid-cols-12 gap-5"></div>
+    </section>
+
+    <!-- TAB 3: DINING -->
+    <section id="tab-dining" class="tab-panel hidden space-y-5">
+      <div class="surface-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <div class="text-base font-bold ink-main flex items-center gap-2">🎅 12/25 聖誕節餐飲生存指南</div>
+          <p class="text-sm ink-muted leading-relaxed">
+            12/25（五）多數咖啡店、餐廳與 South Melbourne Market 皆公休。建議點選下方 <strong class="ink-main">「🎄 12/25 有開」</strong> 提早預訂 Southbank 河畔聖誕餐，或當天前往 <strong class="ink-main">Chinatown (Little Bourke St)</strong> 吃港點中餐。
+          </p>
+        </div>
+        <div class="space-y-2">
+          <div class="text-base font-bold ink-main flex items-center gap-2">💰 A$15–50 預算吃好料技巧</div>
+          <ul class="text-sm ink-muted space-y-1.5 list-disc pl-5">
+            <li><strong class="ink-main">EatClub App</strong>：CBD 離峰時段享 <strong class="ink-main">20%–50% 折扣</strong>，平日午餐超值。</li>
+            <li><strong class="ink-main">First Table App</strong>：預訂餐廳第一批早鳥座位享 <strong class="ink-main">餐點 50% OFF</strong>。</li>
+            <li><strong class="ink-main">住宿旁市場早餐</strong>：Montague St 步行 8 分鐘到 South Melbourne Market，A$7 Borek 超飽。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center gap-2.5">
+        <span class="text-xs font-semibold ink-muted mr-1">篩選條件：</span>
+        <button data-dine-filter="all" class="dine-filter-btn pill-btn pill-active px-3.5 py-1.5 rounded-full text-xs font-medium">全部餐飲</button>
+        <button data-dine-filter="budget" class="dine-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">💵 平價 ≤A$20</button>
+        <button data-dine-filter="mid" class="dine-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🍽️ 精選 A$20–50</button>
+        <button data-dine-filter="xmas" class="dine-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🎄 12/25 聖誕節有開</button>
+        <button data-dine-filter="cafe" class="dine-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🥐 咖啡 / 烘焙 / 市場</button>
+      </div>
+
+      <div id="dining-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- TAB 4: ATTRACTIONS & CYCLING -->
+    <section id="tab-sights" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold ink-main">🚴 路線 A：St Kilda 海岸單車圈（約 17 km）</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full surface-soft ink-muted">Lime / Blue Tongue</span>
+          </div>
+          <p class="text-sm ink-muted">整合你 Google Doc 的海岸路線，從南墨爾本出發，傍晚剛好在 St Kilda Pier 看免費野生小企鵝！</p>
+          <div class="space-y-2 text-sm">
+            <div class="flex items-center justify-between py-2 border-b border-[#EDE3D7]"><span>1. 2 Rebecca Walk / Montague St ➔ Albert Park Lake</span><span class="font-mono text-xs ink-muted">~2.8 km</span></div>
+            <div class="flex items-center justify-between py-2 border-b border-[#EDE3D7]"><span>2. Albert Park Lake ➔ St Kilda Pier（企鵝防波堤）</span><span class="font-mono text-xs ink-muted">~2.4 km</span></div>
+            <div class="flex items-center justify-between py-2 border-b border-[#EDE3D7]"><span>3. St Kilda Pier ➔ Point Ormond Lookout（夕陽高地）</span><span class="font-mono text-xs ink-muted">~2.2 km</span></div>
+            <div class="flex items-center justify-between py-2 border-b border-[#EDE3D7]"><span>4. Point Ormond ➔ Luna Park & Acland St 蛋糕街</span><span class="font-mono text-xs ink-muted">~1.6 km</span></div>
+            <div class="flex items-center justify-between py-1.5"><span>5. St Kilda Botanical Gardens ➔ 騎回南墨爾本</span><span class="font-mono text-xs ink-muted">~6.5 km</span></div>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold ink-main">🚲 路線 B：亞拉河文創單車線（約 15 km）</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full" style="background:#E6F0EC; color:#346A5E;">推薦給 12/23 或 12/29</span>
+          </div>
+          <p class="text-sm ink-muted">跳出 CBD！沿 Main Yarra Trail 河岸自行車道一路向東北騎，串聯百年修道院、森林划船與 Fitzroy 文青街。</p>
+          <div class="space-y-2 text-sm">
+            <div class="flex items-center justify-between py-2 border-b border-[#EDE3D7]"><span>1. Southbank ➔ Royal Botanic Gardens / 戰爭紀念館</span><span class="font-mono text-xs ink-muted">~2.5 km</span></div>
+            <div class="flex items-center justify-between py-2 border-b border-[#EDE3D7]"><span>2. 沿 Main Yarra Trail ➔ Abbotsford Convent 修道院</span><span class="font-mono text-xs ink-muted">~4.8 km</span></div>
+            <div class="flex items-center justify-between py-2 border-b border-[#EDE3D7]"><span>3. Collingwood 城市農場 ➔ Studley Park Boathouse</span><span class="font-mono text-xs ink-muted">~2.0 km</span></div>
+            <div class="flex items-center justify-between py-2 border-b border-[#EDE3D7]"><span>4. 騎進 Fitzroy（Gertrude / Brunswick St）吃午餐逛選物</span><span class="font-mono text-xs ink-muted">~2.6 km</span></div>
+            <div class="flex items-center justify-between py-1.5"><span>5. 經 Carlton Gardens 騎回南墨爾本</span><span class="font-mono text-xs ink-muted">~3.5 km</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-base font-bold ink-main pt-1">CBD 方圓 10 公里精選景點庫</h3>
+      <div id="sights-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- TAB 5: PLANNER & CHECKLIST -->
+    <section id="tab-planner" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold ink-main">📌 我的自訂加入行程清單</h3>
+              <p class="text-xs ink-muted mt-0.5">你在各分頁與全螢幕地圖點擊「加入行程」的項目都會同步在此。</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="copy-md-btn" class="btn-terracotta px-3.5 py-2 rounded-xl text-xs font-semibold">📋 複製 Markdown</button>
+              <button id="clear-saved-btn" class="btn-soft px-3 py-2 rounded-xl text-xs font-medium">清空</button>
+            </div>
+          </div>
+          <div id="saved-itinerary-list" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold ink-main">✅ 行前待辦檢查表</h3>
+            <span id="checklist-progress" class="text-xs font-mono px-2.5 py-1 rounded-full surface-soft ink-muted">0/8</span>
+          </div>
+          <div id="checklist-container" class="space-y-2.5 text-sm"></div>
+          <div class="pt-4 border-t border-[#EDE3D7] space-y-2.5 text-xs">
+            <div class="font-bold text-sm ink-main">🚇 交通速查備忘</div>
+            <ul class="space-y-1.5 ink-muted list-disc pl-4 leading-relaxed">
+              <li><strong class="ink-main">SkyBus</strong>：T3 發車至 Southern Cross（35 分鐘，來回 $988 已買）。</li>
+              <li><strong class="ink-main">Tap-and-Go</strong>：2026/6/21 起已支援信用卡／手機直接感應搭電車火車。</li>
+              <li><strong class="ink-main">Tram 109</strong>：Montague St 站直達 CBD (Collins St) 或往西到 Port Melbourne 海邊。</li>
+              <li><strong class="ink-main">Free Tram Zone</strong>：CBD 內（含 35 號復古環線）免費，出圈記得刷卡。</li>
+              <li><strong class="ink-main">單車</strong>：短程用 LimePrime ($113 + $10.2/分)；長程租 Blue Tongue，注意逾時 $1/分。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Day Assignment Modal -->
+  <div id="day-modal" class="fixed inset-0 bg-[#2C221B]/45 backdrop-blur-[2px] hidden items-center justify-center z-[2000] p-4">
+    <div class="surface-card rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="space-y-1">
+        <h3 class="text-base font-bold ink-main">要加入哪一天的行程？</h3>
+        <p id="modal-item-title" class="text-xs ink-muted"></p>
+      </div>
+      <div id="modal-day-buttons" class="grid grid-cols-3 gap-2"></div>
+      <div class="flex justify-end pt-1">
+        <button id="modal-close-btn" class="btn-soft px-4 py-1.5 rounded-xl text-xs font-medium">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const { CBD_CENTER, STAYS, PLACES, DAYS, DEFAULT_CHECKLIST } = window.MELBOURNE_DATA;
+    const STORAGE_KEY = 'melbourne_dashboard_2026_v1';
+
+    let state = {
+      activeTab: 'map',
+      mapCat: 'all',
+      mapRadius: 10,
+      mapZone: 'all',
+      selectedPlaceId: 'ev-myer',
+      selectedDay: '12/21',
+      dineFilter: 'all',
+      saved: {},
+      checked: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.saved) state.saved = parsed.saved;
+          if (parsed.checked) state.checked = parsed.checked;
+        }
+      } catch (e) {}
+    }
+    loadState();
+
+    window.addEventListener('storage', () => { loadState(); renderAll(); });
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ saved: state.saved, checked: state.checked }));
+      } catch (e) {}
+    }
+
+    const catLabel = c => c === 'event' ? '🎉 限定活動' : c === 'sight' ? '🏛️ 必逛景點' : '🍽️ 推薦餐飲';
+    const catColor = c => c === 'event' ? '#C86D51' : c === 'sight' ? '#3E7B6E' : '#C4842D';
+    const catTint  = c => c === 'event' ? '#F9EAE4' : c === 'sight' ? '#E4F0ED' : '#FBF1E1';
+
+    const getTotalSavedCount = () => Object.values(state.saved).reduce((s, a) => s + a.length, 0);
+    const getSavedDaysForPlace = id => Object.entries(state.saved).filter(([, ids]) => ids.includes(id)).map(([d]) => d);
+
+    function updateKPIs() {
+      document.getElementById('kpi-events').textContent = PLACES.filter(p => p.cat === 'event').length;
+      document.getElementById('kpi-sights').textContent = PLACES.filter(p => p.cat === 'sight').length;
+      document.getElementById('kpi-dining').textContent = PLACES.filter(p => p.cat === 'dining').length;
+      document.getElementById('kpi-saved').textContent = getTotalSavedCount();
+    }
+
+    // =========================================================================
+    // LEAFLET OPENSTREETMAP INIT
+    // =========================================================================
+    let osmMap = null, radiusCircle = null, markersLayer = null, markerById = {};
+
+    function initMap() {
+      if (typeof L === 'undefined') {
+        document.getElementById('osm-map').innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center p-6 text-center surface-soft rounded-2xl gap-2">
+            <div class="text-base font-bold ink-main">無法載入 OpenStreetMap 圖磚</div>
+            <p class="text-xs ink-muted">請確認網路連線，或直接在 Chrome / Edge 瀏覽器中開啟本檔案。</p>
+          </div>`;
+        return;
+      }
+      osmMap = L.map('osm-map').setView(CBD_CENTER, 13);
+      const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Tiles &copy; Esri'
+      });
+
+      const esriTopo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Tiles &copy; Esri'
+      });
+
+      const baseLayers = {};
+      let defaultAdded = false;
+      if (typeof L.maplibreGL === 'function') {
+        try {
+          const ofmLiberty = L.maplibreGL({
+            style: 'https://tiles.openfreemap.org/styles/liberty',
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://openfreemap.org">OpenFreeMap</a>'
+          });
+          const ofmBright = L.maplibreGL({
+            style: 'https://tiles.openfreemap.org/styles/bright',
+            attribution: '&copy; OpenStreetMap &copy; OpenFreeMap'
+          });
+          ofmLiberty.addTo(osmMap);
+          baseLayers['OpenFreeMap OSM 向量地圖（預設）'] = ofmLiberty;
+          baseLayers['OpenFreeMap 明亮風格'] = ofmBright;
+          defaultAdded = true;
+        } catch (e) {}
+      }
+      if (!defaultAdded) {
+        esriStreet.addTo(osmMap);
+      }
+      baseLayers['Esri 街道地圖（免 Key）'] = esriStreet;
+      baseLayers['Esri 地形旅遊地圖'] = esriTopo;
+
+      L.control.layers(baseLayers).addTo(osmMap);
+
+      radiusCircle = L.circle(CBD_CENTER, {
+        radius: 10000, color: '#C86D51', weight: 2, dashArray: '6 6', fillColor: '#C86D51', fillOpacity: 0.05
+      }).addTo(osmMap);
+
+      STAYS.forEach(s => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div style="width:16px;height:16px;background:#B84A58;border:2.5px solid #FFFBF5;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>`,
+          iconSize: [16, 16], iconAnchor: [8, 8]
+        });
+        L.marker([s.lat, s.lng], { icon, zIndexOffset: 500 })
+          .addTo(osmMap)
+          .bindTooltip(`🏨 ${s.name}`, { direction: 'top' })
+          .bindPopup(`<strong>🏨 ${s.name}</strong><br/><span style="font-size:12px;">${s.dates}<br/>${s.desc}</span>`);
+      });
+
+      markersLayer = L.layerGroup().addTo(osmMap);
+    }
+
+    // =========================================================================
+    // MODAL
+    // =========================================================================
+    function openDayModal(placeId) {
+      const place = PLACES.find(p => p.id === placeId);
+      if (!place) return;
+      document.getElementById('modal-item-title').textContent = `${place.name}（建議：${place.suggestedDay}）`;
+      const container = document.getElementById('modal-day-buttons');
+      container.innerHTML = '';
+      DAYS.forEach(d => {
+        const already = (state.saved[d.date] || []).includes(placeId);
+        const btn = document.createElement('button');
+        btn.className = `px-2 py-2.5 rounded-xl text-xs font-semibold transition ${already ? 'btn-terracotta' : 'btn-soft'}`;
+        btn.innerHTML = `${d.date} <span class="opacity-75">${d.weekday}</span>${already ? ' ✓' : ''}`;
+        btn.onclick = () => { toggleSave(d.date, placeId); closeDayModal(); };
+        container.appendChild(btn);
+      });
+      const modal = document.getElementById('day-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    window.openDayModal = openDayModal;
+
+    function closeDayModal() {
+      const modal = document.getElementById('day-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+    document.getElementById('modal-close-btn').onclick = closeDayModal;
+    document.getElementById('day-modal').addEventListener('click', e => { if (e.target.id === 'day-modal') closeDayModal(); });
+
+    function toggleSave(date, placeId) {
+      if (!state.saved[date]) state.saved[date] = [];
+      const idx = state.saved[date].indexOf(placeId);
+      if (idx >= 0) state.saved[date].splice(idx, 1);
+      else state.saved[date].push(placeId);
+      persist();
+      renderAll();
+    }
+    window.toggleSave = toggleSave;
+
+    // =========================================================================
+    // TAB 1: RENDER MAP & LIST
+    // =========================================================================
+    function getFilteredMapPlaces() {
+      return PLACES.filter(p => {
+        if (state.mapCat !== 'all' && p.cat !== state.mapCat) return false;
+        if (p.distCBD > state.mapRadius) return false;
+        if (state.mapZone !== 'all' && p.zone !== state.mapZone) return false;
+        return true;
+      }).sort((a, b) => a.distCBD - b.distCBD);
+    }
+
+    function renderMap(flyToSelected = false) {
+      const filtered = getFilteredMapPlaces();
+      document.getElementById('radius-val').textContent = `${state.mapRadius} km`;
+
+      if (filtered.length > 0 && !filtered.some(p => p.id === state.selectedPlaceId)) {
+        state.selectedPlaceId = filtered[0].id;
+      }
+
+      if (osmMap && markersLayer) {
+        radiusCircle.setRadius(state.mapRadius * 1000);
+        markersLayer.clearLayers();
+        markerById = {};
+
+        filtered.forEach(p => {
+          const isSel = p.id === state.selectedPlaceId;
+          const icon = L.divIcon({
+            className: '',
+            html: `<div class="custom-dot ${isSel ? 'selected' : ''}" style="width:14px;height:14px;background:${catColor(p.cat)};"></div>`,
+            iconSize: [14, 14], iconAnchor: [7, 7]
+          });
+          const m = L.marker([p.lat, p.lng], { icon, zIndexOffset: isSel ? 400 : 100 })
+            .addTo(markersLayer)
+            .bindTooltip(`${p.name} (${p.distCBD}km)`, { direction: 'top', offset: [0, -8] })
+            .on('click', () => {
+              state.selectedPlaceId = p.id;
+              renderMap(false);
+            });
+          markerById[p.id] = m;
+        });
+
+        if (flyToSelected) {
+          const sel = PLACES.find(p => p.id === state.selectedPlaceId);
+          if (sel) osmMap.flyTo([sel.lat, sel.lng], 15, { duration: 0.55 });
+        }
+      }
+
+      // Detail Card
+      const detailEl = document.getElementById('map-detail-card');
+      const sel = PLACES.find(p => p.id === state.selectedPlaceId);
+      if (!sel) {
+        detailEl.innerHTML = `<div class="text-sm ink-muted py-10 text-center">此篩選條件下沒有地點，請調整距離或區域。</div>`;
+      } else {
+        const savedDays = getSavedDaysForPlace(sel.id);
+        const osmUrl = `https://www.openstreetmap.org/?mlat=${sel.lat}&mlon=${sel.lng}#map=16/${sel.lat}/${sel.lng}`;
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${sel.lat},${sel.lng}`;
+        detailEl.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background: ${catTint(sel.cat)}; color: ${catColor(sel.cat)};">${catLabel(sel.cat)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs surface-soft ink-muted">${sel.zone}</span>
+            </div>
+            <h3 class="text-lg font-bold ink-main leading-snug">${sel.name}</h3>
+          </div>
+          <p class="text-sm ink-muted leading-relaxed">${sel.desc}</p>
+          <div class="grid grid-cols-2 gap-2.5 text-xs surface-soft rounded-xl p-3.5">
+            <div><span class="ink-subtle">距 CBD：</span><strong class="ink-main tabular-nums">${sel.distCBD} km</strong></div>
+            <div><span class="ink-subtle">距你住宿：</span><strong class="ink-main tabular-nums">${sel.distStay} km</strong></div>
+            <div class="col-span-2"><span class="ink-subtle">時間／期間：</span><span class="ink-main">${sel.dates}</span></div>
+            <div class="col-span-2"><span class="ink-subtle">費用／預算：</span><strong class="ink-main">${sel.price}</strong></div>
+            <div class="col-span-2"><span class="ink-subtle">交通方式：</span><span class="ink-main">${sel.transport}</span></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#EDE3D7]">
+            <button onclick="openDayModal('${sel.id}')" class="btn-terracotta px-4 py-2 rounded-xl text-xs font-semibold">
+              ${savedDays.length ? `✓ 已加入 ${savedDays.join(', ')}` : '＋ 加入指定日期行程'}
+            </button>
+            <div class="flex items-center gap-3 text-xs font-semibold">
+              <a href="./map.html?focus=${sel.id}" target="_blank" class="underline" style="color: #C86D51;">全螢幕定位 ↗</a>
+              <a href="${osmUrl}" target="_blank" rel="noopener" class="underline" style="color: #3E7B6E;">OSM ↗</a>
+              <a href="${gmapUrl}" target="_blank" rel="noopener" class="underline" style="color: #3E7B6E;">導航 ↗</a>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('map-list-count').textContent = filtered.length;
+      document.getElementById('map-item-list').innerHTML = filtered.map(p => {
+        const isSel = p.id === state.selectedPlaceId;
+        const saved = getSavedDaysForPlace(p.id).length > 0;
+        return `
+          <button onclick="selectMapPlace('${p.id}')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs flex items-center justify-between gap-2 transition ${
+            isSel ? 'surface-soft font-semibold ink-main border border-[#C86D51]' : 'hover:bg-[#F4ECE1] ink-muted border border-transparent'
+          }">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${catColor(p.cat)};"></span>
+              <span class="truncate">${p.name}</span>
+              ${saved ? '<span style="color:#3E7B6E;" class="shrink-0">★</span>' : ''}
+            </div>
+            <span class="font-mono ink-subtle shrink-0 tabular-nums">${p.distCBD} km</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.selectMapPlace = id => { state.selectedPlaceId = id; renderMap(true); };
+
+    // =========================================================================
+    // TAB 2: TIMELINE
+    // =========================================================================
+    function renderTimeline() {
+      document.getElementById('day-selector').innerHTML = DAYS.map(d => {
+        const active = d.date === state.selectedDay;
+        const addedCount = (state.saved[d.date] || []).length;
+        return `
+          <button onclick="selectDay('${d.date}')" class="shrink-0 px-4 py-2.5 rounded-2xl text-xs font-semibold transition flex flex-col items-center min-w-[88px] ${
+            active ? 'btn-terracotta shadow-sm' : 'surface-card ink-muted hover:border-[#C86D51]'
+          }">
+            <span class="text-sm">${d.date}</span>
+            <span class="text-xs font-normal opacity-85 mt-0.5">${d.weekday}${addedCount ? ` · ★${addedCount}` : (d.date === '12/29' ? ' · 補齊' : '')}</span>
+          </button>
+        `;
+      }).join('');
+
+      const day = DAYS.find(d => d.date === state.selectedDay) || DAYS[0];
+      const addedIds = state.saved[day.date] || [];
+
+      document.getElementById('day-detail-view').innerHTML = `
+        <div class="lg:col-span-7 space-y-5">
+          <div class="surface-card rounded-2xl p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-lg font-bold ink-main">${day.date}（${day.weekday}）｜${day.title}</h2>
+              <span class="text-xs px-3 py-1 rounded-full surface-soft ink-muted">🏨 ${day.stay}</span>
+            </div>
+            <div class="text-sm px-4 py-3 rounded-xl surface-soft ink-main" style="border-left: 4px solid ${day.alertColor};">${day.alert}</div>
+            <div class="space-y-2.5 pt-1">
+              <div class="text-xs font-bold tracking-wider uppercase ink-subtle">📄 來自你的 Google Doc 既有規劃</div>
+              ${day.docPlans.map(item => `
+                <div class="flex items-start gap-3 p-3 rounded-xl surface-soft text-sm">
+                  <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FFFBF5] border border-[#E2D5C5] ink-main shrink-0">${item.time}</span>
+                  <span class="ink-main leading-relaxed">${item.text}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="space-y-2.5 pt-3 border-t border-[#EDE3D7]">
+              <div class="text-xs font-bold tracking-wider uppercase ink-subtle">★ 你在這天新增收藏的項目 (${addedIds.length})</div>
+              ${addedIds.length === 0
+                ? `<div class="text-xs ink-subtle italic py-2">尚未從儀表板新增項目到這一天，可點擊右側推薦卡片的「＋ 加入這天」。</div>`
+                : addedIds.map(id => {
+                    const p = PLACES.find(x => x.id === id);
+                    if (!p) return '';
+                    return `
+                      <div class="flex items-center justify-between gap-2 p-3 rounded-xl text-sm" style="background:#F9EAE4; border:1px solid #EBC7B8;">
+                        <div><strong class="ink-main">${p.name}</strong> <span class="text-xs ink-muted ml-1">(${p.zone})</span></div>
+                        <button onclick="toggleSave('${day.date}', '${p.id}')" class="btn-soft text-xs px-2.5 py-1 rounded-lg shrink-0">移除</button>
+                      </div>`;
+                  }).join('')
+              }
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 surface-card rounded-2xl p-6 space-y-4">
+          <div class="text-xs font-bold tracking-wider uppercase ink-subtle">💡 當日精選加碼推薦（順路／期間限定）</div>
+          <div class="space-y-3.5">
+            ${day.recs.map(r => {
+              const p = PLACES.find(x => x.id === r.id);
+              if (!p) return '';
+              const isAdded = addedIds.includes(p.id);
+              return `
+                <div class="p-4 rounded-xl surface-soft space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-bold text-sm ink-main leading-snug">${p.name}</div>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0" style="background:${catTint(p.cat)}; color:${catColor(p.cat)};">${p.distCBD}km</span>
+                  </div>
+                  <p class="text-xs ink-muted leading-relaxed">${r.note}</p>
+                  <div class="flex items-center justify-between pt-1">
+                    <a href="./map.html?focus=${p.id}" target="_blank" class="text-xs underline font-medium" style="color:#3E7B6E;">地圖位置 ↗</a>
+                    <button onclick="toggleSave('${day.date}', '${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${isAdded ? 'btn-terracotta' : 'btn-soft'}">${isAdded ? '✓ 已加入這天' : '＋ 加入這天'}</button>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+    window.selectDay = d => { state.selectedDay = d; renderTimeline(); };
+
+    // =========================================================================
+    // TAB 3: DINING
+    // =========================================================================
+    function renderDining() {
+      const items = PLACES.filter(p => p.cat === 'dining').filter(p => {
+        if (state.dineFilter === 'all') return true;
+        if (state.dineFilter === 'xmas') return p.xmasOpen;
+        if (state.dineFilter === 'budget') return p.budget === 'budget';
+        if (state.dineFilter === 'mid') return p.budget === 'mid';
+        if (state.dineFilter === 'cafe') return p.budget === 'cafe' || p.tags.includes('市場必吃');
+        return true;
+      });
+      document.getElementById('dining-grid').innerHTML = items.map(p => {
+        const savedDays = getSavedDaysForPlace(p.id);
+        return `
+          <div class="surface-card card-hover rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs px-2.5 py-0.5 rounded-full surface-soft ink-muted">${p.zone} · ${p.distCBD}km</span>
+                ${p.xmasOpen
+                  ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:#E4F0ED; color:#2F6358;">🎄 12/25 有開</span>`
+                  : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:#FBF1E1; color:#9E671C;">${p.price}</span>`}
+              </div>
+              <h3 class="text-base font-bold ink-main leading-snug">${p.name}</h3>
+              <p class="text-xs ink-muted leading-relaxed">${p.desc}</p>
+              <div class="text-xs ink-subtle">📍 ${p.transport} · 距住宿 ${p.distStay}km</div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-[#EDE3D7]">
+              <button onclick="openDayModal('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${savedDays.length ? 'btn-terracotta' : 'btn-soft'}">${savedDays.length ? `✓ ${savedDays.join(', ')}` : '＋ 加入行程'}</button>
+              <a href="./map.html?focus=${p.id}" target="_blank" class="text-xs font-semibold underline" style="color: #3E7B6E;">在地圖上看 ↗</a>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 4: SIGHTS
+    // =========================================================================
+    function renderSights() {
+      const items = PLACES.filter(p => p.cat === 'sight').sort((a, b) => a.distCBD - b.distCBD);
+      document.getElementById('sights-grid').innerHTML = items.map(p => {
+        const savedDays = getSavedDaysForPlace(p.id);
+        return `
+          <div class="surface-card card-hover rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs px-2.5 py-0.5 rounded-full surface-soft ink-muted">${p.zone}</span>
+                <span class="text-xs font-mono font-semibold tabular-nums" style="color: #3E7B6E;">CBD ${p.distCBD}km · 住宿 ${p.distStay}km</span>
+              </div>
+              <h3 class="text-base font-bold ink-main leading-snug">${p.name}</h3>
+              <p class="text-xs ink-muted leading-relaxed">${p.desc}</p>
+              <div class="text-xs ink-subtle space-y-0.5"><div>🕒 ${p.dates}</div><div>🚇 ${p.transport}</div></div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-[#EDE3D7]">
+              <button onclick="openDayModal('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${savedDays.length ? 'btn-terracotta' : 'btn-soft'}">${savedDays.length ? `✓ ${savedDays.join(', ')}` : '＋ 加入行程'}</button>
+              <a href="./map.html?focus=${p.id}" target="_blank" class="text-xs font-semibold underline" style="color: #3E7B6E;">在地圖上看 ↗</a>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 5: PLANNER
+    // =========================================================================
+    function renderPlanner() {
+      const savedContainer = document.getElementById('saved-itinerary-list');
+      if (getTotalSavedCount() === 0) {
+        savedContainer.innerHTML = `<div class="text-sm ink-muted surface-soft rounded-xl p-8 text-center border-dashed">目前尚未收藏任何項目。<br/><span class="text-xs ink-subtle">去「OpenStreetMap 地圖」、「餐廳」或「景點」點「＋ 加入行程」，就能組裝專屬清單！</span></div>`;
+      } else {
+        savedContainer.innerHTML = DAYS.filter(d => (state.saved[d.date] || []).length > 0).map(d => {
+          const ids = state.saved[d.date];
+          return `
+            <div class="surface-soft rounded-xl p-4 space-y-2.5">
+              <div class="text-sm font-bold ink-main">${d.date}（${d.weekday}）｜${d.title}</div>
+              <div class="space-y-1.5">
+                ${ids.map(id => {
+                  const p = PLACES.find(x => x.id === id);
+                  if (!p) return '';
+                  return `
+                    <div class="flex items-center justify-between gap-2 text-xs surface-card rounded-lg px-3 py-2">
+                      <span>${catLabel(p.cat)} <strong class="ink-main">${p.name}</strong> <span class="ink-subtle">(${p.price})</span></span>
+                      <button onclick="toggleSave('${d.date}', '${p.id}')" class="text-xs ink-subtle hover:text-[#B84A58]">✕</button>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const doneCount = DEFAULT_CHECKLIST.filter(c => state.checked[c.id]).length;
+      document.getElementById('checklist-progress').textContent = `${doneCount} / ${DEFAULT_CHECKLIST.length}`;
+      document.getElementById('checklist-container').innerHTML = DEFAULT_CHECKLIST.map(c => {
+        const isDone = !!state.checked[c.id];
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl surface-soft cursor-pointer hover:border-[#C86D51] transition">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${c.id}')" class="mt-1" />
+            <span class="text-xs leading-relaxed ${isDone ? 'line-through ink-subtle' : 'ink-main'}">
+              ${c.urgent && !isDone ? `<span class="font-bold mr-1" style="color:#B84A58;">[優先]</span>` : ''}${c.text}
+            </span>
+          </label>`;
+      }).join('');
+    }
+    window.toggleCheck = id => { state.checked[id] = !state.checked[id]; persist(); renderPlanner(); };
+
+    document.getElementById('copy-md-btn').onclick = () => {
+      let md = '# 墨爾本 12/21–12/29 新增行程清單\n\n';
+      DAYS.forEach(d => {
+        const ids = state.saved[d.date] || [];
+        if (ids.length > 0) {
+          md += `## ${d.date}（${d.weekday}）${d.title}\n`;
+          ids.forEach(id => {
+            const p = PLACES.find(x => x.id === id);
+            if (p) md += `- ${p.name}（${p.zone}，距CBD ${p.distCBD}km，${p.price}）\n`;
+          });
+          md += '\n';
+        }
+      });
+      navigator.clipboard?.writeText(md).then(() => {
+        const btn = document.getElementById('copy-md-btn');
+        btn.textContent = '✓ 已複製 Markdown！';
+        setTimeout(() => btn.textContent = '📋 複製 Markdown', 2000);
+      });
+    };
+    document.getElementById('clear-saved-btn').onclick = () => { state.saved = {}; persist(); renderAll(); };
+
+    // Tab switching (invalidate Leaflet map size when returning to map tab!)
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        state.activeTab = target;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+        if (target === 'map' && osmMap) setTimeout(() => osmMap.invalidateSize(), 100);
+      });
+    });
+
+    document.querySelectorAll('.map-cat-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.mapCat = btn.dataset.mapCat;
+        document.querySelectorAll('.map-cat-btn').forEach(b => b.classList.remove('pill-active'));
+        btn.classList.add('pill-active');
+        renderMap(false);
+      };
+    });
+    document.getElementById('radius-slider').oninput = e => { state.mapRadius = parseFloat(e.target.value); renderMap(false); };
+    document.getElementById('zone-select').onchange = e => { state.mapZone = e.target.value; renderMap(false); };
+    document.querySelectorAll('.dine-filter-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.dineFilter = btn.dataset.dineFilter;
+        document.querySelectorAll('.dine-filter-btn').forEach(b => b.classList.remove('pill-active'));
+        btn.classList.add('pill-active');
+        renderDining();
+      };
+    });
+
+    function renderAll() {
+      updateKPIs();
+      renderMap(false);
+      renderTimeline();
+      renderDining();
+      renderSights();
+      renderPlanner();
+    }
+
+    initMap();
+    renderAll();
+  </script>
+</body>
+</html>
