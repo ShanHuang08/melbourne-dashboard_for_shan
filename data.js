@@ -231,6 +231,15 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/28'
     },
     {
+      id: 'si-yarracruise', cat: 'sight', name: '亞拉河遊船｜Southbank Promenade 2 號泊位售票亭',
+      zone: 'South Melbourne & Southbank', distCBD: 0.3, distStay: 2.4, lat: -37.8200, lng: 144.9652,
+      dates: '12/23（三）10:00 確定出發（建議提前 15 分鐘報到）', price: '已安排／遊船票',
+      transport: 'Southbank Promenade Berth 2（Southgate / Princes Bridge 旁）',
+      desc: '從 Southbank Promenade 2 號泊位售票亭登船出發，沿亞拉河欣賞墨爾本市中心天際線、植物園與海港河岸風光。',
+      tags: ['確定行程', '12/23 10:00', '2號泊位'],
+      suggestedDay: '12/23'
+    },
+    {
       id: 'si-qvm', cat: 'sight', name: 'Queen Victoria Market 維多利亞女王市場（白天）',
       zone: 'CBD', distCBD: 1.5, distStay: 2.8, lat: -37.8076, lng: 144.9568,
       dates: '週二/四/五/六/日（12/23 週三聖誕週通常加開白天；12/25休）', price: '免費入場',
@@ -562,17 +571,18 @@ window.MELBOURNE_DATA = {
       ]
     },
     {
-      date: '12/23', weekday: '週三', title: '雙市場美食日 × 聖誕彩排夜 / 星空電影 / NBL',
+      date: '12/23', weekday: '週三', title: '亞拉河遊船 × 女王市場彈性漫遊',
       stay: 'Montague St Airbnb',
-      alert: '⚠️ 女王市場聖誕夜市只到 12/16！今天改逛白天市場最對味',
-      alertColor: '#C4842D',
+      alert: '🚢 10:00 亞拉河遊船從 Southbank Promenade 2 號泊位售票亭出發（建議提前 15 分鐘抵達）；女王市場白天視狀況彈性逛即可',
+      alertColor: '#3E7B6E',
       docPlans: [
-        { time: '白天', text: 'Queen Victoria Market 維多利亞女王市場（白天逛熟食與伴手禮）' },
-        { time: '晚上', text: '二選一：Carols by Candlelight 彩排夜 OR 20:00 NBL 職籃（John Cain Arena）' }
+        { time: '10:00', text: '亞拉河遊船（確定行程｜從 Southbank Promenade 2 號泊位售票亭出發）' },
+        { time: '白天（彈性）', text: 'Queen Victoria Market 維多利亞女王市場（白天逛熟食與伴手禮，視狀況安排）' }
       ],
       recs: [
-        { id: 'si-smm', note: '早上先在住宿旁 South Melbourne Market 吃 A$7 Borek 當早餐！' },
-        { id: 'ev-moonlight', note: '晚間新選項 C：植物園 Moonlight Cinema 聖誕經典電影最後一晚！' }
+        { id: 'si-yarracruise', note: '已標記於地圖！點此可直接查看 2 號泊位位置並開啟路線導航' },
+        { id: 'si-smm', note: '時間充裕也可逛住宿旁 South Melbourne Market 吃 A$7 Borek' },
+        { id: 'ev-moonlight', note: '晚間彈性提案：植物園 Moonlight Cinema 聖誕經典電影最後一晚！' }
       ]
     },
     {
