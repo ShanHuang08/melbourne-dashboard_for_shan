@@ -169,6 +169,33 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/26'
     },
     {
+      id: 'si-coles-portmelb', cat: 'sight', name: 'Coles Port Melbourne（離住宿最近大型超市！）',
+      zone: 'Port & Williamstown', distCBD: 3.0, distStay: 0.8, lat: -37.8364, lng: 144.9422,
+      dates: '每日 06:00–22:00（12/25 聖誕節休）', price: '超市採買',
+      transport: '249 Bay St, Port Melbourne（Airbnb 步行約 8 分鐘）',
+      desc: '離你 Port Melbourne 住宿最近的大型 Coles 超市！買早餐牛奶、水果、礦泉水、Tim Tam 餅乾、袋鼠餅乾與澳洲伴手禮最方便。',
+      tags: ['Coles超市', '離住宿超近', '伴手禮採買'],
+      suggestedDay: '12/22'
+    },
+    {
+      id: 'si-coles-southerncross', cat: 'sight', name: 'Coles Southern Cross（Atlantis 飯店旁超市）',
+      zone: 'CBD', distCBD: 1.2, distStay: 1.8, lat: -37.8165, lng: 144.9531,
+      dates: '每日 06:00–23:00（12/25 休）', price: '超市採買',
+      transport: 'Spencer Outlet Centre 內（Atlantis 飯店步行 3 分鐘）',
+      desc: '第一晚住 Atlantis Hotel 或搭 SkyBus 抵達時最順路的 Coles 超市，開到晚上 11 點，補水補零食超方便。',
+      tags: ['Coles超市', '第一晚補給', '開到23:00'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'si-coles-cbd', cat: 'sight', name: 'Coles Melbourne Central（CBD 核心門市）',
+      zone: 'CBD', distCBD: 1.0, distStay: 2.9, lat: -37.8104, lng: 144.9628,
+      dates: '每日 06:00–23:00（12/25 休）', price: '超市採買',
+      transport: 'Melbourne Central 地下樓（州立圖書館對面）',
+      desc: '逛 CBD 州立圖書館或商場時順路採買零食飲料與澳洲伴手禮的市中心大型 Coles。',
+      tags: ['Coles超市', 'CBD順路', '伴手禮採買'],
+      suggestedDay: '12/21'
+    },
+    {
       id: 'si-skydeck', cat: 'sight', name: 'Melbourne Skydeck 尤里卡 88 樓觀景台',
       zone: 'South Melbourne & Southbank', distCBD: 0.4, distStay: 2.3, lat: -37.8213, lng: 144.9646,
       dates: '每日營業（含 12/25 聖誕節！）', price: '約 A$32 起',
@@ -818,6 +845,24 @@ window.MELBOURNE_DATA = {
       transport: '1–5 Wheat Rd, Darling Harbour（Cockle Bay 與 King St Wharf 交界）',
       desc: '就在達令港同一排水岸步道上！SEA LIFE 主打壯觀海底玻璃隧道看鯊魚與儒艮，隔壁 WILD LIFE 則可室內吹冷氣近距離看無尾熊與袋鼠。',
       tags: ['雪梨', '室內避暑', '水族館＆動物園'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'syd-si-coles-worldsq', city: 'sydney', cat: 'sight', name: 'Coles World Square（雪梨市中心大型超市）',
+      zone: '雪梨達令港', distCBD: 0.9, distStay: 0.9, lat: -33.8769, lng: 151.2066,
+      dates: '每日 06:00–00:00（營業到午夜！）', price: '超市採買',
+      transport: '644 George St（從達令港／唐人街步行約 6 分鐘）',
+      desc: '雪梨市中心營業時間超長的 Coles 大型超市！跨年夜前買水、零食、野餐食物或回國伴手禮都非常方便。',
+      tags: ['雪梨', 'Coles超市', '開到午夜'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'syd-si-coles-wynyard', city: 'sydney', cat: 'sight', name: 'Coles Wynyard（King St Wharf 旁超市）',
+      zone: '雪梨達令港', distCBD: 0.6, distStay: 0.6, lat: -33.8662, lng: 151.2063,
+      dates: '每日 06:00–22:00', price: '超市採買',
+      transport: '301 George St（從 King Street Wharf 步行約 5 分鐘）',
+      desc: '離達令港北側 King Street Wharf 與 Barangaroo 最近的 Coles 超市，散步順路補給飲料與日常用品超方便。',
+      tags: ['雪梨', 'Coles超市', 'King St Wharf旁'],
       suggestedDay: '12/29'
     },
     {
