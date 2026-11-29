@@ -60,10 +60,23 @@
     /* Leaflet Warm Styling */
     #osm-map {
       width: 100%;
-      height: 520px;
-      border-radius: 16px;
+      height: 260px;
+      border-radius: 14px;
       border: 1px solid #E2D5C5;
       z-index: 1;
+    }
+    @media (min-width: 1024px) {
+      #osm-map {
+        height: 520px;
+        border-radius: 16px;
+      }
+    }
+    @keyframes detailPulse {
+      0% { box-shadow: 0 0 0 0 rgba(200, 109, 81, 0.45); border-color: #C86D51; }
+      100% { box-shadow: 0 0 0 8px rgba(200, 109, 81, 0); border-color: #E8DDD0; }
+    }
+    .detail-pulse {
+      animation: detailPulse 0.65s ease-out;
     }
     .custom-dot {
       border-radius: 9999px;
@@ -187,32 +200,39 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
         <!-- Real OpenStreetMap Container -->
-        <div class="lg:col-span-7 surface-card rounded-2xl p-5 flex flex-col gap-3">
+        <div class="lg:col-span-7 surface-card rounded-2xl p-3.5 sm:p-5 flex flex-col gap-2.5 sm:gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-bold ink-main">墨爾本 CBD 10km OpenStreetMap 實景地圖</h2>
-            <div class="flex flex-wrap items-center gap-3 text-xs ink-muted">
+            <div class="flex items-center justify-between w-full lg:w-auto gap-2">
+              <h2 class="text-sm sm:text-base font-bold ink-main">墨爾本 CBD 10km 實景地圖</h2>
+              <button id="toggle-map-btn" type="button" class="lg:hidden btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0">
+                ▲ 收合地圖
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs ink-muted">
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #C86D51;"></span>活動</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #3E7B6E;"></span>景點</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #C4842D;"></span>餐飲</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: #B84A58;"></span>住宿</span>
             </div>
           </div>
-          <div id="osm-map"></div>
-          <div class="flex items-center justify-between text-xs ink-subtle">
-            <span>可縮放拖曳地圖、切換右上角底圖樣式，點擊任意圓點查看詳情。</span>
-            <a href="./map.html" target="_blank" rel="noopener" class="font-semibold underline" style="color:#C86D51;">展開全螢幕地圖 ↗</a>
+          <div id="osm-map-body" class="space-y-2.5 sm:space-y-3">
+            <div id="osm-map"></div>
+            <div class="flex items-center justify-between text-[11px] sm:text-xs ink-subtle gap-2">
+              <span>點地圖圓點可即時更新下方詳情卡。</span>
+              <a href="./map.html" target="_blank" rel="noopener" class="font-semibold underline shrink-0" style="color:#C86D51;">全螢幕地圖 ↗</a>
+            </div>
           </div>
         </div>
 
         <!-- Detail Panel & List -->
-        <div class="lg:col-span-5 flex flex-col gap-5">
-          <div id="map-detail-card" class="surface-card rounded-2xl p-5 space-y-3.5"></div>
-          <div class="surface-card rounded-2xl p-5 flex-1 flex flex-col min-h-[230px] max-h-[300px]">
+        <div class="lg:col-span-5 flex flex-col gap-4 lg:gap-5">
+          <div id="map-detail-card" class="surface-card rounded-2xl p-4 sm:p-5 space-y-3 sm:space-y-3.5 scroll-mt-4"></div>
+          <div class="surface-card rounded-2xl p-4 sm:p-5 flex-1 flex flex-col min-h-[230px] max-h-[380px] lg:max-h-[300px]">
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-xs font-bold tracking-wider uppercase ink-muted">符合條件地點 (<span id="map-list-count">0</span>)</h3>
-              <span class="text-xs ink-subtle">點擊立即飛到地圖位置</span>
+              <span class="text-xs ink-subtle">點擊查看詳情與地圖位置</span>
             </div>
             <div id="map-item-list" class="overflow-y-auto space-y-1.5 pr-1 flex-1"></div>
           </div>
@@ -545,6 +565,7 @@
             .on('click', () => {
               state.selectedPlaceId = p.id;
               renderMap(false);
+              highlightDetailCard(true);
             });
           markerById[p.id] = m;
         });
@@ -612,7 +633,32 @@
       }).join('');
     }
 
-    window.selectMapPlace = id => { state.selectedPlaceId = id; renderMap(true); };
+    function highlightDetailCard(scrollOnMobile = false) {
+      const card = document.getElementById('map-detail-card');
+      if (!card) return;
+      card.classList.remove('detail-pulse');
+      void card.offsetWidth;
+      card.classList.add('detail-pulse');
+      if (scrollOnMobile && window.innerWidth < 1024) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    const toggleMapBtn = document.getElementById('toggle-map-btn');
+    if (toggleMapBtn) {
+      toggleMapBtn.addEventListener('click', () => {
+        const body = document.getElementById('osm-map-body');
+        const collapsed = body.classList.toggle('hidden');
+        toggleMapBtn.textContent = collapsed ? '▼ 展開地圖' : '▲ 收合地圖';
+        if (!collapsed && osmMap) setTimeout(() => osmMap.invalidateSize(), 100);
+      });
+    }
+
+    window.selectMapPlace = id => {
+      state.selectedPlaceId = id;
+      renderMap(true);
+      highlightDetailCard(true);
+    };
 
     // =========================================================================
     // TAB 2: TIMELINE
