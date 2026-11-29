@@ -248,6 +248,96 @@ window.MELBOURNE_DATA = {
       tags: ['你的行程', '白天市場', '伴手禮'],
       suggestedDay: '12/23'
     },
+    {
+      id: 'si-flinders', cat: 'sight', name: 'Flinders Street Station 弗林德斯街火車站（1910）',
+      zone: 'CBD', distCBD: 0, distStay: 2.6, lat: -37.8183, lng: 144.9671,
+      dates: '每日開放（外觀 24 小時好拍）', price: '免費',
+      transport: 'CBD 步行核心（Fed Square 正對面）',
+      desc: '墨爾本最具代表性的 1910 年愛德華巴洛克式金色圓頂地標！正門一排經典老時鐘是當地人最常約見面的「Under the Clocks」。',
+      tags: ['CBD歷史建築', '免費步行', '必拍地標'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'si-stpauls', cat: 'sight', name: "St Paul's Cathedral 聖保羅座堂（1891）",
+      zone: 'CBD', distCBD: 0.2, distStay: 2.7, lat: -37.8169, lng: 144.9676,
+      dates: '每日開放（免費入內參觀，請保持安靜）', price: '免費',
+      transport: 'Flinders St 與 Swanston St 交叉口（火車站斜對面）',
+      desc: '1891 年完工的哥德復興式砂岩大教堂，內部彩繪玻璃、花磚地板與巨型管風琴極為壯觀，從車站過馬路 1 分鐘就能走進去感受寧靜氛圍。',
+      tags: ['CBD歷史建築', '免費入內', '哥德建築'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'si-statelib', cat: 'sight', name: 'State Library Victoria 維多利亞州立圖書館（1856）',
+      zone: 'CBD', distCBD: 1, distStay: 3.1, lat: -37.8098, lng: 144.9652,
+      dates: '每日 10:00–18:00（12/25–26 休）', price: '免費',
+      transport: '328 Swanston St, CBD（Melbourne Central 對面）',
+      desc: '澳洲最古老的公共圖書館！必上 6 樓俯瞰 1913 年落成的「La Trobe 八角形圓頂閱覽室」，對稱放射狀書桌美到像電影場景。',
+      tags: ['CBD歷史建築', '免費入內', '必拍圓頂'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'si-royalarcade', cat: 'sight', name: 'Royal Arcade 皇家拱廊（1870）',
+      zone: 'CBD', distCBD: 0.5, distStay: 2.6, lat: -37.8144, lng: 144.9642,
+      dates: '每日白天開放步行穿越（12/25 休）', price: '免費',
+      transport: 'Bourke St Mall 與 Little Collins St 之間',
+      desc: '澳洲現存最古老的維多利亞式購物拱廊（1870 年）！黑白棋盤格地板、玻璃採光屋頂，南端還有每小時敲鐘的傳奇巨人雕像 Gog & Magog。',
+      tags: ['CBD歷史建築', '免費步行', '百年拱廊'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'si-blockarcade', cat: 'sight', name: 'Block Arcade 布洛克拱廊（1892）',
+      zone: 'CBD', distCBD: 0.4, distStay: 2.6, lat: -37.8154, lng: 144.9646,
+      dates: '每日白天開放步行穿越（12/25 休）', price: '免費',
+      transport: '282 Collins St, CBD（皇家拱廊步行 1 分鐘）',
+      desc: '仿米蘭艾曼紐二世迴廊打造的 19 世紀華麗拱廊，地面鋪滿義大利進口馬賽克瓷磚與挑高雕花穹頂，可與 Royal Arcade 串成散步路線。',
+      tags: ['CBD歷史建築', '免費步行', '馬賽克地磚'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'si-townhall', cat: 'sight', name: 'Melbourne Town Hall 墨爾本市政廳（1870）',
+      zone: 'CBD', distCBD: 0.4, distStay: 2.8, lat: -37.8150, lng: 144.9665,
+      dates: '外觀 24 小時（聖誕期間晚間有光雕投影！）', price: '免費',
+      transport: '90–130 Swanston St, CBD（Collins St 轉角）',
+      desc: '氣派的法式第二帝國風格歷史地標，披頭四 1964 年曾在此陽台向萬人揮手！聖誕期間夜晚外牆常有節慶燈光投影，非常值得順路駐足。',
+      tags: ['CBD歷史建築', '免費步行', '聖誕光雕'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'si-manchester', cat: 'sight', name: 'Manchester Unity Building 曼徹斯特聯合大樓（1932）',
+      zone: 'CBD', distCBD: 0.3, distStay: 2.7, lat: -37.8153, lng: 144.9662,
+      dates: '週一至週六白天可走進一樓拱廊大廳參觀', price: '免費（一樓大廳）',
+      transport: '220 Collins St, CBD（市政廳正對面）',
+      desc: '墨爾本最具代表性的 1932 年哥德式 Art Deco 摩天大樓！一定要走進一樓小拱廊欣賞挑高大理石、鍍金天花板與復古電梯指針大廳。',
+      tags: ['CBD歷史建築', 'Art Deco', '私房建築'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'si-gaol', cat: 'sight', name: 'Old Melbourne Gaol 舊墨爾本監獄（1842）',
+      zone: 'CBD', distCBD: 1.2, distStay: 3.2, lat: -37.8078, lng: 144.9653,
+      dates: '每日 10:00–17:00（12/25 休）', price: '約 A$35（外觀免費）',
+      transport: '377 Russell St, CBD（州立圖書館步行 3 分鐘）',
+      desc: '1842 年建成的玄武岩百年古監獄，澳洲傳奇大盜 Ned Kelly 曾關押於此。三層樓陰森牢房與歷史文物保存完整，走路即可從圖書館順遊。',
+      tags: ['CBD歷史建築', '百年古蹟', '人文歷史'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'si-parliament', cat: 'sight', name: 'Parliament House 維多利亞州議會大廈（1856）',
+      zone: 'CBD', distCBD: 1, distStay: 3.5, lat: -37.8110, lng: 144.9738,
+      dates: '外觀 24 小時（非開會日平日有免費導覽）', price: '免費',
+      transport: 'Spring St, CBD（Bourke St 盡頭，Free Tram Zone）',
+      desc: '坐落於 Bourke St 東端制高點的希臘古典復興列柱建築，階梯氣勢磅礴，是墨爾本婚紗與建築攝影聖地，非開會日可免費參加內部導覽。',
+      tags: ['CBD歷史建築', '免費導覽', '古典列柱'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'si-stpatricks', cat: 'sight', name: "St Patrick's Cathedral 聖派翠克主教座堂（1858）",
+      zone: 'CBD', distCBD: 1.2, distStay: 3.8, lat: -37.8101, lng: 144.9765,
+      dates: '每日開放（免費入內參觀）', price: '免費',
+      transport: '1 Cathedral Pl, East Melbourne（議會大廈後方步行 3 分鐘）',
+      desc: '全澳洲最高大的哥德復興式藍石天主教堂，三座高聳尖塔氣勢非凡！內部極為寧靜莊嚴，旁邊花園散步非常舒服，與議會大廈完美順遊。',
+      tags: ['CBD歷史建築', '免費入內', '澳洲最大教堂'],
+      suggestedDay: '12/24'
+    },
 
     // --- DINING ---
     {
