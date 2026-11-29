@@ -249,6 +249,78 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/28'
     },
     {
+      id: 'si-sandridge', cat: 'sight', name: 'Sandridge Beach 沙脊海灘',
+      zone: 'Port & Williamstown', distCBD: 5.0, distStay: 2.4, lat: -37.8407, lng: 144.9182,
+      dates: '每日開放', price: '免費',
+      transport: '沿 Bay Trail 自行車道往西北騎行，近 Port Melbourne',
+      desc: '遊客相對稀少的寧靜海灣沙灘，可以欣賞港口船隻與遠方墨爾本城市天際線，適合悠閒散步與海景攝影。',
+      tags: ['Bay Trail單車', '人少安靜', '海景攝影'],
+      suggestedDay: '12/28'
+    },
+    {
+      id: 'si-princespier', cat: 'sight', name: 'Princes Pier 王子碼頭（百年舊木樁夕陽）',
+      zone: 'Port & Williamstown', distCBD: 4.6, distStay: 2.1, lat: -37.8434, lng: 144.9255,
+      dates: '每日開放（夕陽與藍調長曝光最美）', price: '免費',
+      transport: 'Port Melbourne 海岸（Station Pier 旁步行 5 分鐘）',
+      desc: '百年歷史老碼頭，海面上保留了數百根延伸入海的舊木樁，極具藝術感！離你住宿只有 2.1 km，是夕陽與長曝光攝影的必拍聖地。',
+      tags: ['夕陽長曝光', '百年木樁', '離住宿超近'],
+      suggestedDay: '12/28'
+    },
+    {
+      id: 'si-southmelbbeach', cat: 'sight', name: 'South Melbourne Beach 南墨爾本海灘',
+      zone: 'South Melbourne & Southbank', distCBD: 3.6, distStay: 2.0, lat: -37.8468, lng: 144.9482,
+      dates: '每日開放', price: '免費',
+      transport: '沿 Beaconsfield Parade 海岸自行車道，離住宿僅 2 km',
+      desc: '離你住宿超近的在地日常海灘！沿岸設有平坦連續的 Bay Trail 自行車道與人行步道，超適合當作早晨運動、騎車或傍晚散步看夕陽的起點。',
+      tags: ['Bay Trail單車', '離住宿超近', '日常看夕陽'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'si-kerferdpier', cat: 'sight', name: 'Kerferd Road Pier 科弗德路碼頭',
+      zone: 'St Kilda & Albert Park', distCBD: 3.8, distStay: 2.5, lat: -37.8499, lng: 144.9522,
+      dates: '每日開放（推薦日落時段）', price: '免費',
+      transport: '位於南墨爾本海灘與 Middle Park 海灘之間（Bay Trail 沿線）',
+      desc: '筆直延伸至 Port Phillip Bay 海上的漂亮木棧碼頭，視野開闊、人潮比 St Kilda 少，非常適合拍日落與碼頭對稱構圖。',
+      tags: ['碼頭構圖', '日落必拍', 'Bay Trail單車'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'si-middlepark', cat: 'sight', name: 'Middle Park Beach 中公園海灘',
+      zone: 'St Kilda & Albert Park', distCBD: 4.1, distStay: 3.2, lat: -37.8548, lng: 144.9587,
+      dates: '每日開放', price: '免費',
+      transport: '沿 Bay Trail 海岸自行車道往南騎行（Tram 12/96 附近）',
+      desc: '比 St Kilda 更有當地居民生活氣息的長條海灘，夏日經常能看到風箏衝浪、立槳與沙灘排球，很適合海岸騎車與人文街拍。',
+      tags: ['海岸騎車', '人文攝影', '在地海灘'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'si-stkildabeach', cat: 'sight', name: 'St Kilda Beach 聖基爾達海灘',
+      zone: 'St Kilda & Albert Park', distCBD: 5.5, distStay: 5.2, lat: -37.8675, lng: 144.9742,
+      dates: '每日開放（夏日週末最熱鬧）', price: '免費',
+      transport: '沿 Bay Trail 海岸單車道直達，或 Tram 16 / 96',
+      desc: '墨爾本最具代表性的明星海灘！有棕櫚樹海濱步道、特色咖啡廳、Luna Park 與熱鬧的夏日海灘生活，街頭攝影與看夕陽首選。',
+      tags: ['明星海灘', '海灘生活', '夕陽必看'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'si-pointormond', cat: 'sight', name: 'Point Ormond Lookout 夕陽高地觀景台',
+      zone: 'St Kilda & Albert Park', distCBD: 7.0, distStay: 6.6, lat: -37.8806, lng: 144.9794,
+      dates: '每日開放（黃昏夕陽絕佳）', price: '免費',
+      transport: '從 St Kilda Beach 沿 Bay Trail 繼續往南騎約 7 分鐘',
+      desc: '海岸旁的小山丘草坪觀景台！居高臨下可同時把沙灘、海灣夕陽與遠方墨爾本 CBD 高樓天際線收進廣角鏡頭，攝影迷大推。',
+      tags: ['廣角天際線', '私房夕陽', 'Bay Trail單車'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'si-brighton', cat: 'sight', name: 'Brighton Bathing Boxes 彩虹小屋海灘',
+      zone: 'St Kilda & Albert Park', distCBD: 11.3, distStay: 10.7, lat: -37.9188, lng: 144.9866,
+      dates: '每日開放（晴天上午至下午順光好拍）', price: '免費',
+      transport: '沿 Bay Trail 一路往南騎單車，或搭 Sandringham 線火車至 Brighton Beach 站',
+      desc: '墨爾本最經典的打卡地標！82 間色彩繽紛的維多利亞式木造沙灘小屋沿著 Dendy Street Beach 整齊排列，晴天拍起來超夢幻。',
+      tags: ['經典打卡', '彩虹小屋', 'Bay Trail終點'],
+      suggestedDay: '12/27'
+    },
+    {
       id: 'si-yarracruise', cat: 'sight', name: '亞拉河遊船｜Southbank Promenade 2 號泊位售票亭',
       zone: 'South Melbourne & Southbank', distCBD: 0.3, distStay: 2.4, lat: -37.8200, lng: 144.9652,
       dates: '12/23（三）10:00 確定出發（建議提前 15 分鐘報到）', price: '已安排／遊船票',
