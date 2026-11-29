@@ -79,18 +79,17 @@
       animation: detailPulse 0.65s ease-out;
     }
     @keyframes locPulse {
-      0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.55); }
-      70% { box-shadow: 0 0 0 14px rgba(124, 58, 237, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+      0% { filter: drop-shadow(0 0 2px rgba(124, 58, 237, 0.85)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.55)); transform: scale(1.12); }
+      100% { filter: drop-shadow(0 0 2px rgba(124, 58, 237, 0.85)); transform: scale(1); }
     }
-    .user-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 9999px;
-      background: #7C3AED;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35);
-      animation: locPulse 2s infinite;
+    .user-tri-wrap {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: locPulse 2s ease-in-out infinite;
     }
     .custom-dot {
       border-radius: 9999px;
@@ -234,7 +233,7 @@
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #3E7B6E;"></span>景點</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #D97706;"></span>餐飲</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: #B84A58;"></span>住宿</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #7C3AED;"></span>我的位置</span>
+              <span class="flex items-center gap-1.5"><svg width="11" height="11" viewBox="0 0 12 12" class="inline-block" aria-hidden="true"><polygon points="6,1 11,11 1,11" fill="#7C3AED"/></svg>我的位置</span>
             </div>
           </div>
           <div id="geo-status-bar" class="hidden text-xs px-3 py-2 rounded-xl flex flex-wrap items-center justify-between gap-2" style="background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE;">
@@ -608,9 +607,9 @@
       const { lat, lng, accuracy } = state.userLoc;
       const uIcon = L.divIcon({
         className: '',
-        html: `<div class="user-dot"></div>`,
-        iconSize: [16, 16],
-        iconAnchor: [8, 8]
+        html: `<div class="user-tri-wrap"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 22,20 2,20" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/></svg></div>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 13]
       });
 
       if (!userMarker) {
