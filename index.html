@@ -78,6 +78,20 @@
     .detail-pulse {
       animation: detailPulse 0.65s ease-out;
     }
+    @keyframes locPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .user-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #2563EB;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+      animation: locPulse 2s infinite;
+    }
     .custom-dot {
       border-radius: 9999px;
       border: 2.5px solid #FFFBF5;
@@ -206,15 +220,28 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center justify-between w-full lg:w-auto gap-2">
               <h2 class="text-sm sm:text-base font-bold ink-main">墨爾本 CBD 10km 實景地圖</h2>
-              <button id="toggle-map-btn" type="button" class="lg:hidden btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0">
-                ▲ 收合地圖
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="geo-locate-btn" type="button" class="btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1">
+                  📍 定位我
+                </button>
+                <button id="toggle-map-btn" type="button" class="lg:hidden btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold">
+                  ▲ 收合地圖
+                </button>
+              </div>
             </div>
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs ink-muted">
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #C86D51;"></span>活動</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #3E7B6E;"></span>景點</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #C4842D;"></span>餐飲</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: #B84A58;"></span>住宿</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #2563EB;"></span>我的位置</span>
+            </div>
+          </div>
+          <div id="geo-status-bar" class="hidden text-xs px-3 py-2 rounded-xl flex flex-wrap items-center justify-between gap-2" style="background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE;">
+            <span id="geo-status-text"></span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="geo-fly-me-btn" type="button" class="underline font-semibold">飛到我的位置</button>
+              <button id="geo-fly-cbd-btn" type="button" class="underline font-semibold">回墨爾本 CBD</button>
             </div>
           </div>
           <div id="osm-map-body" class="space-y-2.5 sm:space-y-3">
@@ -230,9 +257,14 @@
         <div class="lg:col-span-5 flex flex-col gap-4 lg:gap-5">
           <div id="map-detail-card" class="surface-card rounded-2xl p-4 sm:p-5 space-y-3 sm:space-y-3.5 scroll-mt-4"></div>
           <div class="surface-card rounded-2xl p-4 sm:p-5 flex-1 flex flex-col min-h-[230px] max-h-[380px] lg:max-h-[300px]">
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center justify-between gap-2 mb-3">
               <h3 class="text-xs font-bold tracking-wider uppercase ink-muted">符合條件地點 (<span id="map-list-count">0</span>)</h3>
-              <span class="text-xs ink-subtle">點擊查看詳情與地圖位置</span>
+              <div class="flex items-center gap-2">
+                <button id="sort-by-me-btn" type="button" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full border transition" style="border-color:#93C5FD; color:#1D4ED8; background:#EFF6FF;">
+                  📍 依離我最近
+                </button>
+                <span id="map-list-hint" class="text-xs ink-subtle">點擊查看詳情</span>
+              </div>
             </div>
             <div id="map-item-list" class="overflow-y-auto space-y-1.5 pr-1 flex-1"></div>
           </div>
@@ -381,8 +413,25 @@
       selectedDay: '12/21',
       dineFilter: 'all',
       saved: {},
-      checked: {}
+      checked: {},
+      userLoc: null,
+      sortByMe: false
     };
+
+    function calcDistKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLng = (lng2 - lng1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatDist(km) {
+      if (km < 1) return `${Math.round(km * 1000)} m`;
+      if (km < 100) return `${km.toFixed(1)} km`;
+      return `${Math.round(km).toLocaleString()} km`;
+    }
 
     function loadState() {
       try {
@@ -422,6 +471,7 @@
     // LEAFLET OPENSTREETMAP INIT
     // =========================================================================
     let osmMap = null, radiusCircle = null, markersLayer = null, markerById = {};
+    let userMarker = null, userAccuracyCircle = null, userLine = null, geoWatchId = null, geoHasFlown = false;
 
     function initMap() {
       if (typeof L === 'undefined') {
@@ -536,7 +586,65 @@
         if (p.distCBD > state.mapRadius) return false;
         if (state.mapZone !== 'all' && p.zone !== state.mapZone) return false;
         return true;
-      }).sort((a, b) => a.distCBD - b.distCBD);
+      }).sort((a, b) => {
+        if (state.sortByMe && state.userLoc) {
+          const da = calcDistKm(state.userLoc.lat, state.userLoc.lng, a.lat, a.lng);
+          const db = calcDistKm(state.userLoc.lat, state.userLoc.lng, b.lat, b.lng);
+          return da - db;
+        }
+        return a.distCBD - b.distCBD;
+      });
+    }
+
+    function updateUserLayer(selectedPlace) {
+      if (!osmMap) return;
+      if (!state.userLoc) {
+        if (userMarker) { osmMap.removeLayer(userMarker); userMarker = null; }
+        if (userAccuracyCircle) { osmMap.removeLayer(userAccuracyCircle); userAccuracyCircle = null; }
+        if (userLine) { osmMap.removeLayer(userLine); userLine = null; }
+        return;
+      }
+
+      const { lat, lng, accuracy } = state.userLoc;
+      const uIcon = L.divIcon({
+        className: '',
+        html: `<div class="user-dot"></div>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+
+      if (!userMarker) {
+        userMarker = L.marker([lat, lng], { icon: uIcon, zIndexOffset: 900 })
+          .addTo(osmMap)
+          .bindTooltip('📍 你目前的位置', { direction: 'top', offset: [0, -10] });
+      } else {
+        userMarker.setLatLng([lat, lng]);
+      }
+
+      const clampedAcc = Math.min(accuracy || 30, 500);
+      if (!userAccuracyCircle) {
+        userAccuracyCircle = L.circle([lat, lng], {
+          radius: clampedAcc, color: '#2563EB', weight: 1, fillColor: '#3B82F6', fillOpacity: 0.14
+        }).addTo(osmMap);
+      } else {
+        userAccuracyCircle.setLatLng([lat, lng]).setRadius(clampedAcc);
+      }
+
+      // Draw relative-position dashed line when user is within 50km of Melbourne CBD
+      const distToCBD = calcDistKm(lat, lng, CBD_CENTER[0], CBD_CENTER[1]);
+      if (selectedPlace && distToCBD <= 50) {
+        const pts = [[lat, lng], [selectedPlace.lat, selectedPlace.lng]];
+        const dKm = calcDistKm(lat, lng, selectedPlace.lat, selectedPlace.lng);
+        if (!userLine) {
+          userLine = L.polyline(pts, { color: '#2563EB', weight: 2.5, dashArray: '6 6', opacity: 0.75 }).addTo(osmMap);
+        } else {
+          userLine.setLatLngs(pts);
+        }
+        userLine.bindTooltip(`距目標約 ${formatDist(dKm)}`, { sticky: true });
+      } else if (userLine) {
+        osmMap.removeLayer(userLine);
+        userLine = null;
+      }
     }
 
     function renderMap(flyToSelected = false) {
@@ -546,6 +654,8 @@
       if (filtered.length > 0 && !filtered.some(p => p.id === state.selectedPlaceId)) {
         state.selectedPlaceId = filtered[0].id;
       }
+
+      const sel = PLACES.find(p => p.id === state.selectedPlaceId);
 
       if (osmMap && markersLayer) {
         radiusCircle.setRadius(state.mapRadius * 1000);
@@ -559,9 +669,12 @@
             html: `<div class="custom-dot ${isSel ? 'selected' : ''}" style="width:14px;height:14px;background:${catColor(p.cat)};"></div>`,
             iconSize: [14, 14], iconAnchor: [7, 7]
           });
+          const distTag = state.userLoc
+            ? `距我 ${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}`
+            : `${p.distCBD}km`;
           const m = L.marker([p.lat, p.lng], { icon, zIndexOffset: isSel ? 400 : 100 })
             .addTo(markersLayer)
-            .bindTooltip(`${p.name} (${p.distCBD}km)`, { direction: 'top', offset: [0, -8] })
+            .bindTooltip(`${p.name} (${distTag})`, { direction: 'top', offset: [0, -8] })
             .on('click', () => {
               state.selectedPlaceId = p.id;
               renderMap(false);
@@ -570,26 +683,30 @@
           markerById[p.id] = m;
         });
 
-        if (flyToSelected) {
-          const sel = PLACES.find(p => p.id === state.selectedPlaceId);
-          if (sel) osmMap.flyTo([sel.lat, sel.lng], 15, { duration: 0.55 });
+        updateUserLayer(sel);
+
+        if (flyToSelected && sel) {
+          osmMap.flyTo([sel.lat, sel.lng], 15, { duration: 0.55 });
         }
       }
 
       // Detail Card
       const detailEl = document.getElementById('map-detail-card');
-      const sel = PLACES.find(p => p.id === state.selectedPlaceId);
       if (!sel) {
         detailEl.innerHTML = `<div class="text-sm ink-muted py-10 text-center">此篩選條件下沒有地點，請調整距離或區域。</div>`;
       } else {
         const savedDays = getSavedDaysForPlace(sel.id);
         const osmUrl = `https://www.openstreetmap.org/?mlat=${sel.lat}&mlon=${sel.lng}#map=16/${sel.lat}/${sel.lng}`;
-        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${sel.lat},${sel.lng}`;
+        const distFromMe = state.userLoc ? calcDistKm(state.userLoc.lat, state.userLoc.lng, sel.lat, sel.lng) : null;
+        const gmapUrl = state.userLoc
+          ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${sel.lat},${sel.lng}`
+          : `https://www.google.com/maps/search/?api=1&query=${sel.lat},${sel.lng}`;
         detailEl.innerHTML = `
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background: ${catTint(sel.cat)}; color: ${catColor(sel.cat)};">${catLabel(sel.cat)}</span>
               <span class="px-2.5 py-0.5 rounded-full text-xs surface-soft ink-muted">${sel.zone}</span>
+              ${distFromMe !== null ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE;">📍 距我 ${formatDist(distFromMe)}</span>` : ''}
             </div>
             <h3 class="text-lg font-bold ink-main leading-snug">${sel.name}</h3>
           </div>
@@ -608,7 +725,7 @@
             <div class="flex items-center gap-3 text-xs font-semibold">
               <a href="./map.html?focus=${sel.id}" target="_blank" class="underline" style="color: #C86D51;">全螢幕定位 ↗</a>
               <a href="${osmUrl}" target="_blank" rel="noopener" class="underline" style="color: #3E7B6E;">OSM ↗</a>
-              <a href="${gmapUrl}" target="_blank" rel="noopener" class="underline" style="color: #3E7B6E;">導航 ↗</a>
+              <a href="${gmapUrl}" target="_blank" rel="noopener" class="underline" style="color: #2563EB;">${state.userLoc ? '路線導航 ↗' : '導航 ↗'}</a>
             </div>
           </div>
         `;
@@ -618,6 +735,9 @@
       document.getElementById('map-item-list').innerHTML = filtered.map(p => {
         const isSel = p.id === state.selectedPlaceId;
         const saved = getSavedDaysForPlace(p.id).length > 0;
+        const distBadge = state.userLoc
+          ? `<span class="font-mono shrink-0 tabular-nums font-semibold" style="color:#2563EB;">${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}</span>`
+          : `<span class="font-mono ink-subtle shrink-0 tabular-nums">${p.distCBD} km</span>`;
         return `
           <button onclick="selectMapPlace('${p.id}')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs flex items-center justify-between gap-2 transition ${
             isSel ? 'surface-soft font-semibold ink-main border border-[#C86D51]' : 'hover:bg-[#F4ECE1] ink-muted border border-transparent'
@@ -627,7 +747,7 @@
               <span class="truncate">${p.name}</span>
               ${saved ? '<span style="color:#3E7B6E;" class="shrink-0">★</span>' : ''}
             </div>
-            <span class="font-mono ink-subtle shrink-0 tabular-nums">${p.distCBD} km</span>
+            ${distBadge}
           </button>
         `;
       }).join('');
@@ -651,6 +771,102 @@
         const collapsed = body.classList.toggle('hidden');
         toggleMapBtn.textContent = collapsed ? '▼ 展開地圖' : '▲ 收合地圖';
         if (!collapsed && osmMap) setTimeout(() => osmMap.invalidateSize(), 100);
+      });
+    }
+
+    // Live Geolocation Controls (Zero API Key, HTML5 Geolocation)
+    const geoBtn = document.getElementById('geo-locate-btn');
+    const geoBar = document.getElementById('geo-status-bar');
+    const geoText = document.getElementById('geo-status-text');
+    const sortByMeBtn = document.getElementById('sort-by-me-btn');
+
+    function setGeoStatus(msg, showButtons = true) {
+      geoBar.classList.remove('hidden');
+      geoText.textContent = msg;
+      document.getElementById('geo-fly-me-btn').classList.toggle('hidden', !showButtons || !state.userLoc);
+      document.getElementById('geo-fly-cbd-btn').classList.toggle('hidden', !showButtons);
+    }
+
+    function stopGeoTracking() {
+      if (geoWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(geoWatchId);
+      }
+      geoWatchId = null;
+      geoHasFlown = false;
+      state.userLoc = null;
+      state.sortByMe = false;
+      geoBtn.textContent = '📍 定位我';
+      geoBtn.style.backgroundColor = '';
+      geoBtn.style.color = '';
+      geoBtn.style.borderColor = '';
+      geoBar.classList.add('hidden');
+      sortByMeBtn.classList.add('hidden');
+      renderMap(false);
+    }
+
+    function startGeoTracking() {
+      if (!navigator.geolocation) {
+        setGeoStatus('此瀏覽器不支援 GPS 定位功能。', false);
+        return;
+      }
+      geoBtn.textContent = '⏳ 定位中...';
+      setGeoStatus('正在取得你的 GPS 位置（請允許瀏覽器定位權限）...', false);
+
+      geoWatchId = navigator.geolocation.watchPosition(
+        pos => {
+          const { latitude: lat, longitude: lng, accuracy } = pos.coords;
+          state.userLoc = { lat, lng, accuracy };
+          geoBtn.textContent = '📍 定位中（點此關閉）';
+          geoBtn.style.backgroundColor = '#2563EB';
+          geoBtn.style.color = '#FFFFFF';
+          geoBtn.style.borderColor = '#2563EB';
+          sortByMeBtn.classList.remove('hidden');
+
+          const distToCBD = calcDistKm(lat, lng, CBD_CENTER[0], CBD_CENTER[1]);
+          if (distToCBD <= 50) {
+            setGeoStatus(`✓ 已定位（精準度約 ±${Math.round(accuracy)}m），距墨爾本 CBD ${formatDist(distToCBD)}。`, true);
+            if (!geoHasFlown && osmMap) {
+              geoHasFlown = true;
+              osmMap.flyTo([lat, lng], 15, { duration: 0.7 });
+            }
+          } else {
+            setGeoStatus(`✓ 已定位（目前距墨爾本 CBD 約 ${formatDist(distToCBD)}，已保留墨爾本視角）。`, true);
+            geoHasFlown = true;
+          }
+          renderMap(false);
+        },
+        err => {
+          const msgMap = {
+            1: '未允許位置權限，請在瀏覽器設定開啟定位後再試。',
+            2: '無法取得 GPS 訊號，請移至收訊較佳處再試。',
+            3: '定位逾時，請再點一次「定位我」重試。'
+          };
+          stopGeoTracking();
+          setGeoStatus(msgMap[err.code] || '定位失敗，請稍後再試。', false);
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 5000 }
+      );
+    }
+
+    if (geoBtn) {
+      geoBtn.addEventListener('click', () => {
+        if (geoWatchId !== null) stopGeoTracking();
+        else startGeoTracking();
+      });
+    }
+    document.getElementById('geo-fly-me-btn')?.addEventListener('click', () => {
+      if (state.userLoc && osmMap) osmMap.flyTo([state.userLoc.lat, state.userLoc.lng], 15, { duration: 0.65 });
+    });
+    document.getElementById('geo-fly-cbd-btn')?.addEventListener('click', () => {
+      if (osmMap) osmMap.flyTo(CBD_CENTER, 13, { duration: 0.65 });
+    });
+    if (sortByMeBtn) {
+      sortByMeBtn.addEventListener('click', () => {
+        state.sortByMe = !state.sortByMe;
+        sortByMeBtn.style.backgroundColor = state.sortByMe ? '#2563EB' : '#EFF6FF';
+        sortByMeBtn.style.color = state.sortByMe ? '#FFFFFF' : '#1D4ED8';
+        sortByMeBtn.textContent = state.sortByMe ? '✓ 依離我最近' : '📍 依離我最近';
+        renderMap(false);
       });
     }
 
