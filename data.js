@@ -196,7 +196,7 @@ window.MELBOURNE_DATA = {
     },
     {
       id: 'si-carlton', cat: 'sight', name: 'Carlton Gardens & Lygon St 小義大利',
-      zone: 'Carlton', distCBD: 1.6, distStay: 3.8, lat: -37.8047, lng: 144.9715,
+      zone: 'Carlton', distCBD: 1.8, distStay: 3.8, lat: -37.8018, lng: 144.9672,
       dates: '每日開放', price: '免費',
       transport: 'Tram 1 / 6 / 86 / 96',
       desc: '世界文化遺產皇家展覽館、歐式噴泉花園，走兩步就是百年義大利街 Lygon St，喝義式濃縮配手工義式冰淇淋超享受。',
@@ -354,6 +354,78 @@ window.MELBOURNE_DATA = {
       transport: '1 Cathedral Pl, East Melbourne（議會大廈後方步行 3 分鐘）',
       desc: '全澳洲最高大的哥德復興式藍石天主教堂，三座高聳尖塔氣勢非凡！內部極為寧靜莊嚴，旁邊花園散步非常舒服，與議會大廈完美順遊。',
       tags: ['CBD歷史建築', '免費入內', '澳洲最大教堂'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'si-hosier', cat: 'sight', name: 'Hosier Lane 塗鴉街（街頭藝術巷弄）',
+      zone: 'CBD', distCBD: 0.2, distStay: 2.9, lat: -37.8166, lng: 144.9691,
+      dates: '24 小時開放（建議白天光線好時拍攝）', price: '免費',
+      transport: 'Fed Square 正對面過馬路即達',
+      desc: '墨爾本最著名的街頭藝術塗鴉巷！整條石板巷弄從頭到尾佈滿不定期更換的大型塗鴉壁畫，超適合街頭攝影與人像拍照（建議停 30 分鐘）。',
+      tags: ['街頭藝術', '免費攝影', 'CBD散步'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'si-degraves', cat: 'sight', name: 'Degraves Street 歐風咖啡街',
+      zone: 'CBD', distCBD: 0.2, distStay: 2.6, lat: -37.8172, lng: 144.9656,
+      dates: '每日白天最熱鬧（07:00–16:00）', price: '免費散步（咖啡約 A$5）',
+      transport: 'Flinders St Station 對面巷弄步行 1 分鐘',
+      desc: '充滿歐洲露天咖啡座氛圍的經典步行小巷！兩旁排滿小巧咖啡館與烘焙店，非常適合坐下來喝杯 Flat White、看街頭人文（30–60 分鐘）。',
+      tags: ['歐風巷弄', '咖啡文化', '街頭人文'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'si-acdc', cat: 'sight', name: 'AC/DC Lane 搖滾塗鴉街',
+      zone: 'CBD', distCBD: 0.4, distStay: 3.1, lat: -37.8155, lng: 144.9708,
+      dates: '24 小時開放', price: '免費',
+      transport: 'Flinders Ln 巷弄（Hosier Lane 步行 2 分鐘）',
+      desc: '以澳洲傳奇搖滾樂團 AC/DC 命名的街頭藝術巷弄，牆面充滿搖滾與音樂主題壁畫與立體裝置，人潮比 Hosier Lane 少，可順路連拍（20–30 分鐘）。',
+      tags: ['搖滾文化', '街頭攝影', 'CBD巷弄'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'si-princesbridge', cat: 'sight', name: 'Princes Bridge 王子橋（免費天際線日落機位）',
+      zone: 'South Melbourne & Southbank', distCBD: 0.1, distStay: 2.6, lat: -37.8191, lng: 144.9679,
+      dates: '24 小時開放（黃昏日落與藍調夜景最美）', price: '免費',
+      transport: 'Flinders St Station 旁橫跨亞拉河',
+      desc: '墨爾本最推薦的免費城市天際線拍攝點之一！站在百年歷史拱橋上可一次把亞拉河、現代高樓與歷史車站同框拍進去（30 分鐘）。',
+      tags: ['免費日落', '天際線攝影', '河岸風景'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'si-southbank', cat: 'sight', name: 'Southbank Promenade 南岸河濱步道',
+      zone: 'South Melbourne & Southbank', distCBD: 0.3, distStay: 2.3, lat: -37.8205, lng: 144.9648,
+      dates: '24 小時開放（傍晚至夜晚最熱鬧）', price: '免費散步',
+      transport: '沿亞拉河南岸從 Princes Bridge 一路散步至 Crown',
+      desc: '墨爾本最迷人的河濱散步道！沿途集結河岸餐廳、街頭藝人、遊船碼頭與璀璨城市倒影夜景，夏日吹風散步超愜意（60–90 分鐘）。',
+      tags: ['河岸散步', '夜景必拍', '街頭人文'],
+      suggestedDay: '12/23'
+    },
+    {
+      id: 'si-botanic', cat: 'sight', name: 'Royal Botanic Gardens 墨爾本皇家植物園',
+      zone: 'Botanic & Parkville', distCBD: 1.7, distStay: 3.4, lat: -37.8304, lng: 144.9796,
+      dates: '每日 07:30 至日落', price: '免費入場',
+      transport: 'St Kilda Rd 電車或沿亞拉河步行／騎單車',
+      desc: '占地廣闊的城市綠洲，擁有大面積草地、天鵝湖泊、蕨類溪谷與熱帶溫室，非常適合夏天午後慢慢散步野餐，園外也是單車族最愛路線（90–150 分鐘）。',
+      tags: ['湖泊綠地', '免費散步', '單車順遊'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'si-exhibition', cat: 'sight', name: 'Royal Exhibition Building 皇家展覽館（世界文化遺產）',
+      zone: 'Carlton', distCBD: 1.6, distStay: 3.9, lat: -37.8047, lng: 144.9717,
+      dates: '外觀 24 小時開放（不定期開放圓頂觀景台導覽）', price: '外觀免費',
+      transport: 'Carlton Gardens 內（Melbourne Museum 正對面）',
+      desc: '1880 年為墨爾本國際博覽會建成的世界文化遺產！搭配前方歐式噴水池與林蔭大道構圖，拍起來完全像置身歐洲（30–60 分鐘）。',
+      tags: ['世界遺產', '歐式建築', '必拍地標'],
+      suggestedDay: '12/22'
+    },
+    {
+      id: 'si-fitzroygardens', cat: 'sight', name: 'Fitzroy Gardens 費茲洛伊花園（溫室＆歷史小屋）',
+      zone: 'CBD', distCBD: 1.3, distStay: 3.9, lat: -37.8129, lng: 144.9804,
+      dates: '花園 24 小時開放（溫室約 09:00–17:00）', price: '花園與花卉溫室免費',
+      transport: 'Wellington Parade（St Patrick’s Cathedral 步行 3 分鐘）',
+      desc: '墨爾本最優雅的維多利亞式林蔭花園！必訪免費西班牙風格花卉溫室（Conservatory）、迷你都鐸村與庫克船長小屋，非常適合悠閒午後散步（60–90 分鐘）。',
+      tags: ['免費溫室', '森林步道', '歷史小屋'],
       suggestedDay: '12/24'
     },
 
