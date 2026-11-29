@@ -242,6 +242,69 @@ window.MELBOURNE_DATA = {
 
     // --- DINING ---
     {
+      id: 'di-stali', cat: 'dining', name: 'ST. ALi Coffee Roasters（南墨爾本精品咖啡傳奇）',
+      zone: 'South Melbourne & Southbank', distCBD: 1.9, distStay: 0.4, lat: -37.8318, lng: 144.9547,
+      dates: '每日 07:00–16:00（12/25 休）', price: 'A$5.5–26', budget: 'cafe', xmasOpen: false,
+      transport: '12–18 Yarra Pl, South Melbourne（Montague St 住宿步行 5 分鐘！）',
+      desc: '墨爾本第三波精品咖啡發源地之一，就在你南墨爾本住宿旁邊！早上出門前散步 5 分鐘喝杯道地 Magic 或 Flat White 配早午餐超幸福。',
+      tags: ['咖啡烘焙', '離住宿超近', '墨爾本必喝'],
+      suggestedDay: '12/23'
+    },
+    {
+      id: 'di-padre', cat: 'dining', name: 'Padre Coffee（南墨爾本市場自家烘豆）',
+      zone: 'South Melbourne & Southbank', distCBD: 2.0, distStay: 0.7, lat: -37.8316, lng: 144.9565,
+      dates: '市場營業日 07:00–15:00（12/25 休）', price: 'A$5–12', budget: 'cafe', xmasOpen: false,
+      transport: 'South Melbourne Market 外側（住宿步行 8 分鐘）',
+      desc: '墨爾本極受歡迎的精品烘豆品牌，招牌 Daddy’s Girl 配方拿鐵滑順香甜，買完市場 Borek 捲餅順手帶一杯剛剛好。',
+      tags: ['咖啡烘焙', '≤A$20', '離住宿超近'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'di-patricia', cat: 'dining', name: 'Patricia Coffee Brewers（CBD 站立式神級咖啡吧）',
+      zone: 'CBD', distCBD: 0.7, distStay: 1.8, lat: -37.8147, lng: 144.9597,
+      dates: '週一至週五 07:00–16:00（假日／聖誕週建議先查）', price: 'A$5–8', budget: 'cafe', xmasOpen: false,
+      transport: '493–495 Little Bourke St, CBD（近 Atlantis 飯店）',
+      desc: '沒有座位、只賣 Black / White / Filter 三種咖啡的傳奇小店！上班族每天排隊外帶，是體驗墨爾本最純粹早晨咖啡文化的必訪名店。',
+      tags: ['咖啡烘焙', '≤A$20', 'CBD名店'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'di-dukes', cat: 'dining', name: 'Dukes Coffee Roasters（Flinders Lane 質感烘豆）',
+      zone: 'CBD', distCBD: 0.2, distStay: 2.0, lat: -37.8168, lng: 144.9660,
+      dates: '週一至週六 07:00–16:00（12/25 休）', price: 'A$5–14', budget: 'cafe', xmasOpen: false,
+      transport: '247 Flinders Ln, CBD（Flinders St 車站步行 2 分鐘）',
+      desc: '位在最熱鬧的 Flinders Lane 巷弄轉角，木質復古裝潢超迷人，單品手沖與 Flat White 水準極穩定，去 Fed Square 或 NGV 前必買一杯。',
+      tags: ['咖啡烘焙', '≤A$20', 'CBD必喝'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'di-bbb', cat: 'dining', name: 'Brother Baba Budan（CBD 椅子天花板咖啡館）',
+      zone: 'CBD', distCBD: 0.6, distStay: 2.0, lat: -37.8135, lng: 144.9621,
+      dates: '每日 07:00–17:00（12/25 休）', price: 'A$5–12', budget: 'cafe', xmasOpen: false,
+      transport: '359 Little Bourke St, CBD（Myer 聖誕櫥窗步行 3 分鐘）',
+      desc: '知名烘豆品牌 Seven Seeds 旗下人氣店，天花板倒掛數十張復古木椅超好拍！推薦點墨爾本限定隱藏款「Magic」（雙份濃縮 Ristretto＋綿密奶泡）。',
+      tags: ['咖啡烘焙', '≤A$20', '打卡名店'],
+      suggestedDay: '12/26'
+    },
+    {
+      id: 'di-proudmary', cat: 'dining', name: 'Proud Mary Coffee（Collingwood 朝聖級烘豆所）',
+      zone: 'Fitzroy & Collingwood', distCBD: 2.6, distStay: 4.6, lat: -37.8012, lng: 144.9855,
+      dates: '每日 07:00–16:00（12/25 休）', price: 'A$6–28', budget: 'cafe', xmasOpen: false,
+      transport: '172 Oxford St, Collingwood（Tram 86）',
+      desc: '墨爾本咖啡迷公認的殿堂級烘豆所，豆單豐富到像酒單（從平價單品到競標豆都有），餐點也極具水準，逛 Fitzroy/Collingwood 必排。',
+      tags: ['咖啡烘焙', '咖啡朝聖', '早午餐'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'di-industrybeans', cat: 'dining', name: 'Industry Beans（Fitzroy 玻璃屋精品咖啡）',
+      zone: 'Fitzroy & Collingwood', distCBD: 2.8, distStay: 4.8, lat: -37.7952, lng: 144.9803,
+      dates: '每日 07:30–16:00（12/25 休）', price: 'A$6–28', budget: 'cafe', xmasOpen: false,
+      transport: '70–76 Westgarth St, Fitzroy（Lune 可頌步行 3 分鐘）',
+      desc: '工業風透明玻璃屋結合烘豆工廠，離 Lune 可頌只要 3 分鐘！主打三杯組 Coffee Tasting Flight 與招牌咖啡珍珠冷萃（Bubble Cup）。',
+      tags: ['咖啡烘焙', '設計感空間', 'Fitzroy'],
+      suggestedDay: '12/22'
+    },
+    {
       id: 'di-lune', cat: 'dining', name: 'Lune Croissanterie 世界級可頌（Fitzroy 總店）',
       zone: 'Fitzroy & Collingwood', distCBD: 2.5, distStay: 4.5, lat: -37.7975, lng: 144.9799,
       dates: '每日營業（建議早點去免久候）', price: 'A$8–18', budget: 'cafe', xmasOpen: false,

@@ -79,17 +79,17 @@
       animation: detailPulse 0.65s ease-out;
     }
     @keyframes locPulse {
-      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
-      70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(124, 58, 237, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
     }
     .user-dot {
       width: 16px;
       height: 16px;
       border-radius: 9999px;
-      background: #2563EB;
+      background: #7C3AED;
       border: 3px solid #FFFFFF;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35);
       animation: locPulse 2s infinite;
     }
     .custom-dot {
@@ -130,7 +130,7 @@
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
         <div class="surface-card rounded-xl px-4 py-3 text-center min-w-[92px]">
-          <div class="text-2xl font-bold tabular-nums" style="color: #C86D51;" id="kpi-events">0</div>
+          <div class="text-2xl font-bold tabular-nums" style="color: #2563EB;" id="kpi-events">0</div>
           <div class="text-xs ink-muted mt-0.5">限定活動</div>
         </div>
         <div class="surface-card rounded-xl px-4 py-3 text-center min-w-[92px]">
@@ -230,11 +230,11 @@
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs ink-muted">
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #C86D51;"></span>活動</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #2563EB;"></span>活動</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #3E7B6E;"></span>景點</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #C4842D;"></span>餐飲</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #D97706;"></span>餐飲</span>
               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: #B84A58;"></span>住宿</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #2563EB;"></span>我的位置</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #7C3AED;"></span>我的位置</span>
             </div>
           </div>
           <div id="geo-status-bar" class="hidden text-xs px-3 py-2 rounded-xl flex flex-wrap items-center justify-between gap-2" style="background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE;">
@@ -454,8 +454,8 @@
     }
 
     const catLabel = c => c === 'event' ? '🎉 限定活動' : c === 'sight' ? '🏛️ 必逛景點' : '🍽️ 推薦餐飲';
-    const catColor = c => c === 'event' ? '#C86D51' : c === 'sight' ? '#3E7B6E' : '#C4842D';
-    const catTint  = c => c === 'event' ? '#F9EAE4' : c === 'sight' ? '#E4F0ED' : '#FBF1E1';
+    const catColor = c => c === 'event' ? '#2563EB' : c === 'sight' ? '#3E7B6E' : '#D97706';
+    const catTint  = c => c === 'event' ? '#EFF6FF' : c === 'sight' ? '#E4F0ED' : '#FEF3C7';
 
     const getTotalSavedCount = () => Object.values(state.saved).reduce((s, a) => s + a.length, 0);
     const getSavedDaysForPlace = id => Object.entries(state.saved).filter(([, ids]) => ids.includes(id)).map(([d]) => d);
@@ -624,7 +624,7 @@
       const clampedAcc = Math.min(accuracy || 30, 500);
       if (!userAccuracyCircle) {
         userAccuracyCircle = L.circle([lat, lng], {
-          radius: clampedAcc, color: '#2563EB', weight: 1, fillColor: '#3B82F6', fillOpacity: 0.14
+          radius: clampedAcc, color: '#7C3AED', weight: 1, fillColor: '#8B5CF6', fillOpacity: 0.14
         }).addTo(osmMap);
       } else {
         userAccuracyCircle.setLatLng([lat, lng]).setRadius(clampedAcc);
@@ -636,7 +636,7 @@
         const pts = [[lat, lng], [selectedPlace.lat, selectedPlace.lng]];
         const dKm = calcDistKm(lat, lng, selectedPlace.lat, selectedPlace.lng);
         if (!userLine) {
-          userLine = L.polyline(pts, { color: '#2563EB', weight: 2.5, dashArray: '6 6', opacity: 0.75 }).addTo(osmMap);
+          userLine = L.polyline(pts, { color: '#7C3AED', weight: 2.5, dashArray: '6 6', opacity: 0.78 }).addTo(osmMap);
         } else {
           userLine.setLatLngs(pts);
         }
