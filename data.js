@@ -258,6 +258,96 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/29'
     },
     {
+      id: 'si-albertpark', cat: 'sight', name: 'Albert Park Lake 亞伯特公園湖（F1 環湖步道＆黑天鵝）',
+      zone: 'St Kilda & Albert Park', distCBD: 3.1, distStay: 3.2, lat: -37.8461, lng: 144.9704,
+      dates: '24 小時開放', price: '免費',
+      transport: 'Tram 96 / 12，或從 Port Melbourne 住宿騎單車 10 分鐘',
+      desc: '墨爾本 F1 澳洲大獎賽舉辦地！5 公里平坦環湖步道非常適合晨跑、騎單車與看野生黑天鵝，從湖畔回望 CBD 天際線倒影超美。',
+      tags: ['3-5km精選', '環湖單車', '天際線倒影'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'si-prahranmarket', cat: 'sight', name: 'Prahran Market 普拉蘭百年美食市場',
+      zone: 'Botanic & Parkville', distCBD: 3.8, distStay: 4.9, lat: -37.8460, lng: 144.9926,
+      dates: '週二/四/五/六/日 07:00–17:00（12/25–26 休）', price: '免費入場',
+      transport: '163 Commercial Rd, South Yarra（Tram 72 或火車至 Prahran 站）',
+      desc: '澳洲最古老的生鮮美食市場之一（1864 年起）！主打高質感起司、手工烘焙、有機水果與必排隊的 Market Lane 咖啡，風格精緻好逛。',
+      tags: ['3-5km精選', '百年市場', '美食採買'],
+      suggestedDay: '12/28'
+    },
+    {
+      id: 'si-greville', cat: 'sight', name: 'Greville St & Chapel St（Prahran 古著潮流街區）',
+      zone: 'Botanic & Parkville', distCBD: 4.0, distStay: 5.0, lat: -37.8491, lng: 144.9916,
+      dates: '每日白天至晚間', price: '免費散步',
+      transport: 'Prahran Market 步行 3 分鐘，或 Tram 78 / Sandringham 線火車',
+      desc: '南墨爾本最時髦的個性逛街聚落！Greville St 聚集獨立黑膠唱片行、古著選物店與街頭塗鴉，轉角接上 Chapel St 逛街吃早午餐超豐富。',
+      tags: ['3-5km精選', '古著黑膠', '文青逛街'],
+      suggestedDay: '12/28'
+    },
+    {
+      id: 'si-comohouse', cat: 'sight', name: 'Como House & Garden 百年維多利亞莊園（South Yarra）',
+      zone: 'Botanic & Parkville', distCBD: 3.9, distStay: 5.6, lat: -37.8379, lng: 145.0036,
+      dates: '花園每日免費開放（室內導覽依週末場次）', price: '花園免費',
+      transport: 'Cnr Williams Rd & Lechlade Ave, South Yarra（Tram 58）',
+      desc: '建於 1847 年的優雅白色殖民時期莊園豪宅！佔地 5 英畝的歐式花園免費開放散步拍照，旁邊有質感咖啡廳 The Stables of Como。',
+      tags: ['3-5km精選', '百年莊園', '免費花園'],
+      suggestedDay: '12/28'
+    },
+    {
+      id: 'si-studleypark', cat: 'sight', name: 'Studley Park Boathouse 百年亞拉河划船屋（Kew）',
+      zone: 'Fitzroy & Collingwood', distCBD: 4.3, distStay: 6.9, lat: -37.8002, lng: 145.0100,
+      dates: '每日開放（划船與河畔餐飲）', price: '入園免費（租手划木船約 A$35/小時起）',
+      transport: '1 Boathouse Rd, Kew（從 Abbotsford 修道院沿河騎單車 5 分鐘）',
+      desc: '1863 年創立的墨爾本最古老公共划船屋！藏身在翠綠森林與亞拉河彎道中，夏天租艘經典木船划水、在河畔喝咖啡超像度假秘境。',
+      tags: ['3-5km精選', '森林划船', '單車秘境'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'si-collingwoodfarm', cat: 'sight', name: "Collingwood Children's Farm 城市鄉村牧場",
+      zone: 'Fitzroy & Collingwood', distCBD: 3.1, distStay: 5.7, lat: -37.8023, lng: 144.9961,
+      dates: '每日 09:15–16:45（12/25 休）', price: '約 A$18',
+      transport: '18 St Heliers St, Abbotsford（緊鄰 Abbotsford 修道院）',
+      desc: '離市中心只要 3 公里的真實田園牧場！可以看到乳牛、綿羊、山羊、孔雀與有機菜園，沿著亞拉河騎單車順遊超療癒。',
+      tags: ['3-5km精選', '城市農場', '單車順遊'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'si-dightsfalls', cat: 'sight', name: 'Dights Falls 亞拉河瀑布＆百年磨坊遺址',
+      zone: 'Fitzroy & Collingwood', distCBD: 3.8, distStay: 6.4, lat: -37.7970, lng: 145.0011,
+      dates: '24 小時開放', price: '免費',
+      transport: 'Main Yarra Trail 與 Merri Creek Trail 交會處（騎單車必經）',
+      desc: '亞拉河與 Merri 溪交匯處的人工瀑布與 19 世紀麵粉廠遺跡！是墨爾本兩大單車步道交會點，水聲潺潺且充滿自然野趣。',
+      tags: ['3-5km精選', '單車地標', '免費自然'],
+      suggestedDay: '12/29'
+    },
+    {
+      id: 'si-edinburgh', cat: 'sight', name: 'Edinburgh Gardens 愛丁堡花園（Fitzroy North）',
+      zone: 'Fitzroy & Collingwood', distCBD: 3.5, distStay: 5.7, lat: -37.7890, lng: 144.9809,
+      dates: '24 小時開放', price: '免費',
+      transport: 'Alfred Cres, Fitzroy North（Tram 11 往北直達）',
+      desc: '墨爾本文青最愛的夏日野餐草地！百年榆樹大道、復古露天音樂亭、滑板公園與超放鬆的當地人日常，黃昏帶點輕食來野餐超道地。',
+      tags: ['3-5km精選', '在地野餐', '免費公園'],
+      suggestedDay: '12/22'
+    },
+    {
+      id: 'si-victoriast', cat: 'sight', name: 'Victoria Street 小西貢美食街（Richmond）',
+      zone: 'Fitzroy & Collingwood', distCBD: 3.1, distStay: 5.7, lat: -37.8112, lng: 145.0015,
+      dates: '每日白天至晚間', price: '免費散步（河粉約 A$16–20）',
+      transport: 'Tram 109 往東直達！（不用換車直接從你家門口 Tram 109 坐過來）',
+      desc: '墨爾本最道地的越南美食一條街！搭家門口的 Tram 109 一路往東就能直達，滿街超強越南牛肉河粉（Pho）、酥脆越式法國麵包與亞超。',
+      tags: ['3-5km精選', 'Tram 109直達', '小西貢美食'],
+      suggestedDay: '12/26'
+    },
+    {
+      id: 'si-westgate', cat: 'sight', name: 'Westgate Park 粉紅湖＆西門大橋公園（Port Melbourne）',
+      zone: 'Port & Williamstown', distCBD: 5.0, distStay: 2.6, lat: -37.8318, lng: 144.9111,
+      dates: '24 小時開放（夏季高溫晴天有機會變粉紅湖！）', price: '免費',
+      transport: '4 Wharf Rd, Port Melbourne（從你住宿騎單車約 10 分鐘！）',
+      desc: '藏在西門大橋底下的超酷自然奇景！12 月澳洲盛夏高溫日照下，公園內的鹽水湖常因藻類反應變成夢幻粉紅色，而且離你住宿超近！',
+      tags: ['3-5km精選', '夏季粉紅湖', '離住宿超近'],
+      suggestedDay: '12/28'
+    },
+    {
       id: 'si-williamstown', cat: 'sight', name: 'Williamstown 歷史海港小鎮（搭亞拉河渡輪！）',
       zone: 'Port & Williamstown', distCBD: 7.5, distStay: 5, lat: -37.8620, lng: 144.9022,
       dates: '渡輪每日多班次（12/25休）', price: '渡輪來回約 A$35',
