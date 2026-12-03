@@ -75,15 +75,6 @@ window.MELBOURNE_DATA = {
       tags: ['新增推薦', '快閃酒吧', '無酒精選項'],
       suggestedDay: '12/24'
     },
-    {
-      id: 'ev-shakespeare', cat: 'event', name: '戶外莎劇《仲夏夜之夢》Under The Stars',
-      zone: 'Botanic & Parkville', distCBD: 1.8, distStay: 3.3, lat: -37.8318, lng: 144.9780,
-      dates: '12/18 起整個夏季晚間（19:30）', price: '約 A$45–80',
-      transport: 'Royal Botanic Gardens',
-      desc: 'Australian Shakespeare Company 經典夏日露天劇，帶著野餐墊與紅酒在星空下看喜劇，超適合作為 12/28 收尾！',
-      tags: ['你的行程', '夜間活動', '露天劇場'],
-      suggestedDay: '12/28'
-    },
 
     // --- ATTRACTIONS ---
     {
@@ -1090,17 +1081,16 @@ window.MELBOURNE_DATA = {
       ]
     },
     {
-      date: '12/28', weekday: '週一', title: '🌳 國定假日（補假）× 海風放空 × 星空莎劇',
+      date: '12/28', weekday: '週一', title: '🌳 國定假日（補假）× 海風放空慢遊',
       stay: 'Montague St Airbnb',
       alert: '今天是 Boxing Day 補假（Public Holiday），部分小店可能加收 15% 附加費',
       alertColor: '#C4842D',
       docPlans: [
-        { time: '白天', text: 'MCG Test Day 3 或彈性慢遊' },
-        { time: '19:30', text: '戶外莎劇《仲夏夜之夢 Under The Stars》（Royal Botanic Gardens）' }
+        { time: '全日', text: '彈性慢遊：Port Melbourne 海灘／Princes Pier 夕陽／南區咖啡散步' }
       ],
       recs: [
         { id: 'si-portmelb', note: '白天搭家門口 Tram 109 往西 8 分鐘到 Port Melbourne 沙灘放空' },
-        { id: 'di-lune', note: '上午悠閒去吃 Lune 可頌，下午買好紅酒點心準備晚上草坪看劇' }
+        { id: 'si-princespier', note: '傍晚去 Princes Pier 百年舊木樁拍夕陽長曝光，離住宿僅 2.1 km' }
       ]
     },
     {
