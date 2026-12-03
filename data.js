@@ -926,6 +926,62 @@ window.MELBOURNE_DATA = {
       desc: '墨爾本在地精釀啤酒廠直營的大型工業風餐廳，現拉多款自家精釀啤酒（有試飲組 Tasting Paddle）配美式肋排、炸雞與漢堡超爽快！',
       tags: ['Docklands', 'A$20-50', '精釀啤酒'],
       suggestedDay: '12/26'
+    },
+
+    // --- FAST FOOD & QUICK BITES ---
+    {
+      id: 'di-mcd-southmelb', cat: 'dining', name: "McDonald's South Melbourne（南墨爾本麥當勞）",
+      zone: 'South Melbourne & Southbank', distCBD: 1.4, distStay: 1.5, lat: -37.82803, lng: 144.95750,
+      dates: '每日營業（通常 24H，12/25 亦多照常營業）', price: 'A$10–18', budget: 'budget', xmasOpen: true,
+      transport: 'Cnr City Rd & Clarendon St, South Melbourne（住宿步行／電車都近）',
+      desc: '離你南墨爾本／Port Melbourne 住宿最近的麥當勞（澳洲人暱稱 Macca’s）！半夜宵夜、快速早餐或 12/25 備案都超方便，推薦試試澳洲限定款漢堡與 McCafé。',
+      tags: ['速食', '≤A$20', '12/25有開'],
+      suggestedDay: '12/25'
+    },
+    {
+      id: 'di-mcd-spencer', cat: 'dining', name: "McDonald's Collins & Spencer St（南十字星旁麥當勞）",
+      zone: 'CBD', distCBD: 1.2, distStay: 1.7, lat: -37.81810, lng: 144.95320,
+      dates: '每日營業（近南十字星車站，12/25 亦多有開）', price: 'A$10–18', budget: 'budget', xmasOpen: true,
+      transport: '620 Collins St（Spencer St 轉角，Atlantis 飯店步行 4 分鐘）',
+      desc: '第一晚住 Atlantis Hotel 或搭 SkyBus 上下車時最順路的麥當勞，趕行程快速解決一餐的好夥伴。',
+      tags: ['速食', '≤A$20', '近南十字星'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'di-hj-cbd', cat: 'dining', name: "Hungry Jack's Elizabeth St（CBD 澳洲版漢堡王）",
+      zone: 'CBD', distCBD: 0.2, distStay: 2.5, lat: -37.81770, lng: 144.96444,
+      dates: '每日營業（通常 24H，12/25 多照常營業）', price: 'A$10–18', budget: 'budget', xmasOpen: true,
+      transport: '17–19 Elizabeth St, CBD（Flinders St 車站步行 2 分鐘）',
+      desc: '澳洲版漢堡王！就在 Flinders St 車站斜對面，火烤華堡（Whopper）配厚切洋蔥圈超經典，下載 Hungry Jack’s App 常有超便宜優惠券。',
+      tags: ['速食', '≤A$20', '12/25有開'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'di-gyg-cbd', cat: 'dining', name: 'Guzman y Gomez（GYG 澳洲超人氣墨西哥速食）',
+      zone: 'CBD', distCBD: 0.8, distStay: 2.9, lat: -37.81117, lng: 144.96425,
+      dates: '每日營業至深夜（12/25 休）', price: 'A$14–20', budget: 'budget', xmasOpen: false,
+      transport: '289–299 Swanston St, CBD（近州立圖書館／Melbourne Central）',
+      desc: '澳洲國民級墨西哥速食連鎖！現做雞肉／牛肉捲餅（Burrito）、塔可與玉米片份量超大又開胃，比傳統速食更清爽有飽足感。',
+      tags: ['速食', '≤A$20', '澳洲必吃'],
+      suggestedDay: '12/21'
+    },
+    {
+      id: 'di-grilld-sm', cat: 'dining', name: "Grill'd South Melbourne（澳洲健康系手工漢堡）",
+      zone: 'South Melbourne & Southbank', distCBD: 1.7, distStay: 1.7, lat: -37.83284, lng: 144.96021,
+      dates: '每日午餐／晚餐（12/25 休）', price: 'A$16–24', budget: 'budget', xmasOpen: false,
+      transport: '278 Clarendon St, South Melbourne（南墨爾本市場旁）',
+      desc: '發跡於墨爾本的澳洲連鎖健康漢堡品牌！主打 100% 澳洲草飼牛肉與酥脆「櫛瓜薯條（Zucchini Chips）」，就在南墨爾本市場旁邊超順路。',
+      tags: ['速食', '≤A$20', '澳洲品牌'],
+      suggestedDay: '12/23'
+    },
+    {
+      id: 'di-bettys-cbd', cat: 'dining', name: "Betty's Burgers（CBD 澳洲招牌手打漢堡）",
+      zone: 'CBD', distCBD: 0.5, distStay: 2.5, lat: -37.81530, lng: 144.96310,
+      dates: '每日 11:00–21:30（12/25 休）', price: 'A$15–24', budget: 'budget', xmasOpen: false,
+      transport: '97 Elizabeth St, CBD（近 Block Arcade）',
+      desc: '來自澳洲陽光海岸的人氣美式復古漢堡店（澳洲版 Shake Shack）！招牌 Betty’s Classic 多汁手打牛漢堡配脆皮洋蔥圈與手工奶昔超邪惡。',
+      tags: ['速食', '≤A$20', '手打漢堡'],
+      suggestedDay: '12/24'
     }
   ],
   DAYS: [
