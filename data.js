@@ -375,7 +375,7 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/27'
     },
     {
-      id: 'si-yarracruise', cat: 'sight', name: '亞拉河遊船｜Southbank Promenade 2 號泊位售票亭',
+      id: 'si-yarracruise', cat: 'event', name: '亞拉河遊船｜Southbank Promenade 2 號泊位售票亭',
       zone: 'South Melbourne & Southbank', distCBD: 0.3, distStay: 2.4, lat: -37.8200, lng: 144.9652,
       dates: '12/23（三）10:00 確定出發（建議提前 15 分鐘報到）', price: '已安排／遊船票',
       transport: 'Southbank Promenade Berth 2（Southgate / Princes Bridge 旁）',
