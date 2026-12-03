@@ -105,27 +105,27 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/26'
     },
     {
-      id: 'si-coles-portmelb', cat: 'sight', name: 'Coles Port Melbourne（離住宿最近大型超市！）',
+      id: 'si-coles-portmelb', cat: 'dining', name: 'Coles Port Melbourne（離住宿最近大型超市！）',
       zone: 'Port & Williamstown', distCBD: 3.2, distStay: 1.1, lat: -37.8388, lng: 144.9418,
-      dates: '每日 06:00–22:00（12/25 聖誕節休）', price: '超市採買',
+      dates: '每日 06:00–22:00（12/25 聖誕節休）', price: '超市採買', budget: 'budget', xmasOpen: false,
       transport: 'Cnr Bay St & Liardet St (203 Bay St), Port Melbourne（Airbnb 步行約 12 分鐘）',
       desc: '離你 Port Melbourne 住宿最近的大型 Coles 超市！買早餐牛奶、水果、礦泉水、Tim Tam 餅乾、袋鼠餅乾與澳洲伴手禮最方便。',
       tags: ['Coles超市', '離住宿超近', '伴手禮採買'],
       suggestedDay: '12/22'
     },
     {
-      id: 'si-coles-southerncross', cat: 'sight', name: 'Coles Southern Cross（Atlantis 飯店旁超市）',
+      id: 'si-coles-southerncross', cat: 'dining', name: 'Coles Southern Cross（Atlantis 飯店旁超市）',
       zone: 'CBD', distCBD: 1.4, distStay: 1.9, lat: -37.81505, lng: 144.95201,
-      dates: '每日 06:00–23:00（12/25 休）', price: '超市採買',
+      dates: '每日 06:00–23:00（12/25 休）', price: '超市採買', budget: 'budget', xmasOpen: false,
       transport: '201 Spencer St（Spencer Outlet Centre 內，Atlantis 飯店步行 3 分鐘）',
       desc: '第一晚住 Atlantis Hotel 或搭 SkyBus 抵達時最順路的 Coles 超市，開到晚上 11 點，補水補零食超方便。',
       tags: ['Coles超市', '第一晚補給', '開到23:00'],
       suggestedDay: '12/21'
     },
     {
-      id: 'si-coles-cbd', cat: 'sight', name: 'Coles Melbourne Central（CBD 核心門市）',
+      id: 'si-coles-cbd', cat: 'dining', name: 'Coles Melbourne Central（CBD 核心門市）',
       zone: 'CBD', distCBD: 1.0, distStay: 2.9, lat: -37.80997, lng: 144.96340,
-      dates: '每日 06:00–23:00（12/25 休）', price: '超市採買',
+      dates: '每日 06:00–23:00（12/25 休）', price: '超市採買', budget: 'budget', xmasOpen: false,
       transport: '211 La Trobe St（Melbourne Central 地下樓，州立圖書館對面）',
       desc: '逛 CBD 州立圖書館或商場時順路採買零食飲料與澳洲伴手禮的市中心大型 Coles。',
       tags: ['Coles超市', 'CBD順路', '伴手禮採買'],
