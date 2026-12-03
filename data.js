@@ -22,15 +22,6 @@ window.MELBOURNE_DATA = {
   PLACES: [
     // --- EVENTS ---
     {
-      id: 'ev-myer', cat: 'event', name: 'Myer Christmas Windows 2026（玩具總動員主題）',
-      zone: 'CBD', distCBD: 0.6, distStay: 2.7, lat: -37.8136, lng: 144.9642,
-      dates: '11/07 – 01/05（10:00–20:00 每日）', price: '免費',
-      transport: 'Free Tram Zone / Bourke St Mall',
-      desc: '第 71 屆墨爾本聖誕傳統！2026 年與迪士尼皮克斯合作打造《Toy Story 玩具總動員》動態櫥窗，胡迪、巴斯光年超好拍，聖誕節後至 1/5 都有展出。',
-      tags: ['聖誕限定', '免費', '早晚皆宜'],
-      suggestedDay: '12/21'
-    },
-    {
       id: 'ev-fedsq', cat: 'event', name: 'Federation Square 聖誕廣場 & 17.5m 巨型聖誕樹',
       zone: 'CBD', distCBD: 0.2, distStay: 2.8, lat: -37.8180, lng: 144.9691,
       dates: '11/27 – 12/25（12/25 後撤展！）', price: '免費',
@@ -49,15 +40,6 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/23'
     },
     {
-      id: 'ev-fedcinema', cat: 'event', name: 'Fed Square 免費戶外聖誕電影院',
-      zone: 'CBD', distCBD: 0.2, distStay: 2.8, lat: -37.8179, lng: 144.9687,
-      dates: '12/19 – 12/25（每日 17:00–19:00，免費！）', price: '免費',
-      transport: 'Federation Square 主廣場大螢幕',
-      desc: '聯邦廣場傍晚限定的免費露天聖誕電影，現場提供躺椅（也可自備野餐墊）。看完電影剛好接天黑後的 17.5m 巨型聖誕樹點燈秀！',
-      tags: ['12/25截止', '免費電影', '傍晚順遊'],
-      suggestedDay: '12/21'
-    },
-    {
       id: 'ev-carnival', cat: 'event', name: 'Christmas Carnival 聖誕嘉年華（Birrarung Marr）',
       zone: 'CBD', distCBD: 0.5, distStay: 3.1, lat: -37.8184, lng: 144.9728,
       dates: '12/11 – 12/24（平安夜最後一天！）', price: '免費入場（遊樂設施另計）',
@@ -67,24 +49,6 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/24'
     },
     {
-      id: 'ev-ngv', cat: 'event', name: 'NGV Triennial 2026 三年展',
-      zone: 'South Melbourne & Southbank', distCBD: 0.5, distStay: 2.6, lat: -37.8226, lng: 144.9689,
-      dates: '12/13 – 2027/04/11（每日 10:00–17:00，12/25休）', price: '免費入場',
-      transport: 'St Kilda Rd 電車 / 住宿步行 20 分鐘',
-      desc: '三年一度的國際當代藝術盛事！橫跨 NGV International 全部 4 層樓、集結 35 國近百位藝術家超過 80 件大型裝置與時尚設計作品，建議留 2–4 小時。',
-      tags: ['你的行程', '免費大展', '室內避暑'],
-      suggestedDay: '12/21'
-    },
-    {
-      id: 'ev-acmi', cat: 'event', name: 'ACMI《Lifelike: Puppets, Movies & Magic》特展',
-      zone: 'CBD', distCBD: 0.2, distStay: 2.8, lat: -37.8176, lng: 144.9690,
-      dates: '12/21–29 期間展期中（12/25休）', price: '約 A$27',
-      transport: 'Federation Square 內',
-      desc: '澳洲動態影像中心年度特展，探索電影木偶、定格動畫與特效魔力，常設展免費，特展可與 NGV 排同一天。',
-      tags: ['你的行程', '室內展覽'],
-      suggestedDay: '12/21'
-    },
-    {
       id: 'ev-barbie', cat: 'event', name: 'Melbourne Museum《Barbie: The Exhibition》',
       zone: 'Carlton', distCBD: 1.7, distStay: 4, lat: -37.8033, lng: 144.9717,
       dates: '12/21–29 期間展期中（12/25休）', price: '博物館＋特展套票',
@@ -92,15 +56,6 @@ window.MELBOURNE_DATA = {
       desc: '室內雨天與避暑首選！位在世界遺產皇家展覽館旁，可順逛 Carlton Gardens 與 Lygon St 小義大利。',
       tags: ['你的行程', '博物館', '室內'],
       suggestedDay: '12/22'
-    },
-    {
-      id: 'ev-carols', cat: 'event', name: 'Carols by Candlelight 燭光聖誕頌歌',
-      zone: 'Botanic & Parkville', distCBD: 0.9, distStay: 3, lat: -37.8233, lng: 144.9746,
-      dates: '12/23 彩排夜 / 12/24 平安夜正式演出', price: '需購票（草坪票較親民）',
-      transport: 'Sidney Myer Music Bowl，St Kilda Rd 電車',
-      desc: '墨爾本最具代表性的夏日平安夜盛事！萬人在星空草坪上點亮電子燭光齊唱聖誕頌歌。若 12/24 票滿可選 12/23 彩排夜。',
-      tags: ['你的行程', '平安夜必去', '需先訂票'],
-      suggestedDay: '12/24'
     },
     {
       id: 'ev-moonlight', cat: 'event', name: 'Moonlight Cinema 植物園星空電影院',
@@ -121,15 +76,6 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/24'
     },
     {
-      id: 'ev-mcg', cat: 'event', name: 'MCG Boxing Day Test 板球對抗賽（澳洲 vs 紐西蘭）',
-      zone: 'CBD', distCBD: 1.4, distStay: 3.9, lat: -37.8200, lng: 144.9834,
-      dates: '12/26 Day 1 · 12/27 Day 2 · 12/28 Day 3（10:30 開賽）', price: 'A$30 起',
-      transport: 'Tram 48/75 或由 Flinders St 步行 15 分鐘',
-      desc: '澳洲年度最狂體育盛事，十萬人湧入 MCG 球場！就算不懂板球也非常值得進場感受 2–3 小時的國慶級氣氛。',
-      tags: ['你的行程', '體育盛事', 'Boxing Day'],
-      suggestedDay: '12/26'
-    },
-    {
       id: 'ev-shakespeare', cat: 'event', name: '戶外莎劇《仲夏夜之夢》Under The Stars',
       zone: 'Botanic & Parkville', distCBD: 1.8, distStay: 3.3, lat: -37.8318, lng: 144.9780,
       dates: '12/18 起整個夏季晚間（19:30）', price: '約 A$45–80',
@@ -137,15 +83,6 @@ window.MELBOURNE_DATA = {
       desc: 'Australian Shakespeare Company 經典夏日露天劇，帶著野餐墊與紅酒在星空下看喜劇，超適合作為 12/28 收尾！',
       tags: ['你的行程', '夜間活動', '露天劇場'],
       suggestedDay: '12/28'
-    },
-    {
-      id: 'ev-nbl', cat: 'event', name: 'NBL 職籃：Melbourne United vs Cairns Taipans',
-      zone: 'CBD', distCBD: 1.4, distStay: 3.7, lat: -37.8229, lng: 144.9820,
-      dates: '12/23（三）20:00', price: '約 A$35 起',
-      transport: 'John Cain Arena / Tram 70',
-      desc: '墨爾本奧林匹克公園室內籃球賽，氣氛熱血，與 12/23 燭光彩排夜或星空電影院可依喜好挑選。',
-      tags: ['你的行程', '室內運動'],
-      suggestedDay: '12/23'
     },
 
     // --- ATTRACTIONS ---
@@ -1003,7 +940,7 @@ window.MELBOURNE_DATA = {
         { time: '晚上', text: 'CBD 聖誕燈飾散步 & Federation Square 17.5m 聖誕樹' }
       ],
       recs: [
-        { id: 'ev-myer', note: '順路看 Bourke St Mall《玩具總動員》聖誕櫥窗（開到 20:00）' },
+        { id: 'ev-fedsq', note: '夜晚必看 Federation Square 17.5m 巨型聖誕樹點燈（12/25 後撤展）' },
         { id: 'di-shandong', note: '午餐推薦：山東媽媽鯖魚水餃 或 Soi 38 泰式船麵（≤A$20）' }
       ]
     },
