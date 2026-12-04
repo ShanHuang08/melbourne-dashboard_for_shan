@@ -844,6 +844,15 @@
         : `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
     }
 
+    function getOrderTipUrl(p) {
+      if (!p || p.cat !== 'dining' || p.id.startsWith('si-coles-')) return null;
+      const placeInfo = p.gmapQuery || (window.MELBOURNE_DATA.GMAP_QUERIES && window.MELBOURNE_DATA.GMAP_QUERIES[p.id]) || p.name;
+      const query = p.budget === 'cafe'
+        ? `墨爾本 ${placeInfo} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Magic / 換燕麥奶）`
+        : `${placeInfo} 必點推薦與現場英文點餐實用句子`;
+      return `https://www.google.com/search?udm=50&q=${encodeURIComponent(query)}`;
+    }
+
     function renderMap(flyToSelected = false) {
       const filtered = getFilteredMapPlaces();
       document.getElementById('radius-val').textContent = `${state.mapRadius} km`;
@@ -896,6 +905,7 @@
         const osmUrl = `https://www.openstreetmap.org/?mlat=${sel.lat}&mlon=${sel.lng}#map=16/${sel.lat}/${sel.lng}`;
         const distFromMe = state.userLoc ? calcDistKm(state.userLoc.lat, state.userLoc.lng, sel.lat, sel.lng) : null;
         const gmapUrl = getGoogleMapUrl(sel);
+        const orderTipUrl = getOrderTipUrl(sel);
         detailEl.innerHTML = `
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -925,9 +935,10 @@
                   ${savedDays.length ? `✓ 已加入 ${savedDays.join(', ')}` : '＋ 加入指定日期行程'}
                 </button>`
             }
-            <div class="flex items-center gap-3 text-xs font-semibold">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
               <a href="./map.html?focus=${sel.id}" target="_blank" class="underline" style="color: #C86D51;">全螢幕定位 ↗</a>
               <a href="${gmapUrl}" target="_blank" rel="noopener" class="underline" style="color: #2563EB;">${state.userLoc ? '路線導航 ↗' : '導航 ↗'}</a>
+              ${orderTipUrl ? `<a href="${orderTipUrl}" target="_blank" rel="noopener" class="underline" style="color: #9E671C;">🗣️ 點餐英文 ↗</a>` : ''}
             </div>
           </div>
         `;
@@ -1246,9 +1257,12 @@
               <p class="text-xs ink-muted leading-relaxed">${p.desc}</p>
               <div class="text-xs ink-subtle">📍 ${p.transport} · 距住宿 ${p.distStay}km</div>
             </div>
-            <div class="flex items-center justify-between pt-3 border-t border-[#EDE3D7]">
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-[#EDE3D7]">
               <button onclick="openDayModal('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${savedDays.length ? 'btn-terracotta' : 'btn-soft'}">${savedDays.length ? `✓ ${savedDays.join(', ')}` : '＋ 加入行程'}</button>
-              <a href="./map.html?focus=${p.id}" target="_blank" class="text-xs font-semibold underline" style="color: #3E7B6E;">在地圖上看 ↗</a>
+              <div class="flex items-center gap-3 text-xs font-semibold">
+                ${getOrderTipUrl(p) ? `<a href="${getOrderTipUrl(p)}" target="_blank" rel="noopener" class="underline" style="color: #9E671C;">🗣️ 點餐英文 ↗</a>` : ''}
+                <a href="./map.html?focus=${p.id}" target="_blank" class="underline" style="color: #3E7B6E;">在地圖上看 ↗</a>
+              </div>
             </div>
           </div>`;
       }).join('');
@@ -1272,9 +1286,12 @@
               <p class="text-xs ink-muted leading-relaxed">${p.desc}</p>
               <div class="text-xs ink-subtle space-y-0.5"><div>🕒 ${p.dates}</div><div>🚇 ${p.transport}</div></div>
             </div>
-            <div class="flex items-center justify-between pt-3 border-t border-[#EDE3D7]">
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-[#EDE3D7]">
               <button onclick="openDayModal('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${savedDays.length ? 'btn-terracotta' : 'btn-soft'}">${savedDays.length ? `✓ ${savedDays.join(', ')}` : '＋ 加入行程'}</button>
-              <a href="./map.html?focus=${p.id}" target="_blank" class="text-xs font-semibold underline" style="color: #3E7B6E;">在地圖上看 ↗</a>
+              <div class="flex items-center gap-3 text-xs font-semibold">
+                ${getOrderTipUrl(p) ? `<a href="${getOrderTipUrl(p)}" target="_blank" rel="noopener" class="underline" style="color: #9E671C;">🗣️ 點餐英文 ↗</a>` : ''}
+                <a href="./map.html?focus=${p.id}" target="_blank" class="underline" style="color: #3E7B6E;">在地圖上看 ↗</a>
+              </div>
             </div>
           </div>`;
       }).join('');
