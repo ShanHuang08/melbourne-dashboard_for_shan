@@ -850,7 +850,7 @@
       const query = p.budget === 'cafe'
         ? `墨爾本 ${placeInfo} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Magic / 換燕麥奶），今天有沒有營業`
         : `${placeInfo} 必點推薦與現場英文點餐實用句子，今天有沒有營業`;
-      return `https://www.google.com/search?udm=50&q=${encodeURIComponent(query)}`;
+      return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
     }
 
     function renderMap(flyToSelected = false) {

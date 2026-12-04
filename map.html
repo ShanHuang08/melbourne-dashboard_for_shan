@@ -316,7 +316,7 @@
         ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${dest}`
         : `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
       const orderTipUrl = (p.cat === 'dining' && !p.id.startsWith('si-coles-'))
-        ? `https://www.google.com/search?udm=50&q=${encodeURIComponent(
+        ? `https://www.google.com/search?q=${encodeURIComponent(
             p.budget === 'cafe'
               ? `墨爾本 ${q} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Magic / 換燕麥奶），今天有沒有營業`
               : `${q} 必點推薦與現場英文點餐實用句子，今天有沒有營業`
