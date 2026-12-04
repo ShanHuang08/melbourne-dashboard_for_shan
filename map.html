@@ -299,7 +299,18 @@
     function buildPopup(p) {
       const osmUrl = `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=16/${p.lat}/${p.lng}`;
       const distMe = state.userLoc ? calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng) : null;
-      const q = p.gmapQuery || `${p.name.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim()}, Melbourne VIC, Australia`;
+      const explicit = p.gmapQuery || (window.MELBOURNE_DATA.GMAP_QUERIES && window.MELBOURNE_DATA.GMAP_QUERIES[p.id]);
+      let q = explicit;
+      if (!q) {
+        const en = p.name
+          .replace(/（[^）]*）/g, ' ')
+          .replace(/\([^)]*\)/g, ' ')
+          .replace(/[^\x20-\x7E]/g, ' ')
+          .replace(/^[&\-\s|/]+|[&\-\s|/]+$/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        q = en ? `${en}, Melbourne VIC, Australia` : `${p.lat},${p.lng}`;
+      }
       const dest = encodeURIComponent(q);
       const gmapUrl = state.userLoc
         ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${dest}`

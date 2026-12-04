@@ -826,7 +826,18 @@
     }
 
     function getGoogleMapUrl(p) {
-      const q = p.gmapQuery || `${p.name.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim()}, Melbourne VIC, Australia`;
+      const explicit = p.gmapQuery || (window.MELBOURNE_DATA.GMAP_QUERIES && window.MELBOURNE_DATA.GMAP_QUERIES[p.id]);
+      let q = explicit;
+      if (!q) {
+        const en = p.name
+          .replace(/（[^）]*）/g, ' ')
+          .replace(/\([^)]*\)/g, ' ')
+          .replace(/[^\x20-\x7E]/g, ' ')
+          .replace(/^[&\-\s|/]+|[&\-\s|/]+$/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        q = en ? `${en}, Melbourne VIC, Australia` : `${p.lat},${p.lng}`;
+      }
       const dest = encodeURIComponent(q);
       return state.userLoc
         ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${dest}`
