@@ -355,7 +355,7 @@
           return calcDistKm(state.userLoc.lat, state.userLoc.lng, a.lat, a.lng) -
             calcDistKm(state.userLoc.lat, state.userLoc.lng, b.lat, b.lng);
         }
-        return a.distCBD - b.distCBD;
+        return a.distStay - b.distStay;
       });
 
       document.getElementById('count-badge').textContent = filtered.length;
@@ -369,7 +369,7 @@
         });
         const distTag = state.userLoc
           ? `距我 ${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}`
-          : `${p.distCBD}km`;
+          : `距住宿 ${p.distStay}km`;
         const m = L.marker([p.lat, p.lng], { icon })
           .addTo(markersLayer)
           .bindTooltip(`${p.name} (${distTag})`, { direction: 'top', offset: [0, -8] })
@@ -386,7 +386,7 @@
       document.getElementById('place-list').innerHTML = filtered.map(p => {
         const distSpan = state.userLoc
           ? `<span class="font-mono font-semibold shrink-0" style="color:#2563EB;">${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}</span>`
-          : `<span class="font-mono text-[#78675B] shrink-0">${p.distCBD}km</span>`;
+          : `<span class="font-mono text-[#78675B] shrink-0">${p.distStay}km</span>`;
         return `
           <button onclick="focusPlace('${p.id}')" class="w-full text-left px-3 py-2 rounded-xl bg-[#FFFBF5] hover:bg-[#F4ECE1] border border-[#EDE3D7] text-xs transition flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">

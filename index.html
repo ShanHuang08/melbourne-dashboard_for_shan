@@ -770,7 +770,7 @@
           const db = calcDistKm(state.userLoc.lat, state.userLoc.lng, b.lat, b.lng);
           return da - db;
         }
-        return a.distCBD - b.distCBD;
+        return a.distStay - b.distStay;
       });
     }
 
@@ -868,7 +868,7 @@
           });
           const distTag = state.userLoc
             ? `距我 ${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}`
-            : `${p.distCBD}km`;
+            : `距住宿 ${p.distStay}km`;
           const m = L.marker([p.lat, p.lng], { icon, zIndexOffset: isSel ? 400 : 100 })
             .addTo(markersLayer)
             .bindTooltip(`${p.name} (${distTag})`, { direction: 'top', offset: [0, -8] })
@@ -939,7 +939,7 @@
         const saved = getSavedDaysForPlace(p.id).length > 0;
         const distBadge = state.userLoc
           ? `<span class="font-mono shrink-0 tabular-nums font-semibold" style="color:#2563EB;">${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}</span>`
-          : `<span class="font-mono ink-subtle shrink-0 tabular-nums">${p.distCBD} km</span>`;
+          : `<span class="font-mono ink-subtle shrink-0 tabular-nums">${p.distStay} km</span>`;
         return `
           <button onclick="selectMapPlace('${p.id}')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs flex items-center justify-between gap-2 transition ${
             isSel ? 'surface-soft font-semibold ink-main border border-[#C86D51]' : 'hover:bg-[#F4ECE1] ink-muted border border-transparent'
@@ -1199,7 +1199,7 @@
                 <div class="p-4 rounded-xl surface-soft space-y-2.5">
                   <div class="flex items-start justify-between gap-2">
                     <div class="font-bold text-sm ink-main leading-snug">${p.name}</div>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0" style="background:${catTint(p.cat)}; color:${catColor(p.cat)};">${p.distCBD}km</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0" style="background:${catTint(p.cat)}; color:${catColor(p.cat)};">${p.distStay}km</span>
                   </div>
                   <p class="text-xs ink-muted leading-relaxed">${r.note}</p>
                   <div class="flex items-center justify-between pt-1">
@@ -1237,7 +1237,7 @@
           <div class="surface-card card-hover rounded-2xl p-5 flex flex-col justify-between gap-4">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs px-2.5 py-0.5 rounded-full surface-soft ink-muted">${p.zone} · ${p.distCBD}km</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full surface-soft ink-muted">${p.zone} · 住宿 ${p.distStay}km</span>
                 ${p.xmasOpen
                   ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:#E4F0ED; color:#2F6358;">🎄 12/25 有開</span>`
                   : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:#FBF1E1; color:#9E671C;">${p.price}</span>`}
@@ -1258,7 +1258,7 @@
     // TAB 4: SIGHTS
     // =========================================================================
     function renderSights() {
-      const items = PLACES.filter(p => p.cat === 'sight').sort((a, b) => a.distCBD - b.distCBD);
+      const items = PLACES.filter(p => p.cat === 'sight').sort((a, b) => a.distStay - b.distStay);
       document.getElementById('sights-grid').innerHTML = items.map(p => {
         const savedDays = getSavedDaysForPlace(p.id);
         return `
@@ -1344,7 +1344,7 @@
             const prefix = it.time ? `[${it.time}] ` : '';
             if (it.type === 'place') {
               const p = PLACES.find(x => x.id === it.id);
-              if (p) md += `- ${prefix}${p.name}（${p.zone}，距CBD ${p.distCBD}km，${p.price}）\n`;
+              if (p) md += `- ${prefix}${p.name}（${p.zone}，距住宿 ${p.distStay}km，${p.price}）\n`;
             } else {
               md += `- ${prefix}${it.text}\n`;
             }
