@@ -332,7 +332,6 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
             <button onclick="saveToDay('${p.id}','${p.suggestedDay}');this.textContent='✓ 已加入 ${p.suggestedDay}';" style="background:#C86D51;color:#FFFBF7;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;">＋ 加入 ${p.suggestedDay}</button>
             <div style="display:flex;gap:8px;font-size:11px;">
-              <a href="${osmUrl}" target="_blank" style="color:#3E7B6E;font-weight:600;text-decoration:underline;">OSM ↗</a>
               <a href="${gmapUrl}" target="_blank" style="color:#2563EB;font-weight:600;text-decoration:underline;">${state.userLoc ? '路線導航 ↗' : 'Google導航 ↗'}</a>
             </div>
           </div>
