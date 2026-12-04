@@ -848,8 +848,8 @@
       if (!p || p.cat !== 'dining' || p.id.startsWith('si-coles-')) return null;
       const placeInfo = p.gmapQuery || (window.MELBOURNE_DATA.GMAP_QUERIES && window.MELBOURNE_DATA.GMAP_QUERIES[p.id]) || p.name;
       const query = p.budget === 'cafe'
-        ? `墨爾本 ${placeInfo} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Magic / 換燕麥奶）`
-        : `${placeInfo} 必點推薦與現場英文點餐實用句子`;
+        ? `墨爾本 ${placeInfo} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Magic / 換燕麥奶），今天有沒有營業`
+        : `${placeInfo} 必點推薦與現場英文點餐實用句子，今天有沒有營業`;
       return `https://www.google.com/search?udm=50&q=${encodeURIComponent(query)}`;
     }
 
@@ -937,8 +937,8 @@
             }
             <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
               <a href="./map.html?focus=${sel.id}" target="_blank" class="underline" style="color: #C86D51;">全螢幕定位 ↗</a>
-              <a href="${gmapUrl}" target="_blank" rel="noopener" class="underline" style="color: #2563EB;">${state.userLoc ? '路線導航 ↗' : '導航 ↗'}</a>
               ${orderTipUrl ? `<a href="${orderTipUrl}" target="_blank" rel="noopener" class="underline" style="color: #9E671C;">🗣️ 點餐英文 ↗</a>` : ''}
+              <a href="${gmapUrl}" target="_blank" rel="noopener" class="underline" style="color: #2563EB;">${state.userLoc ? '路線導航 ↗' : '導航 ↗'}</a>
             </div>
           </div>
         `;

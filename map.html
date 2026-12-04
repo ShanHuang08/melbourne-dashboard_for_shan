@@ -318,8 +318,8 @@
       const orderTipUrl = (p.cat === 'dining' && !p.id.startsWith('si-coles-'))
         ? `https://www.google.com/search?udm=50&q=${encodeURIComponent(
             p.budget === 'cafe'
-              ? `墨爾本 ${q} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Magic / 換燕麥奶）`
-              : `${q} 必點推薦與現場英文點餐實用句子`
+              ? `墨爾本 ${q} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Magic / 換燕麥奶），今天有沒有營業`
+              : `${q} 必點推薦與現場英文點餐實用句子，今天有沒有營業`
           )}`
         : null;
       return `
@@ -339,8 +339,8 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
             <button onclick="saveToDay('${p.id}','${p.suggestedDay}');this.textContent='✓ 已加入 ${p.suggestedDay}';" style="background:#C86D51;color:#FFFBF7;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;">＋ 加入 ${p.suggestedDay}</button>
             <div style="display:flex;gap:8px;font-size:11px;flex-wrap:wrap;">
-              <a href="${gmapUrl}" target="_blank" style="color:#2563EB;font-weight:600;text-decoration:underline;">${state.userLoc ? '路線導航 ↗' : 'Google導航 ↗'}</a>
               ${orderTipUrl ? `<a href="${orderTipUrl}" target="_blank" style="color:#9E671C;font-weight:600;text-decoration:underline;">🗣️ 點餐英文 ↗</a>` : ''}
+              <a href="${gmapUrl}" target="_blank" style="color:#2563EB;font-weight:600;text-decoration:underline;">${state.userLoc ? '路線導航 ↗' : 'Google導航 ↗'}</a>
             </div>
           </div>
         </div>
