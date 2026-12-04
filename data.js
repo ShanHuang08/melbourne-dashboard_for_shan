@@ -348,6 +348,33 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/27'
     },
     {
+      id: 'si-lunapark', cat: 'sight', name: 'Luna Park Melbourne 百年笑臉復古遊樂園',
+      zone: 'St Kilda & Albert Park', distCBD: 5.6, distStay: 5.4, lat: -37.8680, lng: 144.9764,
+      dates: '週末與澳洲暑假每日開放（12/25 休）', price: '免費入園拍照（設施單次計費或暢玩票）',
+      transport: '18 Lower Esplanade, St Kilda（海灘正對面，Tram 16 / 96）',
+      desc: '1912 年開幕的百年經典地標！入口巨型笑臉「Mr. Moon」是 St Kilda 最具代表性的打卡點，免費走進園區拍百年木造雲霄飛車超有復古氛圍。',
+      tags: ['St Kilda地標', '免費入園拍照', '百年遊樂園'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'si-espmarket', cat: 'sight', name: 'St Kilda Esplanade Market 週日海濱手作藝術市集',
+      zone: 'St Kilda & Albert Park', distCBD: 5.3, distStay: 5.0, lat: -37.8658, lng: 144.9739,
+      dates: '每週日 10:00–17:00（12/27 剛好是週日！）', price: '免費逛逛',
+      transport: 'The Upper Esplanade, St Kilda（面向 St Kilda 海灘）',
+      desc: '1970 年起的經典海濱露天藝術市集！超過百攤澳洲本地藝術家手作飾品、插畫、攝影作品與特色小吃，邊吹海風邊逛超愜意。',
+      tags: ['12/27週日限定', '手作市集', '海濱步道'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'si-stkildagarden', cat: 'sight', name: 'St Kilda Botanical Gardens 聖基爾達植物園',
+      zone: 'St Kilda & Albert Park', distCBD: 6.0, distStay: 6.0, lat: -37.8708, lng: 144.9840,
+      dates: '每日開放至日落', price: '免費',
+      transport: '11 Blessington St, St Kilda（Acland St 蛋糕街步行 3 分鐘）',
+      desc: '藏在海邊社區裡的百年精巧植物園！有亞熱帶玻璃溫室、浪漫玫瑰花園與鴨子池塘，買完 Acland St 蛋糕拿進來野餐超放鬆。',
+      tags: ['免費花園', '百年溫室', '野餐首選'],
+      suggestedDay: '12/27'
+    },
+    {
       id: 'si-pointormond', cat: 'sight', name: 'Point Ormond Lookout 夕陽高地觀景台',
       zone: 'St Kilda & Albert Park', distCBD: 7.0, distStay: 6.6, lat: -37.8806, lng: 144.9794,
       dates: '每日開放（黃昏夕陽絕佳）', price: '免費',
@@ -833,6 +860,33 @@ window.MELBOURNE_DATA = {
       transport: '151 Fitzroy St, St Kilda（近 St Kilda Pier）',
       desc: 'St Kilda 看完小企鵝後的晚餐好選擇！主打現代印度街頭小點、香氣濃郁的奶油雞咖哩與現烤蒜香 Naan，份量實在價格親切。',
       tags: ['A$20-50', 'St Kilda晚餐', '看完企鵝吃'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'di-espy', cat: 'dining', name: 'Hotel Esplanade — The Espy（St Kilda 百年海景酒吧餐廳）',
+      zone: 'St Kilda & Albert Park', distCBD: 5.1, distStay: 4.8, lat: -37.8642, lng: 144.9729,
+      dates: '每日 12:00 至深夜', price: 'A$24–45', budget: 'mid', xmasOpen: false,
+      transport: '11 The Esplanade, St Kilda（海灘正對面、企鵝碼頭旁）',
+      desc: 'St Kilda 最傳奇的百年海景酒吧餐廳！多層樓面海露台可看海灣夕陽，裡面有義式窯烤披薩、經典澳式 Pub 餐點與粵菜小館 Mya Tiger，常有現場音樂。',
+      tags: ['St Kilda海景', 'A$20-50', '百年名店'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'di-stokehouse-pasta', cat: 'dining', name: 'Stokehouse Pasta & Bar（St Kilda 沙灘第一排夕陽餐酒館）',
+      zone: 'St Kilda & Albert Park', distCBD: 5.5, distStay: 5.2, lat: -37.8677, lng: 144.9742,
+      dates: '每日午餐／晚餐', price: 'A$26–48', budget: 'mid', xmasOpen: false,
+      transport: '30 Jacka Blvd, St Kilda（直接蓋在沙灘旁！）',
+      desc: 'St Kilda 頂級海景名店 Stokehouse 樓下的親民海灘姊妹店！走出沙灘就能直接坐著吃手工義大利麵、現炸魚薯條配冰涼調酒看夕陽。',
+      tags: ['沙灘第一排', 'A$20-50', '夕陽晚餐'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'di-westbeach', cat: 'dining', name: 'West Beach Bathers Pavilion（St Kilda 沙灘咖啡早午餐）',
+      zone: 'St Kilda & Albert Park', distCBD: 4.4, distStay: 4.1, lat: -37.8582, lng: 144.9705,
+      dates: '每日白天至夕陽時段', price: 'A$16–34', budget: 'cafe', xmasOpen: false,
+      transport: '330A Beaconsfield Parade, St Kilda West（Bay Trail 單車道旁）',
+      desc: '直接把桌椅擺在沙灘上的超 Chill 海濱咖啡館！騎單車經過 St Kilda West 時停下來喝杯咖啡、吃早午餐或傍晚小酌，腳踩白沙吹海風超度假。',
+      tags: ['咖啡烘焙', '沙灘座位', '單車中途站'],
       suggestedDay: '12/27'
     },
 
