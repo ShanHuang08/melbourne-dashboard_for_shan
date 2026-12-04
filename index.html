@@ -825,6 +825,14 @@
       }
     }
 
+    function getGoogleMapUrl(p) {
+      const q = p.gmapQuery || `${p.name.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim()}, Melbourne VIC, Australia`;
+      const dest = encodeURIComponent(q);
+      return state.userLoc
+        ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${dest}`
+        : `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
+    }
+
     function renderMap(flyToSelected = false) {
       const filtered = getFilteredMapPlaces();
       document.getElementById('radius-val').textContent = `${state.mapRadius} km`;
@@ -876,9 +884,7 @@
         const savedDays = getSavedDaysForPlace(sel.id);
         const osmUrl = `https://www.openstreetmap.org/?mlat=${sel.lat}&mlon=${sel.lng}#map=16/${sel.lat}/${sel.lng}`;
         const distFromMe = state.userLoc ? calcDistKm(state.userLoc.lat, state.userLoc.lng, sel.lat, sel.lng) : null;
-        const gmapUrl = state.userLoc
-          ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${sel.lat},${sel.lng}`
-          : `https://www.google.com/maps/search/?api=1&query=${sel.lat},${sel.lng}`;
+        const gmapUrl = getGoogleMapUrl(sel);
         detailEl.innerHTML = `
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">

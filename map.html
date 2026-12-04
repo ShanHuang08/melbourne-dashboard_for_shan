@@ -299,9 +299,11 @@
     function buildPopup(p) {
       const osmUrl = `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=16/${p.lat}/${p.lng}`;
       const distMe = state.userLoc ? calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng) : null;
+      const q = p.gmapQuery || `${p.name.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim()}, Melbourne VIC, Australia`;
+      const dest = encodeURIComponent(q);
       const gmapUrl = state.userLoc
-        ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${p.lat},${p.lng}`
-        : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+        ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${dest}`
+        : `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
       return `
         <div style="min-width:240px;max-width:280px;line-height:1.55;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;flex-wrap:wrap;">

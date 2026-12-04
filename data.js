@@ -395,6 +395,7 @@ window.MELBOURNE_DATA = {
     {
       id: 'si-yarracruise', cat: 'event', name: '亞拉河遊船｜Southbank Promenade 2 號泊位售票亭',
       zone: 'South Melbourne & Southbank', distCBD: 0.3, distStay: 2.4, lat: -37.8200, lng: 144.9652,
+      gmapQuery: 'Melbourne River Cruises Berth 2, Southbank Promenade, Southbank VIC 3006',
       dates: '12/23（三）10:00 確定出發（建議提前 15 分鐘報到）', price: '已安排／遊船票',
       transport: 'Southbank Promenade Berth 2（Southgate / Princes Bridge 旁）',
       desc: '從 Southbank Promenade 2 號泊位售票亭登船出發，沿亞拉河欣賞墨爾本市中心天際線、植物園與海港河岸風光。',
@@ -801,9 +802,10 @@ window.MELBOURNE_DATA = {
     },
     {
       id: 'di-bowltiful', cat: 'dining', name: 'Bowltiful 蘭州牛肉麵（CBD 現拉平價麵食）',
-      zone: 'CBD', distCBD: 1.2, distStay: 2.9, lat: -37.8087, lng: 144.9613,
+      zone: 'CBD', distCBD: 1.0, distStay: 2.9, lat: -37.8099, lng: 144.9617,
+      gmapQuery: 'Bowltiful Lanzhou Beef Noodle, 382-384 Elizabeth St, Melbourne VIC 3000',
       dates: '每日午餐／晚餐', price: 'A$15–20', budget: 'budget', xmasOpen: false,
-      transport: '425 Elizabeth St, CBD（近女王市場）',
+      transport: '382–384 Elizabeth St, CBD（近女王市場／Melbourne Central）',
       desc: '逛完維多利亞女王市場的平價熱湯首選！師傅現場手工拉麵、可自選麵條寬細，湯頭濃郁份量足，A$20 內吃超飽。',
       tags: ['≤A$20', '女王市場旁', '快速午餐'],
       suggestedDay: '12/23'
@@ -977,6 +979,7 @@ window.MELBOURNE_DATA = {
     {
       id: 'di-mcd-southmelb', cat: 'dining', name: "McDonald's South Melbourne（南墨爾本麥當勞）",
       zone: 'South Melbourne & Southbank', distCBD: 1.4, distStay: 1.5, lat: -37.82803, lng: 144.95750,
+      gmapQuery: "McDonald's South Melbourne, Cnr City Rd & Clarendon St, South Melbourne VIC 3205",
       dates: '每日營業（通常 24H，12/25 亦多照常營業）', price: 'A$10–18', budget: 'budget', xmasOpen: true,
       transport: 'Cnr City Rd & Clarendon St, South Melbourne（住宿步行／電車都近）',
       desc: '離你南墨爾本／Port Melbourne 住宿最近的麥當勞（澳洲人暱稱 Macca’s）！半夜宵夜、快速早餐或 12/25 備案都超方便，推薦試試澳洲限定款漢堡與 McCafé。',
@@ -984,10 +987,11 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/25'
     },
     {
-      id: 'di-mcd-spencer', cat: 'dining', name: "McDonald's Collins & Spencer St（南十字星旁麥當勞）",
+      id: 'di-mcd-spencer', cat: 'dining', name: "McDonald's Southern Cross（南十字星旁麥當勞）",
       zone: 'CBD', distCBD: 1.2, distStay: 1.7, lat: -37.81810, lng: 144.95320,
+      gmapQuery: "McDonald's, 620 Collins St, Melbourne VIC 3000",
       dates: '每日營業（近南十字星車站，12/25 亦多有開）', price: 'A$10–18', budget: 'budget', xmasOpen: true,
-      transport: '620 Collins St（Spencer St 轉角，Atlantis 飯店步行 4 分鐘）',
+      transport: 'Shop G2, 620 Collins St（Southern Cross Station 旁，Atlantis 飯店步行 4 分鐘）',
       desc: '第一晚住 Atlantis Hotel 或搭 SkyBus 上下車時最順路的麥當勞，趕行程快速解決一餐的好夥伴。',
       tags: ['速食', '≤A$20', '近南十字星'],
       suggestedDay: '12/21'
@@ -995,6 +999,7 @@ window.MELBOURNE_DATA = {
     {
       id: 'di-hj-cbd', cat: 'dining', name: "Hungry Jack's Elizabeth St（CBD 澳洲版漢堡王）",
       zone: 'CBD', distCBD: 0.2, distStay: 2.5, lat: -37.81770, lng: 144.96444,
+      gmapQuery: "Hungry Jack's, 17-19 Elizabeth St, Melbourne VIC 3000",
       dates: '每日營業（通常 24H，12/25 多照常營業）', price: 'A$10–18', budget: 'budget', xmasOpen: true,
       transport: '17–19 Elizabeth St, CBD（Flinders St 車站步行 2 分鐘）',
       desc: '澳洲版漢堡王！就在 Flinders St 車站斜對面，火烤華堡（Whopper）配厚切洋蔥圈超經典，下載 Hungry Jack’s App 常有超便宜優惠券。',
