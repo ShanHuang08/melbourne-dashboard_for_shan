@@ -9,6 +9,7 @@ window.MELBOURNE_DATA = {
     'ev-barbie': 'Melbourne Museum, 11 Nicholson St, Carlton VIC 3053',
     'ev-moonlight': 'Moonlight Cinema Melbourne, Royal Botanic Gardens, South Yarra VIC 3141',
     'ev-arborist': 'Royal Botanic Gardens Victoria, Birdwood Ave, Melbourne VIC 3004',
+    'ev-ripponlea': 'Rippon Lea Estate, 192 Hotham St, Elsternwick VIC 3185',
     'si-yarracruise': 'Melbourne River Cruises, Berth 2 Southbank Promenade, Southbank VIC 3006',
     // Sights
     'si-smm': 'South Melbourne Market, 322 Coventry St, South Melbourne VIC 3205',
@@ -189,6 +190,15 @@ window.MELBOURNE_DATA = {
       transport: 'Royal Botanic Gardens Australian Drylands 區',
       desc: '與本地品牌 Brunswick Aces 合作的植物系快閃酒吧，提供澳洲原生植物琴酒與無酒精特調，下午散步微醺超愜意。',
       tags: ['新增推薦', '快閃酒吧', '無酒精選項'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'ev-ripponlea', cat: 'event', name: 'Rippon Lea Estate 里彭利莊園 & 英式花園',
+      zone: 'St Kilda & Albert Park', distCBD: 7.4, distStay: 7.6, lat: -37.8794, lng: 144.9994,
+      dates: '12/24（四）10:00（Booking.com 花園門票）', price: '花園門票約 A$15（豪宅導覽另加約 A$10）',
+      transport: 'CBD 搭 Sandringham 線火車至 Ripponlea 站步行 5–10 分鐘，或搭 Tram 67 至 Stop 42',
+      desc: '19 世紀國家遺產維多利亞式豪宅與 14 英畝英式花園，有人工湖、巨型蕨類植物園與大片草坪，遊客少、氛圍悠閒。建議現場加購豪宅導覽（Mansion Tour），同條火車線也可順遊 Brighton Beach 彩虹小屋。',
+      tags: ['12/24 10:00', '英式莊園花園', '可順遊彩虹小屋'],
       suggestedDay: '12/24'
     },
 
