@@ -43,6 +43,7 @@ window.MELBOURNE_DATA = {
     'si-espmarket': 'St Kilda Esplanade Market, The Esplanade, St Kilda VIC 3182',
     'si-stkildagarden': 'St Kilda Botanical Gardens, 11 Blessington St, St Kilda VIC 3182',
     'si-pointormond': 'Point Ormond Lookout, Elwood VIC 3184',
+    'si-elsternwickpark': 'Elsternwick Park Nature Reserve, 170 Glen Huntly Rd, Brighton VIC 3186',
     'si-brighton': 'Brighton Bathing Boxes, Esplanade, Brighton VIC 3186',
     'si-qvm': 'Queen Victoria Market, Queen St, Melbourne VIC 3000',
     'si-flinders': 'Flinders Street Railway Station, Flinders St, Melbourne VIC 3000',
@@ -116,7 +117,10 @@ window.MELBOURNE_DATA = {
     'di-hj-cbd': "Hungry Jack's, 17-19 Elizabeth St, Melbourne VIC 3000",
     'di-gyg-cbd': 'Guzman y Gomez, 289 Swanston St, Melbourne VIC 3000',
     'di-grilld-sm': "Grill'd South Melbourne, 278 Clarendon St, South Melbourne VIC 3205",
-    'di-bettys-cbd': "Betty's Burgers, 97 Elizabeth St, Melbourne VIC 3000"
+    'di-bettys-cbd': "Betty's Burgers, 97 Elizabeth St, Melbourne VIC 3000",
+    'di-spout': 'Spout Cafe, 48 Glen Eira Rd, Ripponlea VIC 3185',
+    'di-pantry': 'Pantry, 1 Church St, Brighton VIC 3186',
+    'di-glicks': "Glick's Cakes and Bagels, 330 Carlisle St, Balaclava VIC 3183"
   },
   STAYS: [
     {
@@ -508,6 +512,15 @@ window.MELBOURNE_DATA = {
       desc: '海岸旁的小山丘草坪觀景台！居高臨下可同時把沙灘、海灣夕陽與遠方墨爾本 CBD 高樓天際線收進廣角鏡頭，攝影迷大推。',
       tags: ['廣角天際線', '私房夕陽', 'Bay Trail單車'],
       suggestedDay: '12/27'
+    },
+    {
+      id: 'si-elsternwickpark', cat: 'sight', name: 'Elsternwick Park & Nature Reserve（濕地自然保護區）',
+      zone: 'St Kilda & Albert Park', distCBD: 8.0, distStay: 7.9, lat: -37.8878, lng: 144.9927,
+      dates: '每日開放（免費）', price: '免費',
+      transport: 'Rippon Lea Estate 步行約 12 分鐘，或搭 Sandringham 線至 Elsternwick 站',
+      desc: '緊鄰海邊方向的大型公園與濕地自然保護區，有湖泊步道、大片綠地與豐富水鳥生態，逛完里彭利莊園很適合順路散步放空。',
+      tags: ['免費', '濕地保護區', '散步看水鳥'],
+      suggestedDay: '12/24'
     },
     {
       id: 'si-brighton', cat: 'sight', name: 'Brighton Bathing Boxes 彩虹小屋海灘',
@@ -1157,6 +1170,33 @@ window.MELBOURNE_DATA = {
       transport: '97 Elizabeth St, CBD（近 Block Arcade）',
       desc: '來自澳洲陽光海岸的人氣美式復古漢堡店（澳洲版 Shake Shack）！招牌 Betty’s Classic 多汁手打牛漢堡配脆皮洋蔥圈與手工奶昔超邪惡。',
       tags: ['速食', '≤A$20', '手打漢堡'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'di-spout', cat: 'dining', name: 'Spout Cafe（Ripponlea Village 在地好評咖啡）',
+      zone: 'St Kilda & Albert Park', distCBD: 7.0, distStay: 7.2, lat: -37.8768, lng: 144.9963,
+      dates: '每日早午餐（12/25 休）', price: 'A$15–28', budget: 'mid', xmasOpen: false,
+      transport: '48 Glen Eira Rd, Ripponlea（Ripponlea 火車站旁，距里彭利莊園步行 5 分鐘）',
+      desc: '位於 Ripponlea Village 主街的人氣在地咖啡館，以穩定好喝的精品咖啡、豐盛早午餐與溫馨社區氛圍聞名，逛里彭利莊園前後順路吃早餐或喝咖啡最剛好。',
+      tags: ['咖啡早午餐', 'Ripponlea順路', '在地好評'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'di-pantry', cat: 'dining', name: 'Pantry Brighton（Church St 質感早午餐咖啡）',
+      zone: 'St Kilda & Albert Park', distCBD: 11.1, distStay: 10.6, lat: -37.9163, lng: 144.9912,
+      dates: '每日營業（12/25 休）', price: 'A$20–35', budget: 'mid', xmasOpen: false,
+      transport: '1 Church St, Brighton（Middle Brighton 車站旁，距彩虹小屋步行約 10 分鐘）',
+      desc: 'Church Street 上最具代表性的質感咖啡早午餐名店，空間明亮舒適、咖啡與烘焙餐點品質都很高，拍完 Brighton 彩虹小屋來這裡歇腳吃午餐超愜意。',
+      tags: ['質感早午餐', 'Church St', '彩虹小屋順路'],
+      suggestedDay: '12/24'
+    },
+    {
+      id: 'di-glicks', cat: 'dining', name: "Glick's Cakes & Bagels（Carlisle St 經典手工貝果）",
+      zone: 'St Kilda & Albert Park', distCBD: 6.3, distStay: 6.6, lat: -37.8693, lng: 144.9970,
+      dates: '週日至週五營業（週六安息日休，12/25 休）', price: 'A$8–18', budget: 'budget', xmasOpen: false,
+      transport: '330 Carlisle St, Balaclava（Balaclava 火車站步行 5 分鐘，Ripponlea 往北 1 站）',
+      desc: '墨爾本 Balaclava 區最具代表性的傳統猶太烘焙坊！現烤手工貝果外酥內 Q，搭配煙燻鮭魚與奶油乳酪超經典，也能外帶去莊園或公園野餐。',
+      tags: ['手工貝果', '≤A$20', 'Carlisle St'],
       suggestedDay: '12/24'
     }
   ],
