@@ -1526,11 +1526,10 @@
         return { icon: '🌤️', label: '多雲' };
       };
 
-      try {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-37.8136&longitude=144.9631&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Australia%2FMelbourne&forecast_days=1';
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+      const CACHE_KEY = 'melb_weather_cache_v1';
+      const CACHE_TTL_MS = 30 * 60 * 1000;
+
+      const applyWeather = data => {
         const current = data.current || {};
         const daily = data.daily || {};
         const temp = typeof current.temperature_2m === 'number' ? Math.round(current.temperature_2m) : null;
@@ -1553,6 +1552,28 @@
         }
         badge.title = parts.join('｜');
         detailEl.textContent = `· ${inlineParts.join(' · ')}`;
+      };
+
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (cached && cached.data && (Date.now() - cached.ts) < CACHE_TTL_MS) {
+            applyWeather(cached.data);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-37.8136&longitude=144.9631&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Australia%2FMelbourne&forecast_days=1';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        applyWeather(data);
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        } catch (_) {}
       } catch (err) {
         iconEl.textContent = '🌤️';
         tempEl.textContent = '--°C';
