@@ -120,10 +120,11 @@
           <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide" style="background:#C86D51; color:#FFFBF7;">2026 / 12 / 21 – 12 / 29</span>
           <a href="https://www.google.com/search?udm=50&aep=11&sei=R7cRa7OaLcDn1e8P77idgQM" target="_blank" rel="noopener noreferrer" class="pill-btn px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1">✨ Google AI ↗</a>
           <a href="https://docs.google.com/document/d/1YpTYNsMnEFM9cCcs5lhvxPZRebtkXZ7Oz4Gy71mnx54/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1 transition hover:opacity-85" style="background:#E6F0EC; color:#346A5E; border:1px solid #C6DFD6;">📄 Google Doc 行程 ↗</a>
-          <span id="melb-weather-badge" class="px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 tabular-nums" style="background:#E8F1F8; color:#2B5B84; border:1px solid #C5DCEF;" title="墨爾本即時天氣載入中...">
+          <button type="button" id="melb-weather-badge" aria-expanded="false" class="px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 tabular-nums cursor-pointer transition hover:opacity-85" style="background:#E8F1F8; color:#2B5B84; border:1px solid #C5DCEF;" title="點擊展開墨爾本今日天氣詳情">
             <span id="melb-weather-icon" aria-hidden="true">🌤️</span>
             <span id="melb-weather-temp">--°C</span>
-          </span>
+            <span id="melb-weather-detail" class="hidden font-medium opacity-90"></span>
+          </button>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight ink-main">墨爾本夏日聖誕自由行儀表板</h1>
         <p class="text-sm ink-muted leading-relaxed">
@@ -1502,7 +1503,14 @@
       const badge = document.getElementById('melb-weather-badge');
       const iconEl = document.getElementById('melb-weather-icon');
       const tempEl = document.getElementById('melb-weather-temp');
-      if (!badge || !iconEl || !tempEl) return;
+      const detailEl = document.getElementById('melb-weather-detail');
+      if (!badge || !iconEl || !tempEl || !detailEl) return;
+
+      badge.onclick = () => {
+        if (!detailEl.textContent) return;
+        const expanded = detailEl.classList.toggle('hidden') === false;
+        badge.setAttribute('aria-expanded', String(expanded));
+      };
 
       const wmoInfo = code => {
         if (code === 0) return { icon: '☀️', label: '晴朗' };
@@ -1534,9 +1542,17 @@
         const tMax = Array.isArray(daily.temperature_2m_max) ? Math.round(daily.temperature_2m_max[0]) : null;
         const rain = Array.isArray(daily.precipitation_probability_max) ? daily.precipitation_probability_max[0] : null;
         const parts = [`墨爾本即時天氣：${info.label}`];
-        if (tMin !== null && tMax !== null) parts.push(`今日 ${tMin}°C – ${tMax}°C`);
-        if (rain !== null) parts.push(`降雨機率 ${rain}%`);
+        const inlineParts = [info.label];
+        if (tMin !== null && tMax !== null) {
+          parts.push(`今日 ${tMin}°C – ${tMax}°C`);
+          inlineParts.push(`${tMin}–${tMax}°C`);
+        }
+        if (rain !== null) {
+          parts.push(`降雨機率 ${rain}%`);
+          inlineParts.push(`☔${rain}%`);
+        }
         badge.title = parts.join('｜');
+        detailEl.textContent = `· ${inlineParts.join(' · ')}`;
       } catch (err) {
         iconEl.textContent = '🌤️';
         tempEl.textContent = '--°C';
