@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>墨爾本 12/21–12/29 旅遊儀表板｜CBD 方圓 10km 攻略</title>
+  <title>澳洲夏日雙城旅遊儀表板｜墨爾本聖誕 × 雪梨跨年</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -11,7 +11,20 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
   <script src="./data.js"></script>
+  <script src="./data-sydney.js"></script>
   <style>
+    :root {
+      --accent: #C86D51;
+      --accent-hover: #B45C41;
+      --hero-bg: linear-gradient(135deg, #F5E8D8 0%, #FFFBF5 55%, #F2E4D3 100%);
+      --hero-border: #E4D5C3;
+    }
+    body[data-city="sydney"] {
+      --accent: #2B5B84;
+      --accent-hover: #1E4363;
+      --hero-bg: linear-gradient(135deg, #E5EFF8 0%, #FFFBF5 55%, #EFE6D5 100%);
+      --hero-border: #C9DAEA;
+    }
     body {
       background-color: #FAF4EC;
       color: #3D322B;
@@ -29,9 +42,10 @@
       border: 1px solid #E7DACE;
     }
     .surface-hero {
-      background: linear-gradient(135deg, #F5E8D8 0%, #FFFBF5 55%, #F2E4D3 100%);
-      border: 1px solid #E4D5C3;
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
       box-shadow: 0 6px 24px rgba(122, 92, 66, 0.07);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
     .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
     .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(109, 82, 58, 0.09); border-color: #D7C2AE; }
@@ -39,23 +53,26 @@
     .ink-muted { color: #78675B; }
     .ink-subtle { color: #9A887B; }
     .btn-terracotta {
-      background-color: #C86D51; color: #FFFBF7; border: 1px solid #C86D51;
-      transition: background-color 0.18s ease;
+      background-color: var(--accent); color: #FFFBF7; border: 1px solid var(--accent);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
     }
-    .btn-terracotta:hover { background-color: #B45C41; }
+    .btn-terracotta:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
     .btn-soft {
       background-color: #FFFBF5; color: #5C4B3F; border: 1px solid #E2D5C5;
       transition: all 0.18s ease;
     }
-    .btn-soft:hover { background-color: #F4ECE1; border-color: #C86D51; color: #3D322B; }
+    .btn-soft:hover { background-color: #F4ECE1; border-color: var(--accent); color: #3D322B; }
     .nav-shell { background-color: #EFE5D8; border: 1px solid #E4D6C5; }
     .tab-btn { color: #6B5A4E; transition: all 0.2s ease; }
     .tab-btn:hover { color: #3D322B; }
-    .tab-active { background-color: #FFFBF5; color: #B45C41; box-shadow: 0 2px 8px rgba(109, 82, 58, 0.1); }
+    .tab-active { background-color: #FFFBF5; color: var(--accent-hover); box-shadow: 0 2px 8px rgba(109, 82, 58, 0.1); }
     .pill-btn { background-color: #FFFBF5; color: #6B5A4E; border: 1px solid #E2D5C5; transition: all 0.18s ease; }
-    .pill-btn:hover { border-color: #C86D51; color: #3D322B; }
-    .pill-active { background-color: #C86D51 !important; color: #FFFBF7 !important; border-color: #C86D51 !important; }
-    input[type="range"], input[type="checkbox"] { accent-color: #C86D51; }
+    .pill-btn:hover { border-color: var(--accent); color: #3D322B; }
+    .pill-active { background-color: var(--accent) !important; color: #FFFBF7 !important; border-color: var(--accent) !important; }
+    input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
+    .city-switch-btn { color: #6B5A4E; transition: all 0.2s ease; }
+    .city-switch-btn:hover { color: #3D322B; }
+    .city-switch-active { background-color: var(--accent); color: #FFFBF7 !important; box-shadow: 0 2px 10px rgba(61, 50, 43, 0.16); }
 
     /* Leaflet Warm Styling */
     #osm-map {
@@ -110,24 +127,41 @@
     ::-webkit-scrollbar-thumb { background: #D6C5B3; border-radius: 9999px; }
   </style>
 </head>
-<body class="antialiased min-h-screen">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+<body class="antialiased min-h-screen" data-city="melbourne">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5 sm:space-y-6">
+
+    <!-- Dual-City Switcher Bar (Scheme B: Auto by Date + Manual Toggle) -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="nav-shell p-1.5 rounded-2xl inline-flex items-center gap-1.5 shadow-sm" role="group" aria-label="切換旅遊城市">
+        <button type="button" data-city-btn="melbourne" class="city-switch-btn city-switch-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+          <span>🇦🇺 墨爾本聖誕</span>
+          <span class="text-[11px] font-medium opacity-85">12/21–29</span>
+        </button>
+        <button type="button" data-city-btn="sydney" class="city-switch-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+          <span>🎆 雪梨跨年</span>
+          <span class="text-[11px] font-medium opacity-85">12/30–1/2</span>
+        </button>
+      </div>
+      <div id="city-auto-hint" class="text-[11px] sm:text-xs ink-muted px-3 py-1.5 rounded-full surface-card">
+        📅 自動判斷日期：12/30–1/2 預設雪梨 · 其餘預設墨爾本
+      </div>
+    </div>
 
     <!-- Warm Editorial Hero Header -->
     <header class="surface-hero rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
       <div class="space-y-2.5 max-w-2xl">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide" style="background:#C86D51; color:#FFFBF7;">2026 / 12 / 21 – 12 / 29</span>
+          <span id="hero-date-badge" class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide" style="background:var(--accent); color:#FFFBF7;">2026 / 12 / 21 – 12 / 29</span>
           <a href="https://www.google.com/search?udm=50&aep=11&sei=R7cRa7OaLcDn1e8P77idgQM" target="_blank" rel="noopener noreferrer" class="pill-btn px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1">✨ Google AI ↗</a>
-          <a href="https://docs.google.com/document/d/1YpTYNsMnEFM9cCcs5lhvxPZRebtkXZ7Oz4Gy71mnx54/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1 transition hover:opacity-85" style="background:#E6F0EC; color:#346A5E; border:1px solid #C6DFD6;">📄 Google Doc 行程 ↗</a>
-          <button type="button" id="melb-weather-badge" aria-expanded="false" class="px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 tabular-nums cursor-pointer transition hover:opacity-85" style="background:#E8F1F8; color:#2B5B84; border:1px solid #C5DCEF;" title="點擊展開墨爾本今日天氣詳情">
+          <a id="hero-doc-link" href="https://docs.google.com/document/d/1YpTYNsMnEFM9cCcs5lhvxPZRebtkXZ7Oz4Gy71mnx54/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1 transition hover:opacity-85" style="background:#E6F0EC; color:#346A5E; border:1px solid #C6DFD6;">📄 Google Doc 行程 ↗</a>
+          <button type="button" id="melb-weather-badge" aria-expanded="false" class="px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 tabular-nums cursor-pointer transition hover:opacity-85" style="background:#E8F1F8; color:#2B5B84; border:1px solid #C5DCEF;" title="點擊展開今日天氣詳情">
             <span id="melb-weather-icon" aria-hidden="true">🌤️</span>
             <span id="melb-weather-temp">--°C</span>
             <span id="melb-weather-detail" class="hidden font-medium opacity-90"></span>
           </button>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight ink-main">墨爾本夏日聖誕自由行儀表板</h1>
-        <p class="text-sm ink-muted leading-relaxed">
+        <h1 id="hero-title" class="text-2xl sm:text-3xl font-bold tracking-tight ink-main">墨爾本夏日聖誕自由行儀表板</h1>
+        <p id="hero-subtitle" class="text-sm ink-muted leading-relaxed">
           住宿移動：<strong class="ink-main">12/21–22 Atlantis Hotel</strong>（南十字星車站）➔ <strong class="ink-main">12/22–30 Montague St Airbnb</strong>（南墨爾本 · Tram 109）· 12/30 飛往雪梨跨年
         </p>
       </div>
@@ -135,15 +169,15 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
         <div class="surface-card rounded-xl px-4 py-3 text-center min-w-[92px]">
           <div class="text-2xl font-bold tabular-nums" style="color: #2563EB;" id="kpi-events">0</div>
-          <div class="text-xs ink-muted mt-0.5">限定活動</div>
+          <div id="kpi-events-label" class="text-xs ink-muted mt-0.5">限定活動</div>
         </div>
         <div class="surface-card rounded-xl px-4 py-3 text-center min-w-[92px]">
           <div class="text-2xl font-bold tabular-nums" style="color: #3E7B6E;" id="kpi-sights">0</div>
-          <div class="text-xs ink-muted mt-0.5">10km 景點</div>
+          <div id="kpi-sights-label" class="text-xs ink-muted mt-0.5">10km 景點</div>
         </div>
         <div class="surface-card rounded-xl px-4 py-3 text-center min-w-[92px]">
           <div class="text-2xl font-bold tabular-nums" style="color: #B87B28;" id="kpi-dining">0</div>
-          <div class="text-xs ink-muted mt-0.5">精選餐飲</div>
+          <div id="kpi-dining-label" class="text-xs ink-muted mt-0.5">精選餐飲</div>
         </div>
         <div class="surface-card rounded-xl px-4 py-3 text-center min-w-[92px]">
           <div class="text-2xl font-bold tabular-nums" style="color: #8C5A7C;" id="kpi-saved">0</div>
@@ -152,30 +186,8 @@
       </div>
     </header>
 
-    <!-- Gentle Holiday Notes Strip -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-      <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #C4842D;">
-        <span class="text-lg leading-none mt-0.5">🎄</span>
-        <div class="space-y-1">
-          <div class="font-semibold text-sm" style="color: #9E671C;">聖誕點燈截止提醒</div>
-          <p class="text-xs ink-muted leading-relaxed">Fed Square 聖誕樹展至 <strong class="ink-main">12/25</strong>、Birrarung Marr 嘉年華到 <strong class="ink-main">12/24</strong>；<strong class="ink-main">12/25 餐廳請務必先預約</strong>。</p>
-        </div>
-      </div>
-      <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #C86D51;">
-        <span class="text-lg leading-none mt-0.5">🗓️</span>
-        <div class="space-y-1">
-          <div class="font-semibold text-sm" style="color: #A85238;">女王市場夜市時間修正</div>
-          <p class="text-xs ink-muted leading-relaxed">2026 聖誕夜市為 12/2、9、16，<strong class="ink-main">12/23（三）建議逛白天市場</strong>，或步行去住宿旁的 <strong class="ink-main">South Melbourne Market</strong>。</p>
-        </div>
-      </div>
-      <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #3E7B6E;">
-        <span class="text-lg leading-none mt-0.5">⛵</span>
-        <div class="space-y-1">
-          <div class="font-semibold text-sm" style="color: #2F6358;">已補齊原空白日 12/29</div>
-          <p class="text-xs ink-muted leading-relaxed">推薦搭渡輪遊 <strong class="ink-main">Williamstown 海港</strong>，或騎單車走 <strong class="ink-main">Abbotsford 修道院＋亞拉河道</strong>，悠閒收尾。</p>
-        </div>
-      </div>
-    </div>
+    <!-- Gentle Holiday Notes Strip (rendered dynamically per city) -->
+    <div id="holiday-notes-strip" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm"></div>
 
     <!-- Sync Notification Banner -->
     <div id="sync-toast-banner" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3" style="background:#E6F0EC; color:#1E5649; border:1px solid #B7DDD0;">
@@ -186,9 +198,9 @@
     <!-- Segmented Pill Navigation -->
     <nav class="nav-shell p-1.5 rounded-2xl flex flex-wrap gap-1.5" role="tablist">
       <button data-tab="map" class="tab-btn tab-active flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🗺️ OpenStreetMap 地圖</button>
-      <button data-tab="timeline" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">📅 12/21–29 每日行程</button>
-      <button data-tab="dining" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🍽️ 餐廳與聖誕飲食</button>
-      <button data-tab="sights" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🏛️ 10km 景點與單車</button>
+      <button id="nav-tab-timeline" data-tab="timeline" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">📅 12/21–29 每日行程</button>
+      <button id="nav-tab-dining" data-tab="dining" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🍽️ 餐廳與聖誕飲食</button>
+      <button id="nav-tab-sights" data-tab="sights" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🏛️ 10km 景點與單車</button>
       <button data-tab="planner" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold">🎒 我的收藏與檢查表</button>
     </nav>
 
@@ -216,18 +228,8 @@
             <span>半徑：<strong id="radius-val" class="ink-main tabular-nums text-sm">12 km</strong></span>
             <input id="radius-slider" type="range" min="1" max="15" step="0.5" value="12" class="w-24" />
           </label>
-          <select id="zone-select" class="text-xs surface-soft ink-main rounded-xl px-3 py-2 focus:outline-none">
-            <option value="all">所有區域（8 大生活圈）</option>
-            <option value="CBD">Melbourne CBD (0–1.5km)</option>
-            <option value="Docklands">Docklands 濱海港區 (1.5–2.6km)</option>
-            <option value="South Melbourne & Southbank">South Melbourne / Southbank (1–3km)</option>
-            <option value="Carlton">Carlton 小義大利 (2–3km)</option>
-            <option value="Fitzroy & Collingwood">Fitzroy / Collingwood 文青區 (2.5–4km)</option>
-            <option value="Botanic & Parkville">植物園 / 動物園 / 亞拉河 (2–6km)</option>
-            <option value="St Kilda & Albert Park">St Kilda / Albert Park 海岸 (3–7km)</option>
-            <option value="Port & Williamstown">Port Melbourne / Williamstown (3.5–9km)</option>
-          </select>
-          <a href="./map.html" target="_blank" rel="noopener" class="btn-terracotta px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+          <select id="zone-select" class="text-xs surface-soft ink-main rounded-xl px-3 py-2 focus:outline-none"></select>
+          <a id="full-map-top-link" href="./map.html" target="_blank" rel="noopener" class="btn-terracotta px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
             ↗ 另開全螢幕地圖分頁
           </a>
         </div>
@@ -260,14 +262,14 @@
             <span id="geo-status-text"></span>
             <div class="flex items-center gap-2 shrink-0">
               <button id="geo-fly-me-btn" type="button" class="underline font-semibold">飛到我的位置</button>
-              <button id="geo-fly-cbd-btn" type="button" class="underline font-semibold">回墨爾本 CBD</button>
+              <button id="geo-fly-cbd-btn" type="button" class="underline font-semibold">回市中心</button>
             </div>
           </div>
           <div id="osm-map-body" class="space-y-2.5 sm:space-y-3">
             <div id="osm-map"></div>
             <div class="flex items-center justify-between text-[11px] sm:text-xs ink-subtle gap-2">
               <span>點地圖圓點可即時更新下方詳情卡。</span>
-              <a href="./map.html" target="_blank" rel="noopener" class="font-semibold underline shrink-0" style="color:#C86D51;">全螢幕地圖 ↗</a>
+              <a id="full-map-bottom-link" href="./map.html" target="_blank" rel="noopener" class="font-semibold underline shrink-0" style="color:var(--accent);">全螢幕地圖 ↗</a>
             </div>
           </div>
         </div>
@@ -308,41 +310,21 @@
 
     <!-- TAB 3: DINING -->
     <section id="tab-dining" class="tab-panel hidden space-y-5">
-      <div class="surface-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="space-y-2.5">
-          <div class="text-base font-bold ink-main flex items-center gap-2">🎅 12/25 聖誕節餐飲生存指南（Coles 免開火提前採買！）</div>
-          <p class="text-xs sm:text-sm ink-muted leading-relaxed">
-            <strong class="ink-main">12/25 全澳 Coles 與多數咖啡廳公休</strong>，建議 <strong class="ink-main">12/24 傍晚前</strong> 去住宿旁的 <strong class="ink-main">Coles Port Melbourne</strong> 囤好免煮即食糧草（外出備案：麥當勞／Hungry Jack's／唐人街）：
-          </p>
-          <ul class="text-xs sm:text-sm ink-muted space-y-1.5 list-disc pl-5 leading-relaxed">
-            <li><strong class="ink-main">即食主食</strong>：澳洲國民 <strong class="ink-main">Coles 烤雞（約 A$12）</strong>＋軟麵包捲＆袋裝沙拉（冷吃或微波都讚）、現成捲餅／三明治、熟食區 <strong class="ink-main">熟甜蝦（Cooked Prawns）</strong> 直接剝殼吃超道地。</li>
-            <li><strong class="ink-main">當季水果＆聖誕甜點</strong>：12 月盛產 <strong class="ink-main">澳洲櫻桃、芒果、藍莓</strong>，再加一盒聖誕限定 <strong class="ink-main">Fruit Mince Pies</strong>、迷你 Pavlova 或 <strong class="ink-main">Tim Tam</strong>。</li>
-            <li><strong class="ink-main">早餐＆飲品</strong>：希臘優格（Chobani）、Up&amp;Go 早餐飲、澳洲冰咖啡（Dare）、<strong class="ink-main">Bundaberg 薑汁汽水</strong> 與鮮榨果汁。</li>
-          </ul>
-        </div>
-        <div class="space-y-2">
-          <div class="text-base font-bold ink-main flex items-center gap-2">💰 A$15–50 預算吃好料技巧</div>
-          <ul class="text-sm ink-muted space-y-1.5 list-disc pl-5">
-            <li><strong class="ink-main">EatClub App</strong>：CBD 離峰時段享 <strong class="ink-main">20%–50% 折扣</strong>，平日午餐超值。</li>
-            <li><strong class="ink-main">First Table App</strong>：預訂餐廳第一批早鳥座位享 <strong class="ink-main">餐點 50% OFF</strong>。</li>
-            <li><strong class="ink-main">住宿旁市場早餐</strong>：Montague St 步行 8 分鐘到 South Melbourne Market，A$7 Borek 超飽。</li>
-          </ul>
-        </div>
-      </div>
+      <div id="dining-guide-card" class="surface-card rounded-2xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6"></div>
 
       <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center gap-2.5">
         <span class="text-xs font-semibold ink-muted mr-1">篩選條件：</span>
         <button data-dine-filter="all" class="dine-filter-btn pill-btn pill-active px-3.5 py-1.5 rounded-full text-xs font-medium">全部餐飲</button>
         <button data-dine-filter="budget" class="dine-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">💵 平價 ≤A$20</button>
         <button data-dine-filter="mid" class="dine-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🍽️ 精選 A$20–50</button>
-        <button data-dine-filter="xmas" class="dine-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🎄 12/25 聖誕節有開</button>
-        <button data-dine-filter="cafe" class="dine-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🥐 咖啡 / 烘焙 / 市場</button>
+        <button id="dine-holiday-btn" data-dine-filter="xmas" class="dine-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🎄 12/25 聖誕節有開</button>
+        <button data-dine-filter="cafe" class="dine-filter-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium">🥐 咖啡 / 烘焙 / 早午餐</button>
       </div>
 
       <div id="dining-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- TAB 4: ATTRACTIONS & CYCLING -->
+    <!-- TAB 4: ATTRACTIONS & CYCLING (Melbourne only) -->
     <section id="tab-sights" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-3.5">
@@ -400,19 +382,13 @@
 
         <div class="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold ink-main">✅ 行前待辦檢查表</h3>
+            <h3 id="checklist-title" class="text-base font-bold ink-main">✅ 行前待辦檢查表</h3>
             <span id="checklist-progress" class="text-xs font-mono px-2.5 py-1 rounded-full surface-soft ink-muted">0/8</span>
           </div>
           <div id="checklist-container" class="space-y-2.5 text-sm"></div>
           <div class="pt-4 border-t border-[#EDE3D7] space-y-2.5 text-xs">
             <div class="font-bold text-sm ink-main">🚇 交通速查備忘</div>
-            <ul class="space-y-1.5 ink-muted list-disc pl-4 leading-relaxed">
-              <li><strong class="ink-main">SkyBus</strong>：T3 發車至 Southern Cross（35 分鐘，來回 $988 已買）。</li>
-              <li><strong class="ink-main">Tap-and-Go</strong>：2026/6/21 起已支援信用卡／手機直接感應搭電車火車。</li>
-              <li><strong class="ink-main">Tram 109</strong>：Montague St 站直達 CBD (Collins St) 或往西到 Port Melbourne 海邊。</li>
-              <li><strong class="ink-main">Free Tram Zone</strong>：CBD 內（含 35 號復古環線）免費，出圈記得刷卡。</li>
-              <li><strong class="ink-main">單車</strong>：短程用 LimePrime ($113 + $10.2/分)；長程租 Blue Tongue，注意逾時 $1/分。</li>
-            </ul>
+            <ul id="transport-memo-list" class="space-y-1.5 ink-muted list-disc pl-4 leading-relaxed"></ul>
           </div>
         </div>
       </div>
@@ -435,16 +411,214 @@
   </div>
 
   <script>
-    const { CBD_CENTER, STAYS, PLACES, DAYS, DEFAULT_CHECKLIST } = window.MELBOURNE_DATA;
-    const STORAGE_KEY = 'melbourne_dashboard_2026_v1';
+    const CITY_CONFIGS = {
+      melbourne: {
+        id: 'melbourne',
+        name: '墨爾本',
+        countryRegion: 'Melbourne VIC, Australia',
+        data: window.MELBOURNE_DATA,
+        storageKey: 'melbourne_dashboard_2026_v1',
+        accent: '#C86D51',
+        defaultRadius: 12,
+        defaultZoom: 13,
+        defaultPlaceId: 'ev-fedsq',
+        defaultDay: '12/21',
+        dateBadge: '2026 / 12 / 21 – 12 / 29',
+        docUrl: 'https://docs.google.com/document/d/1YpTYNsMnEFM9cCcs5lhvxPZRebtkXZ7Oz4Gy71mnx54/edit?usp=sharing',
+        docLabel: '📄 Google Doc 行程 ↗',
+        title: '墨爾本夏日聖誕自由行儀表板',
+        subtitleHtml: '住宿移動：<strong class="ink-main">12/21–22 Atlantis Hotel</strong>（南十字星車站）➔ <strong class="ink-main">12/22–30 Montague St Airbnb</strong>（南墨爾本 · Tram 109）· 12/30 飛往雪梨跨年',
+        kpiLabels: { events: '限定活動', sights: '10km 景點', dining: '精選餐飲' },
+        tabLabels: { timeline: '📅 12/21–29 每日行程', dining: '🍽️ 餐廳與聖誕飲食' },
+        showSightsTab: true,
+        mapTitle: '墨爾本 CBD 實景地圖',
+        flyCbdLabel: '回墨爾本 CBD',
+        holidayFilterLabel: '🎄 12/25 聖誕節有開',
+        holidayBadgeLabel: '🎄 12/25 有開',
+        holidayField: 'xmasOpen',
+        checklistTitle: '✅ 行前待辦檢查表',
+        mdTitle: '# 墨爾本 12/21–12/29 我的行程清單',
+        weather: { lat: -37.8136, lng: 144.9631, tz: 'Australia/Melbourne', cacheKey: 'melb_weather_cache_v2' },
+        zones: [
+          ['all', '所有區域（8 大生活圈）'],
+          ['CBD', 'Melbourne CBD (0–1.5km)'],
+          ['Docklands', 'Docklands 濱海港區 (1.5–2.6km)'],
+          ['South Melbourne & Southbank', 'South Melbourne / Southbank (1–3km)'],
+          ['Carlton', 'Carlton 小義大利 (2–3km)'],
+          ['Fitzroy & Collingwood', 'Fitzroy / Collingwood 文青區 (2.5–4km)'],
+          ['Botanic & Parkville', '植物園 / 動物園 / 亞拉河 (2–6km)'],
+          ['St Kilda & Albert Park', 'St Kilda / Albert Park 海岸 (3–7km)'],
+          ['Port & Williamstown', 'Port Melbourne / Williamstown (3.5–9km)']
+        ],
+        notesHtml: `
+          <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #C4842D;">
+            <span class="text-lg leading-none mt-0.5">🎄</span>
+            <div class="space-y-1">
+              <div class="font-semibold text-sm" style="color: #9E671C;">聖誕點燈截止提醒</div>
+              <p class="text-xs ink-muted leading-relaxed">Fed Square 聖誕樹展至 <strong class="ink-main">12/25</strong>、Birrarung Marr 嘉年華到 <strong class="ink-main">12/24</strong>；<strong class="ink-main">12/25 餐廳請務必先預約</strong>。</p>
+            </div>
+          </div>
+          <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #C86D51;">
+            <span class="text-lg leading-none mt-0.5">🗓️</span>
+            <div class="space-y-1">
+              <div class="font-semibold text-sm" style="color: #A85238;">女王市場夜市時間修正</div>
+              <p class="text-xs ink-muted leading-relaxed">2026 聖誕夜市為 12/2、9、16，<strong class="ink-main">12/23（三）建議逛白天市場</strong>，或步行去住宿旁的 <strong class="ink-main">South Melbourne Market</strong>。</p>
+            </div>
+          </div>
+          <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #3E7B6E;">
+            <span class="text-lg leading-none mt-0.5">⛵</span>
+            <div class="space-y-1">
+              <div class="font-semibold text-sm" style="color: #2F6358;">已補齊原空白日 12/29</div>
+              <p class="text-xs ink-muted leading-relaxed">推薦搭渡輪遊 <strong class="ink-main">Williamstown 海港</strong>，或騎單車走 <strong class="ink-main">Abbotsford 修道院＋亞拉河道</strong>，悠閒收尾。</p>
+            </div>
+          </div>`,
+        diningGuideHtml: `
+          <div class="space-y-2.5">
+            <div class="text-base font-bold ink-main flex items-center gap-2">🎅 12/25 聖誕節餐飲生存指南（Coles 免開火提前採買！）</div>
+            <p class="text-xs sm:text-sm ink-muted leading-relaxed">
+              <strong class="ink-main">12/25 全澳 Coles 與多數咖啡廳公休</strong>，建議 <strong class="ink-main">12/24 傍晚前</strong> 去住宿旁的 <strong class="ink-main">Coles Port Melbourne</strong> 囤好免煮即食糧草（外出備案：麥當勞／Hungry Jack's／唐人街）：
+            </p>
+            <ul class="text-xs sm:text-sm ink-muted space-y-1.5 list-disc pl-5 leading-relaxed">
+              <li><strong class="ink-main">即食主食</strong>：澳洲國民 <strong class="ink-main">Coles 烤雞（約 A$12）</strong>＋軟麵包捲＆袋裝沙拉（冷吃或微波都讚）、現成捲餅／三明治、熟食區 <strong class="ink-main">熟甜蝦（Cooked Prawns）</strong> 直接剝殼吃超道地。</li>
+              <li><strong class="ink-main">當季水果＆聖誕甜點</strong>：12 月盛產 <strong class="ink-main">澳洲櫻桃、芒果、藍莓</strong>，再加一盒聖誕限定 <strong class="ink-main">Fruit Mince Pies</strong>、迷你 Pavlova 或 <strong class="ink-main">Tim Tam</strong>。</li>
+              <li><strong class="ink-main">早餐＆飲品</strong>：希臘優格（Chobani）、Up&amp;Go 早餐飲、澳洲冰咖啡（Dare）、<strong class="ink-main">Bundaberg 薑汁汽水</strong> 與鮮榨果汁。</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <div class="text-base font-bold ink-main flex items-center gap-2">💰 A$15–50 預算吃好料技巧</div>
+            <ul class="text-sm ink-muted space-y-1.5 list-disc pl-5">
+              <li><strong class="ink-main">EatClub App</strong>：CBD 離峰時段享 <strong class="ink-main">20%–50% 折扣</strong>，平日午餐超值。</li>
+              <li><strong class="ink-main">First Table App</strong>：預訂餐廳第一批早鳥座位享 <strong class="ink-main">餐點 50% OFF</strong>。</li>
+              <li><strong class="ink-main">住宿旁市場早餐</strong>：Montague St 步行 8 分鐘到 South Melbourne Market，A$7 Borek 超飽。</li>
+            </ul>
+          </div>`,
+        transportMemoHtml: `
+          <li><strong class="ink-main">SkyBus</strong>：T3 發車至 Southern Cross（35 分鐘，來回 $988 已買）。</li>
+          <li><strong class="ink-main">Tap-and-Go</strong>：2026/6/21 起已支援信用卡／手機直接感應搭電車火車。</li>
+          <li><strong class="ink-main">Tram 109</strong>：Montague St 站直達 CBD (Collins St) 或往西到 Port Melbourne 海邊。</li>
+          <li><strong class="ink-main">Free Tram Zone</strong>：CBD 內（含 35 號復古環線）免費，出圈記得刷卡。</li>
+          <li><strong class="ink-main">單車</strong>：短程用 LimePrime ($113 + $10.2/分)；長程租 Blue Tongue，注意逾時 $1/分。</li>`
+      },
+      sydney: {
+        id: 'sydney',
+        name: '雪梨',
+        countryRegion: 'Sydney NSW, Australia',
+        data: window.SYDNEY_DATA,
+        storageKey: 'sydney_dashboard_2026_v1',
+        accent: '#2B5B84',
+        defaultRadius: 12,
+        defaultZoom: 12,
+        defaultPlaceId: 'syd-ev-pirrama',
+        defaultDay: '12/31',
+        dateBadge: '2026 / 12 / 30 – 2027 / 01 / 02',
+        docUrl: 'https://docs.google.com/document/d/1YpTYNsMnEFM9cCcs5lhvxPZRebtkXZ7Oz4Gy71mnx54/edit?tab=t.tzo9hzb3w5yo#heading=h.826ow9j1q767',
+        docLabel: '📄 Google Doc 雪梨跨年計畫 ↗',
+        title: '雪梨跨年 × 內西區美食儀表板',
+        subtitleHtml: '住宿移動：<strong class="ink-main">12/30–1/2 Dulwich Hill Airbnb</strong>（22 Ness Ave · L1 輕軌直達 Pyrmont）➔ <strong class="ink-main">1/2–1/3 Mantra on Sydney Airport</strong>（Mascot · 1/3 13:25 Scoot 飛新加坡）',
+        kpiLabels: { events: '跨年戰點', sights: '精選地標', dining: '精選餐飲' },
+        tabLabels: { timeline: '📅 12/30–1/2 每日行程', dining: '🍽️ 精選餐飲＆跨年飲食' },
+        showSightsTab: false,
+        mapTitle: '雪梨跨年＆內西區餐飲實景地圖',
+        flyCbdLabel: '回雪梨港灣',
+        holidayFilterLabel: '🎆 12/31–1/1 營業機率高',
+        holidayBadgeLabel: '🎆 跨年/元旦推薦',
+        holidayField: 'nyOpen',
+        checklistTitle: '🎒 雪梨跨年必備裝備清單',
+        mdTitle: '# 雪梨跨年 12/30–1/2 我的行程清單',
+        weather: { lat: -33.8688, lng: 151.2093, tz: 'Australia/Sydney', cacheKey: 'syd_weather_cache_v1' },
+        zones: [
+          ['all', '所有區域（6 大美食＆跨年圈）'],
+          ['Dulwich Hill 住宿圈', 'Dulwich Hill 住宿步行圈 (0.6–0.9km)'],
+          ['Marrickville 內西區', 'Marrickville 越式＆咖啡帶 (1.7–2.3km)'],
+          ['Newtown 潮流街', 'Newtown King St 美食街 (3.7–4.1km)'],
+          ['Pyrmont 跨年區', 'Pyrmont 跨年煙火＆補給 (L1 直達)'],
+          ['CBD & Haymarket', 'CBD / Haymarket 唐人街 (L1 直達)'],
+          ['Mascot 機場圈', 'Mascot 機場飯店周邊 (1/2 入住)']
+        ],
+        notesHtml: `
+          <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #2B5B84;">
+            <span class="text-lg leading-none mt-0.5">🚉</span>
+            <div class="space-y-1">
+              <div class="font-semibold text-sm" style="color: #1E4363;">Dulwich Hill 住客專屬 L1 跨年戰略</div>
+              <p class="text-xs ink-muted leading-relaxed">搭 <strong class="ink-main">L1 輕軌</strong> 直達 <strong class="ink-main">John Street Square</strong> 站到 Pyrmont，完美避開 Central 與 CBD 塞車人潮！上午別進 Circular Quay。</p>
+            </div>
+          </div>
+          <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #C4842D;">
+            <span class="text-lg leading-none mt-0.5">🎆</span>
+            <div class="space-y-1">
+              <div class="font-semibold text-sm" style="color: #9E671C;">Pirrama vs Giba Park 雙保險</div>
+              <p class="text-xs ink-muted leading-relaxed"><strong class="ink-main">Pirrama Park</strong> 約 16:30 滿；若滿了步行 2 分鐘轉 <strong class="ink-main">Giba Park</strong>（16:00 才開門，21:00 後才滿！兩處皆允許 BYO 鋁罐）。</p>
+            </div>
+          </div>
+          <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #3E7B6E;">
+            <span class="text-lg leading-none mt-0.5">✈️</span>
+            <div class="space-y-1">
+              <div class="font-semibold text-sm" style="color: #2F6358;">1/2 機場換宿 & 1/3 返程</div>
+              <p class="text-xs ink-muted leading-relaxed">1/2 入住 <strong class="ink-main">Mantra on Sydney Airport</strong>（Mascot），晚餐去 <strong class="ink-main">Mascot Central</strong> 或買 Hong Ha 麵包最省力。</p>
+            </div>
+          </div>`,
+        diningGuideHtml: `
+          <div class="space-y-2.5">
+            <div class="text-base font-bold ink-main flex items-center gap-2">🎆 12/31 跨年野餐補給 ＆ BYO 規範</div>
+            <p class="text-xs sm:text-sm ink-muted leading-relaxed">
+              <strong class="ink-main">Pirrama Park 與 Giba Park 均允許攜帶酒精（BYO）</strong>，但安檢會嚴格沒收<strong class="ink-main">玻璃瓶</strong>，請務必買<strong class="ink-main">鋁罐裝飲料</strong>！進場前推薦兩大補給點：
+            </p>
+            <ul class="text-xs sm:text-sm ink-muted space-y-1.5 list-disc pl-5 leading-relaxed">
+              <li><strong class="ink-main">出門前（內西區外帶）</strong>：帶兩條 <strong class="ink-main">Marrickville Pork Roll</strong> 越式法國麵包（A$9–11）或 Dulwich Hill 的 <strong class="ink-main">Sideways Deli</strong> 三明治，不怕冷掉超飽足。</li>
+              <li><strong class="ink-main">現場旁（Pyrmont 補給）</strong>：搭 L1 到站後先衝 <strong class="ink-main">Coles Pyrmont</strong>（距公園步行 6 分鐘）買足 1.5–2L 飲水、運動飲料、烤雞與零食。</li>
+              <li><strong class="ink-main">01/01 元旦提醒</strong>：元旦為公眾假期，部分獨立咖啡廳公休或收 15% 假日附加費，找吃的優先往 <strong class="ink-main">Haymarket 唐人街（Market City）</strong> 最穩。</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <div class="text-base font-bold ink-main flex items-center gap-2">🍜 住在 Dulwich Hill 的吃貨優勢</div>
+            <ul class="text-sm ink-muted space-y-1.5 list-disc pl-5">
+              <li><strong class="ink-main">步行 10 分鐘內</strong>：Café Calibre、The General、Sideways、Goldie's 早午餐咖啡水準極高。</li>
+              <li><strong class="ink-main">公車 6 分鐘到 Marrickville</strong>：雪梨最強越式河粉（Pho PHD）、Banh Mi 與冠軍咖啡 ONA。</li>
+              <li><strong class="ink-main">L1 輕軌一車到底</strong>：直達雪梨魚市場、Pyrmont 跨年區與 Haymarket 唐人街。</li>
+            </ul>
+          </div>`,
+        transportMemoHtml: `
+          <li><strong class="ink-main">Opal / 信用卡直接感應</strong>：雪梨輕軌、火車、公車、渡輪皆可直接刷信用卡／Apple Pay，上下車記得 Tap On &amp; Tap Off。</li>
+          <li><strong class="ink-main">L1 輕軌（神級路線）</strong>：Dulwich Hill 站直達 Fish Market、John Street Square（Pyrmont 跨年）與 Paddy's Markets（唐人街）。</li>
+          <li><strong class="ink-main">12/31 跨年離場</strong>：00:15 煙火結束先原地吃宵夜避開首波人潮，01:00 後再走回 L1 站搭車回 Dulwich Hill。</li>
+          <li><strong class="ink-main">1/2 換宿 ➔ 1/3 機場</strong>：Mantra 飯店在 T2/T3 旁，1/3 搭 <strong class="ink-main">13:25 Scoot</strong> 需前往 <strong class="ink-main">T1 國際航廈</strong>（Uber/計程車約 10 分鐘，或搭 420 公車 / 機場線 1 站）。</li>`
+      }
+    };
+
+    function detectAutoCityByDate() {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Australia/Sydney',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(new Date());
+        const m = parseInt(parts.find(p => p.type === 'month')?.value || '0', 10);
+        const d = parseInt(parts.find(p => p.type === 'day')?.value || '0', 10);
+        if ((m === 12 && d >= 30) || (m === 1 && d <= 2)) return 'sydney';
+      } catch (_) {}
+      return 'melbourne';
+    }
+
+    function detectInitialCity() {
+      const params = new URLSearchParams(window.location.search);
+      const qCity = params.get('city');
+      if (qCity === 'sydney' || qCity === 'melbourne') return { city: qCity, reason: 'url' };
+      return { city: detectAutoCityByDate(), reason: 'date' };
+    }
+
+    const initialDetection = detectInitialCity();
+    let activeCity = initialDetection.city;
+    let currentCfg = CITY_CONFIGS[activeCity];
+    let { CBD_CENTER, STAYS, PLACES, DAYS, DEFAULT_CHECKLIST } = currentCfg.data;
+    let STORAGE_KEY = currentCfg.storageKey;
 
     let state = {
       activeTab: 'map',
       mapCat: 'all',
-      mapRadius: 12,
+      mapRadius: currentCfg.defaultRadius,
       mapZone: 'all',
-      selectedPlaceId: 'ev-fedsq',
-      selectedDay: '12/21',
+      selectedPlaceId: currentCfg.defaultPlaceId,
+      selectedDay: currentCfg.defaultDay,
       dineFilter: 'all',
       saved: {},
       plan: {},
@@ -514,6 +688,9 @@
     }
 
     function loadState() {
+      state.plan = {};
+      state.saved = {};
+      state.checked = {};
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -533,6 +710,14 @@
         const encoded = window.location.hash.slice('#sync='.length);
         const data = decodeSyncPayload(encoded);
         if (data && typeof data === 'object') {
+          if (data.city && CITY_CONFIGS[data.city] && data.city !== activeCity) {
+            activeCity = data.city;
+            currentCfg = CITY_CONFIGS[activeCity];
+            ({ CBD_CENTER, STAYS, PLACES, DAYS, DEFAULT_CHECKLIST } = currentCfg.data);
+            STORAGE_KEY = currentCfg.storageKey;
+            state.selectedPlaceId = currentCfg.defaultPlaceId;
+            state.selectedDay = currentCfg.defaultDay;
+          }
           if (data.p && typeof data.p === 'object') state.plan = data.p;
           if (data.c && typeof data.c === 'object') state.checked = data.c;
           syncSavedFromPlan();
@@ -559,7 +744,7 @@
       } catch (e) {}
     }
 
-    const catLabel = c => c === 'event' ? '🎉 限定活動' : c === 'sight' ? '🏛️ 必逛景點' : '🍽️ 推薦餐飲';
+    const catLabel = c => c === 'event' ? (activeCity === 'sydney' ? '🎆 跨年戰點' : '🎉 限定活動') : c === 'sight' ? '🏛️ 必逛景點' : '🍽️ 推薦餐飲';
     const catColor = c => c === 'event' ? '#2563EB' : c === 'sight' ? '#3E7B6E' : '#D97706';
     const catTint  = c => c === 'event' ? '#EFF6FF' : c === 'sight' ? '#E4F0ED' : '#FEF3C7';
 
@@ -579,8 +764,24 @@
     // =========================================================================
     // LEAFLET OPENSTREETMAP INIT
     // =========================================================================
-    let osmMap = null, radiusCircle = null, markersLayer = null, markerById = {};
+    let osmMap = null, radiusCircle = null, staysLayer = null, markersLayer = null, markerById = {};
     let userMarker = null, userAccuracyCircle = null, userLine = null, geoWatchId = null, geoHasFlown = false;
+
+    function renderStayMarkers() {
+      if (!osmMap || !staysLayer) return;
+      staysLayer.clearLayers();
+      STAYS.forEach(s => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div style="width:16px;height:16px;background:#B84A58;border:2.5px solid #FFFBF5;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>`,
+          iconSize: [16, 16], iconAnchor: [8, 8]
+        });
+        L.marker([s.lat, s.lng], { icon, zIndexOffset: 500 })
+          .addTo(staysLayer)
+          .bindTooltip(`🏨 ${s.name}`, { direction: 'top' })
+          .bindPopup(`<strong>🏨 ${s.name}</strong><br/><span style="font-size:12px;">${s.dates}<br/>${s.desc}</span>`);
+      });
+    }
 
     function initMap() {
       if (typeof L === 'undefined') {
@@ -591,7 +792,7 @@
           </div>`;
         return;
       }
-      osmMap = L.map('osm-map').setView(CBD_CENTER, 13);
+      osmMap = L.map('osm-map').setView(CBD_CENTER, currentCfg.defaultZoom);
       const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 19,
         attribution: 'Tiles &copy; Esri'
@@ -629,20 +830,11 @@
       L.control.layers(baseLayers).addTo(osmMap);
 
       radiusCircle = L.circle(CBD_CENTER, {
-        radius: 10000, color: '#C86D51', weight: 2, dashArray: '6 6', fillColor: '#C86D51', fillOpacity: 0.05
+        radius: state.mapRadius * 1000, color: currentCfg.accent, weight: 2, dashArray: '6 6', fillColor: currentCfg.accent, fillOpacity: 0.05
       }).addTo(osmMap);
 
-      STAYS.forEach(s => {
-        const icon = L.divIcon({
-          className: '',
-          html: `<div style="width:16px;height:16px;background:#B84A58;border:2.5px solid #FFFBF5;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>`,
-          iconSize: [16, 16], iconAnchor: [8, 8]
-        });
-        L.marker([s.lat, s.lng], { icon, zIndexOffset: 500 })
-          .addTo(osmMap)
-          .bindTooltip(`🏨 ${s.name}`, { direction: 'top' })
-          .bindPopup(`<strong>🏨 ${s.name}</strong><br/><span style="font-size:12px;">${s.dates}<br/>${s.desc}</span>`);
-      });
+      staysLayer = L.layerGroup().addTo(osmMap);
+      renderStayMarkers();
 
       markersLayer = L.layerGroup().addTo(osmMap);
     }
@@ -831,7 +1023,7 @@
     }
 
     function getGoogleMapUrl(p) {
-      const explicit = p.gmapQuery || (window.MELBOURNE_DATA.GMAP_QUERIES && window.MELBOURNE_DATA.GMAP_QUERIES[p.id]);
+      const explicit = p.gmapQuery || (currentCfg.data.GMAP_QUERIES && currentCfg.data.GMAP_QUERIES[p.id]);
       let q = explicit;
       if (!q) {
         const en = p.name
@@ -841,7 +1033,7 @@
           .replace(/^[&\-\s|/]+|[&\-\s|/]+$/g, '')
           .replace(/\s+/g, ' ')
           .trim();
-        q = en ? `${en}, Melbourne VIC, Australia` : `${p.lat},${p.lng}`;
+        q = en ? `${en}, ${currentCfg.countryRegion}` : `${p.lat},${p.lng}`;
       }
       const dest = encodeURIComponent(q);
       return state.userLoc
@@ -850,10 +1042,10 @@
     }
 
     function getOrderTipUrl(p) {
-      if (!p || p.cat !== 'dining' || p.id.startsWith('si-coles-')) return null;
-      const placeInfo = p.gmapQuery || (window.MELBOURNE_DATA.GMAP_QUERIES && window.MELBOURNE_DATA.GMAP_QUERIES[p.id]) || p.name;
+      if (!p || p.cat !== 'dining' || p.id.startsWith('si-coles-') || p.id.startsWith('syd-di-coles-')) return null;
+      const placeInfo = p.gmapQuery || (currentCfg.data.GMAP_QUERIES && currentCfg.data.GMAP_QUERIES[p.id]) || p.name;
       const query = p.budget === 'cafe'
-        ? `墨爾本 ${placeInfo} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Magic / 換燕麥奶），今天有沒有營業`
+        ? `${currentCfg.name} ${placeInfo} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Piccolo / 換燕麥奶），今天有沒有營業`
         : `${placeInfo} 必點推薦與現場英文點餐實用句子，今天有沒有營業`;
       return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
     }
@@ -941,7 +1133,7 @@
                 </button>`
             }
             <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
-              <a href="./map.html?focus=${sel.id}" target="_blank" class="underline" style="color: #C86D51;">全螢幕定位 ↗</a>
+              <a href="./map.html?city=${activeCity}&focus=${sel.id}" target="_blank" class="underline" style="color: var(--accent);">全螢幕定位 ↗</a>
               ${orderTipUrl ? `<a href="${orderTipUrl}" target="_blank" rel="noopener" class="underline" style="color: #9E671C;">🗣️ 點餐英文 ↗</a>` : ''}
               <a href="${gmapUrl}" target="_blank" rel="noopener" class="underline" style="color: #2563EB;">${state.userLoc ? '路線導航 ↗' : '導航 ↗'}</a>
             </div>
@@ -1042,13 +1234,13 @@
 
           const distToCBD = calcDistKm(lat, lng, CBD_CENTER[0], CBD_CENTER[1]);
           if (distToCBD <= 50) {
-            setGeoStatus(`✓ 已定位（精準度約 ±${Math.round(accuracy)}m），距墨爾本 CBD ${formatDist(distToCBD)}。`, true);
+            setGeoStatus(`✓ 已定位（精準度約 ±${Math.round(accuracy)}m），距${currentCfg.name} CBD ${formatDist(distToCBD)}。`, true);
             if (!geoHasFlown && osmMap) {
               geoHasFlown = true;
               osmMap.flyTo([lat, lng], 15, { duration: 0.7 });
             }
           } else {
-            setGeoStatus(`✓ 已定位（目前距墨爾本 CBD 約 ${formatDist(distToCBD)}，已保留墨爾本視角）。`, true);
+            setGeoStatus(`✓ 已定位（目前距${currentCfg.name} CBD 約 ${formatDist(distToCBD)}，已保留${currentCfg.name}視角）。`, true);
             geoHasFlown = true;
           }
           renderMap(false);
@@ -1177,7 +1369,7 @@
                               </div>
                               <div class="text-[11px] ink-muted mt-0.5 flex flex-wrap items-center gap-2">
                                 <span>${p.zone} · ${p.price}</span>
-                                <a href="./map.html?focus=${p.id}" target="_blank" class="underline font-medium" style="color:#3E7B6E;">地圖 ↗</a>
+                                <a href="./map.html?city=${activeCity}&focus=${p.id}" target="_blank" class="underline font-medium" style="color:#3E7B6E;">地圖 ↗</a>
                               </div>
                             </div>
                           </div>
@@ -1219,7 +1411,7 @@
                   </div>
                   <p class="text-xs ink-muted leading-relaxed">${r.note}</p>
                   <div class="flex items-center justify-between pt-1">
-                    <a href="./map.html?focus=${p.id}" target="_blank" class="text-xs underline font-medium" style="color:#3E7B6E;">地圖位置 ↗</a>
+                    <a href="./map.html?city=${activeCity}&focus=${p.id}" target="_blank" class="text-xs underline font-medium" style="color:#3E7B6E;">地圖位置 ↗</a>
                     <button onclick="toggleSave('${day.date}', '${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${isAdded ? 'btn-terracotta' : 'btn-soft'}">${isAdded ? '✓ 已加入這天' : '＋ 加入這天'}</button>
                   </div>
                 </div>`;
@@ -1239,12 +1431,13 @@
     // TAB 3: DINING
     // =========================================================================
     function renderDining() {
+      const holidayField = currentCfg.holidayField;
       const items = PLACES.filter(p => p.cat === 'dining').filter(p => {
         if (state.dineFilter === 'all') return true;
-        if (state.dineFilter === 'xmas') return p.xmasOpen;
+        if (state.dineFilter === 'xmas') return !!p[holidayField];
         if (state.dineFilter === 'budget') return p.budget === 'budget';
         if (state.dineFilter === 'mid') return p.budget === 'mid';
-        if (state.dineFilter === 'cafe') return p.budget === 'cafe' || p.tags.includes('市場必吃');
+        if (state.dineFilter === 'cafe') return p.budget === 'cafe' || (p.tags && p.tags.includes('市場必吃'));
         return true;
       });
       document.getElementById('dining-grid').innerHTML = items.map(p => {
@@ -1254,8 +1447,8 @@
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs px-2.5 py-0.5 rounded-full surface-soft ink-muted">${p.zone} · 住宿 ${p.distStay}km</span>
-                ${p.xmasOpen
-                  ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:#E4F0ED; color:#2F6358;">🎄 12/25 有開</span>`
+                ${p[holidayField]
+                  ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:#E4F0ED; color:#2F6358;">${currentCfg.holidayBadgeLabel}</span>`
                   : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:#FBF1E1; color:#9E671C;">${p.price}</span>`}
               </div>
               <h3 class="text-base font-bold ink-main leading-snug">${p.name}</h3>
@@ -1266,7 +1459,7 @@
               <button onclick="openDayModal('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${savedDays.length ? 'btn-terracotta' : 'btn-soft'}">${savedDays.length ? `✓ ${savedDays.join(', ')}` : '＋ 加入行程'}</button>
               <div class="flex items-center gap-3 text-xs font-semibold">
                 ${getOrderTipUrl(p) ? `<a href="${getOrderTipUrl(p)}" target="_blank" rel="noopener" class="underline" style="color: #9E671C;">🗣️ 點餐英文 ↗</a>` : ''}
-                <a href="./map.html?focus=${p.id}" target="_blank" class="underline" style="color: #3E7B6E;">在地圖上看 ↗</a>
+                <a href="./map.html?city=${activeCity}&focus=${p.id}" target="_blank" class="underline" style="color: #3E7B6E;">在地圖上看 ↗</a>
               </div>
             </div>
           </div>`;
@@ -1295,7 +1488,7 @@
               <button onclick="openDayModal('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${savedDays.length ? 'btn-terracotta' : 'btn-soft'}">${savedDays.length ? `✓ ${savedDays.join(', ')}` : '＋ 加入行程'}</button>
               <div class="flex items-center gap-3 text-xs font-semibold">
                 ${getOrderTipUrl(p) ? `<a href="${getOrderTipUrl(p)}" target="_blank" rel="noopener" class="underline" style="color: #9E671C;">🗣️ 點餐英文 ↗</a>` : ''}
-                <a href="./map.html?focus=${p.id}" target="_blank" class="underline" style="color: #3E7B6E;">在地圖上看 ↗</a>
+                <a href="./map.html?city=${activeCity}&focus=${p.id}" target="_blank" class="underline" style="color: #3E7B6E;">在地圖上看 ↗</a>
               </div>
             </div>
           </div>`;
@@ -1357,7 +1550,7 @@
     window.toggleCheck = id => { state.checked[id] = !state.checked[id]; persist(); renderPlanner(); };
 
     function buildMarkdownExport() {
-      let md = '# 墨爾本 12/21–12/29 我的行程清單\n\n';
+      let md = `${currentCfg.mdTitle}\n\n`;
       DAYS.forEach(d => {
         const items = getDayPlan(d.date);
         if (items.length > 0) {
@@ -1395,13 +1588,13 @@
     }
 
     function copySyncLink(btnEl) {
-      const encoded = encodeSyncPayload({ p: state.plan, c: state.checked });
+      const encoded = encodeSyncPayload({ city: activeCity, p: state.plan, c: state.checked });
       const base = window.location.origin + window.location.pathname;
-      const syncUrl = `${base}#sync=${encoded}`;
+      const syncUrl = `${base}?city=${activeCity}#sync=${encoded}`;
       copyTextWithFallback(syncUrl, () => {
         const orig = btnEl.textContent;
         btnEl.textContent = '✓ 已複製同步連結！';
-        showSyncBanner('✓ 已複製同步連結！把這串網址傳到手機或電腦打開，就會自動載入你目前的整份行程。');
+        showSyncBanner(`✓ 已複製${currentCfg.name}同步連結！把這串網址傳到手機或電腦打開，就會自動載入你目前的整份行程。`);
         setTimeout(() => btnEl.textContent = orig, 2500);
       }, '請複製以下同步連結並傳到其他裝置打開：');
     }
@@ -1411,7 +1604,7 @@
     document.getElementById('planner-sync-btn').onclick = function() { copySyncLink(this); };
     document.getElementById('timeline-sync-btn').onclick = function() { copySyncLink(this); };
     document.getElementById('clear-saved-btn').onclick = () => {
-      if (!confirm('確定要清空全部 9 天的已排行程嗎？')) return;
+      if (!confirm(`確定要清空${currentCfg.name}全部 ${DAYS.length} 天的已排行程嗎？`)) return;
       state.plan = {};
       state.saved = {};
       persist();
@@ -1499,7 +1692,10 @@
       renderPlanner();
     }
 
-    async function fetchMelbourneWeather() {
+    let weatherFetchToken = 0;
+    async function fetchCityWeather() {
+      const cfg = currentCfg;
+      const token = ++weatherFetchToken;
       const badge = document.getElementById('melb-weather-badge');
       const iconEl = document.getElementById('melb-weather-icon');
       const tempEl = document.getElementById('melb-weather-temp');
@@ -1526,13 +1722,13 @@
         return { icon: isDay ? '🌤️' : '🌙', label: '多雲' };
       };
 
-      const isMelbourneDaytime = (current, daily) => {
+      const isCityDaytime = (current, daily) => {
         const sunrise = Array.isArray(daily.sunrise) ? daily.sunrise[0] : null;
         const sunset = Array.isArray(daily.sunset) ? daily.sunset[0] : null;
         if (typeof sunrise === 'string' && typeof sunset === 'string') {
           try {
             const parts = new Intl.DateTimeFormat('en-CA', {
-              timeZone: 'Australia/Melbourne',
+              timeZone: cfg.weather.tz,
               year: 'numeric',
               month: '2-digit',
               day: '2-digit',
@@ -1562,13 +1758,14 @@
         }
       };
 
-      const CACHE_KEY = 'melb_weather_cache_v2';
+      const CACHE_KEY = cfg.weather.cacheKey;
       const CACHE_TTL_MS = 30 * 60 * 1000;
 
       const applyWeather = data => {
+        if (token !== weatherFetchToken) return;
         const current = data.current || {};
         const daily = data.daily || {};
-        const isDay = isMelbourneDaytime(current, daily);
+        const isDay = isCityDaytime(current, daily);
         const temp = typeof current.temperature_2m === 'number' ? Math.round(current.temperature_2m) : null;
         const info = wmoInfo(current.weather_code, isDay);
         iconEl.textContent = info.icon;
@@ -1578,7 +1775,7 @@
         const tMin = Array.isArray(daily.temperature_2m_min) ? Math.round(daily.temperature_2m_min[0]) : null;
         const tMax = Array.isArray(daily.temperature_2m_max) ? Math.round(daily.temperature_2m_max[0]) : null;
         const rain = Array.isArray(daily.precipitation_probability_max) ? daily.precipitation_probability_max[0] : null;
-        const parts = [`墨爾本即時天氣：${info.label}`];
+        const parts = [`${cfg.name}即時天氣：${info.label}`];
         const inlineParts = [info.label];
         if (tMin !== null && tMax !== null) {
           parts.push(`今日 ${tMin}°C – ${tMax}°C`);
@@ -1603,8 +1800,13 @@
         }
       } catch (_) {}
 
+      iconEl.textContent = '🌤️';
+      tempEl.textContent = '--°C';
+      detailEl.textContent = '';
+
       try {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-37.8136&longitude=144.9631&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Australia%2FMelbourne&forecast_days=1';
+        const tzParam = encodeURIComponent(cfg.weather.tz);
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.weather.lat}&longitude=${cfg.weather.lng}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=${tzParam}&forecast_days=1`;
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
@@ -1613,18 +1815,127 @@
           localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
         } catch (_) {}
       } catch (err) {
+        if (token !== weatherFetchToken) return;
         iconEl.textContent = '🌤️';
         tempEl.textContent = '--°C';
-        badge.title = '墨爾本天氣暫時無法載入';
+        badge.title = `${cfg.name}天氣暫時無法載入`;
       }
     }
 
+    function applyCityUI(isManual = false) {
+      document.body.dataset.city = activeCity;
+
+      // City Switcher buttons
+      document.querySelectorAll('[data-city-btn]').forEach(btn => {
+        btn.classList.toggle('city-switch-active', btn.dataset.cityBtn === activeCity);
+      });
+      const hintEl = document.getElementById('city-auto-hint');
+      if (hintEl) {
+        if (isManual) {
+          hintEl.textContent = `✨ 已手動切換至${currentCfg.name}（12/30–1/2 預設雪梨 · 其餘墨爾本）`;
+        } else if (initialDetection.reason === 'url') {
+          hintEl.textContent = `🔗 依網址參數開啟${currentCfg.name}（可隨時點擊左側切換）`;
+        } else {
+          hintEl.textContent = `📅 依雪梨日期自動預設：${currentCfg.name}（12/30–1/2 雪梨｜其餘墨爾本）`;
+        }
+      }
+
+      // Hero & KPIs
+      document.getElementById('hero-date-badge').textContent = currentCfg.dateBadge;
+      const docLink = document.getElementById('hero-doc-link');
+      docLink.href = currentCfg.docUrl;
+      docLink.textContent = currentCfg.docLabel;
+      document.getElementById('hero-title').textContent = currentCfg.title;
+      document.getElementById('hero-subtitle').innerHTML = currentCfg.subtitleHtml;
+      document.getElementById('kpi-events-label').textContent = currentCfg.kpiLabels.events;
+      document.getElementById('kpi-sights-label').textContent = currentCfg.kpiLabels.sights;
+      document.getElementById('kpi-dining-label').textContent = currentCfg.kpiLabels.dining;
+
+      // Holiday notes strip
+      document.getElementById('holiday-notes-strip').innerHTML = currentCfg.notesHtml;
+
+      // Navigation tabs
+      document.getElementById('nav-tab-timeline').textContent = currentCfg.tabLabels.timeline;
+      document.getElementById('nav-tab-dining').textContent = currentCfg.tabLabels.dining;
+      const sightsTabBtn = document.getElementById('nav-tab-sights');
+      sightsTabBtn.classList.toggle('hidden', !currentCfg.showSightsTab);
+      if (!currentCfg.showSightsTab && state.activeTab === 'sights') {
+        switchTab('map');
+      }
+
+      // Map filter controls & links
+      const zoneSelect = document.getElementById('zone-select');
+      zoneSelect.innerHTML = currentCfg.zones.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+      zoneSelect.value = state.mapZone;
+      document.getElementById('radius-slider').value = state.mapRadius;
+      document.getElementById('map-title').textContent = currentCfg.mapTitle;
+      const flyCbdBtn = document.getElementById('geo-fly-cbd-btn');
+      if (flyCbdBtn) flyCbdBtn.textContent = currentCfg.flyCbdLabel;
+      document.getElementById('full-map-top-link').href = `./map.html?city=${activeCity}`;
+      document.getElementById('full-map-bottom-link').href = `./map.html?city=${activeCity}`;
+      const evCatBtn = document.querySelector('.map-cat-btn[data-map-cat="event"]');
+      if (evCatBtn) evCatBtn.textContent = activeCity === 'sydney' ? '🎆 跨年戰點' : '🎉 限定活動';
+
+      // Dining guide & holiday filter button
+      document.getElementById('dining-guide-card').innerHTML = currentCfg.diningGuideHtml;
+      document.getElementById('dine-holiday-btn').textContent = currentCfg.holidayFilterLabel;
+
+      // Planner checklist title & transport memo
+      document.getElementById('checklist-title').textContent = currentCfg.checklistTitle;
+      document.getElementById('transport-memo-list').innerHTML = currentCfg.transportMemoHtml;
+
+      // Map center, circle & stays
+      if (osmMap) {
+        if (radiusCircle) {
+          radiusCircle.setLatLng(CBD_CENTER);
+          radiusCircle.setStyle({ color: currentCfg.accent, fillColor: currentCfg.accent });
+        }
+        renderStayMarkers();
+        osmMap.setView(CBD_CENTER, currentCfg.defaultZoom);
+      }
+
+      fetchCityWeather();
+    }
+
+    function switchCity(city) {
+      if (!CITY_CONFIGS[city] || city === activeCity) return;
+      activeCity = city;
+      currentCfg = CITY_CONFIGS[activeCity];
+      ({ CBD_CENTER, STAYS, PLACES, DAYS, DEFAULT_CHECKLIST } = currentCfg.data);
+      STORAGE_KEY = currentCfg.storageKey;
+
+      state.mapCat = 'all';
+      state.mapRadius = currentCfg.defaultRadius;
+      state.mapZone = 'all';
+      state.selectedPlaceId = currentCfg.defaultPlaceId;
+      state.selectedDay = currentCfg.defaultDay;
+      state.dineFilter = 'all';
+      state.pickingDay = null;
+
+      document.querySelectorAll('.map-cat-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.mapCat === 'all'));
+      document.querySelectorAll('.dine-filter-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.dineFilter === 'all'));
+
+      loadState();
+      applyCityUI(true);
+      renderAll();
+
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('city', activeCity);
+        history.replaceState(null, '', url.pathname + url.search);
+      } catch (_) {}
+    }
+
+    document.querySelectorAll('[data-city-btn]').forEach(btn => {
+      btn.addEventListener('click', () => switchCity(btn.dataset.cityBtn));
+    });
+
     initMap();
+    applyCityUI(false);
     renderAll();
-    fetchMelbourneWeather();
     if (loadedFromSyncLink) {
       switchTab('timeline');
-      showSyncBanner('✓ 已成功從同步連結載入你的 9 天行程，並自動儲存到本裝置瀏覽器！');
+      showSyncBanner(`✓ 已成功從同步連結載入你的${currentCfg.name} ${DAYS.length} 天行程，並自動儲存到本裝置瀏覽器！`);
     }
   </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>墨爾本 CBD 10km 全螢幕 OpenStreetMap 地圖</title>
+  <title>澳洲雙城實景地圖｜墨爾本 × 雪梨 OpenStreetMap</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -11,6 +11,7 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
   <script src="./data.js"></script>
+  <script src="./data-sydney.js"></script>
   <style>
     html, body {
       height: 100%;
@@ -78,9 +79,12 @@
 
   <!-- Top Floating Toolbar -->
   <div class="fixed top-4 left-4 right-4 z-[1000] pointer-events-none flex flex-wrap items-start justify-between gap-3">
-    <div class="panel-glass pointer-events-auto rounded-2xl px-4 py-3 flex flex-wrap items-center gap-2.5 max-w-4xl">
-      <a href="./index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F4ECE1] text-[#3D322B] hover:bg-[#E8DBCA] transition">← 回儀表板</a>
-      <span class="text-sm font-bold text-[#3D322B] hidden sm:inline">🇦🇺 墨爾本實景地圖</span>
+    <div class="panel-glass pointer-events-auto rounded-2xl px-4 py-3 flex flex-wrap items-center gap-2.5 max-w-5xl">
+      <a id="back-dashboard-link" href="./index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F4ECE1] text-[#3D322B] hover:bg-[#E8DBCA] transition">← 回儀表板</a>
+      <div class="inline-flex items-center rounded-xl p-0.5 bg-[#EFE5D8] border border-[#E2D5C5]">
+        <button type="button" data-map-city="melbourne" class="map-city-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">墨爾本</button>
+        <button type="button" data-map-city="sydney" class="map-city-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">雪梨</button>
+      </div>
       <div class="h-4 w-px bg-[#E2D5C5] hidden sm:block"></div>
       <div class="flex flex-wrap gap-1.5">
         <button data-cat="all" class="cat-btn pill-btn pill-active px-3 py-1 rounded-full text-xs font-medium">全部</button>
@@ -132,17 +136,67 @@
   <div id="full-map"></div>
 
   <script>
-    const { CBD_CENTER, STAYS, PLACES, DAYS } = window.MELBOURNE_DATA;
-    const STORAGE_KEY = 'melbourne_dashboard_2026_v1';
+    const MAP_CITIES = {
+      melbourne: {
+        name: '墨爾本',
+        region: 'Melbourne VIC, Australia',
+        data: window.MELBOURNE_DATA,
+        storageKey: 'melbourne_dashboard_2026_v1',
+        accent: '#C86D51',
+        zoom: 13
+      },
+      sydney: {
+        name: '雪梨',
+        region: 'Sydney NSW, Australia',
+        data: window.SYDNEY_DATA,
+        storageKey: 'sydney_dashboard_2026_v1',
+        accent: '#2B5B84',
+        zoom: 12
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const focusId = params.get('focus');
+
+    function detectAutoCityByDate() {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Australia/Sydney',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(new Date());
+        const m = parseInt(parts.find(p => p.type === 'month')?.value || '0', 10);
+        const d = parseInt(parts.find(p => p.type === 'day')?.value || '0', 10);
+        if ((m === 12 && d >= 30) || (m === 1 && d <= 2)) return 'sydney';
+      } catch (_) {}
+      return 'melbourne';
+    }
+
+    function detectInitialMapCity() {
+      const qCity = params.get('city');
+      if (qCity === 'sydney' || qCity === 'melbourne') return qCity;
+      if (focusId && focusId.startsWith('syd-')) return 'sydney';
+      return detectAutoCityByDate();
+    }
+
+    let activeCity = detectInitialMapCity();
+    let cityCfg = MAP_CITIES[activeCity];
+    let { CBD_CENTER, STAYS, PLACES, DAYS } = cityCfg.data;
+    let STORAGE_KEY = cityCfg.storageKey;
     let saved = {};
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) saved = JSON.parse(raw).saved || {};
-    } catch (e) {}
+
+    function loadSaved() {
+      saved = {};
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw).saved || {};
+      } catch (e) {}
+    }
+    loadSaved();
 
     let state = { cat: 'all', radius: 12, query: '', userLoc: null, sortByMe: false, activePlaceId: null };
     const catColor = c => c === 'event' ? '#2563EB' : c === 'sight' ? '#3E7B6E' : '#D97706';
-    const catLabel = c => c === 'event' ? '🎉 限定活動' : c === 'sight' ? '🏛️ 必逛景點' : '🍽️ 推薦餐飲';
+    const catLabel = c => c === 'event' ? (activeCity === 'sydney' ? '🎆 跨年戰點' : '🎉 限定活動') : c === 'sight' ? '🏛️ 必逛景點' : '🍽️ 推薦餐飲';
 
     function calcDistKm(lat1, lng1, lat2, lng2) {
       const R = 6371;
@@ -159,7 +213,7 @@
     }
 
     // Initialize Leaflet + OpenStreetMap
-    const map = L.map('full-map', { zoomControl: false }).setView(CBD_CENTER, 13);
+    const map = L.map('full-map', { zoomControl: false }).setView(CBD_CENTER, cityCfg.zoom);
     L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
     const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
@@ -198,35 +252,39 @@
 
     L.control.layers(baseLayers, null, { position: 'bottomleft' }).addTo(map);
 
-    // 10km Radius Circle
+    // Radius Circle
     const radiusCircle = L.circle(CBD_CENTER, {
-      radius: 10000,
-      color: '#C86D51',
+      radius: 12000,
+      color: cityCfg.accent,
       weight: 2,
       dashArray: '6 6',
-      fillColor: '#C86D51',
+      fillColor: cityCfg.accent,
       fillOpacity: 0.05
     }).addTo(map);
 
-    // Stay Markers (Always visible)
-    STAYS.forEach(s => {
-      const icon = L.divIcon({
-        className: '',
-        html: `<div style="width:18px;height:18px;background:#B84A58;border:3px solid #FFFBF5;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.35);"></div>`,
-        iconSize: [18, 18],
-        iconAnchor: [9, 9]
+    const staysLayer = L.layerGroup().addTo(map);
+    function renderStays() {
+      staysLayer.clearLayers();
+      STAYS.forEach(s => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div style="width:18px;height:18px;background:#B84A58;border:3px solid #FFFBF5;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.35);"></div>`,
+          iconSize: [18, 18],
+          iconAnchor: [9, 9]
+        });
+        L.marker([s.lat, s.lng], { icon, zIndexOffset: 500 })
+          .addTo(staysLayer)
+          .bindPopup(`
+            <div style="min-width:210px;line-height:1.5;">
+              <div style="font-size:11px;font-weight:700;color:#B84A58;">🏨 你的住宿據點</div>
+              <div style="font-size:14px;font-weight:700;margin:2px 0;">${s.name}</div>
+              <div style="font-size:12px;color:#78675B;margin-bottom:4px;">${s.dates}</div>
+              <div style="font-size:12px;">${s.desc}</div>
+            </div>
+          `);
       });
-      L.marker([s.lat, s.lng], { icon, zIndexOffset: 500 })
-        .addTo(map)
-        .bindPopup(`
-          <div style="min-width:210px;line-height:1.5;">
-            <div style="font-size:11px;font-weight:700;color:#B84A58;">🏨 你的住宿據點</div>
-            <div style="font-size:14px;font-weight:700;margin:2px 0;">${s.name}</div>
-            <div style="font-size:12px;color:#78675B;margin-bottom:4px;">${s.dates}</div>
-            <div style="font-size:12px;">${s.desc}</div>
-          </div>
-        `);
-    });
+    }
+    renderStays();
 
     const markersLayer = L.layerGroup().addTo(map);
     const markerById = {};
@@ -299,7 +357,7 @@
     function buildPopup(p) {
       const osmUrl = `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=16/${p.lat}/${p.lng}`;
       const distMe = state.userLoc ? calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng) : null;
-      const explicit = p.gmapQuery || (window.MELBOURNE_DATA.GMAP_QUERIES && window.MELBOURNE_DATA.GMAP_QUERIES[p.id]);
+      const explicit = p.gmapQuery || (cityCfg.data.GMAP_QUERIES && cityCfg.data.GMAP_QUERIES[p.id]);
       let q = explicit;
       if (!q) {
         const en = p.name
@@ -309,16 +367,16 @@
           .replace(/^[&\-\s|/]+|[&\-\s|/]+$/g, '')
           .replace(/\s+/g, ' ')
           .trim();
-        q = en ? `${en}, Melbourne VIC, Australia` : `${p.lat},${p.lng}`;
+        q = en ? `${en}, ${cityCfg.region}` : `${p.lat},${p.lng}`;
       }
       const dest = encodeURIComponent(q);
       const gmapUrl = state.userLoc
         ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${dest}`
         : `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
-      const orderTipUrl = (p.cat === 'dining' && !p.id.startsWith('si-coles-'))
+      const orderTipUrl = (p.cat === 'dining' && !p.id.startsWith('si-coles-') && !p.id.startsWith('syd-di-coles-'))
         ? `https://www.google.com/search?q=${encodeURIComponent(
             p.budget === 'cafe'
-              ? `墨爾本 ${q} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Magic / 換燕麥奶），今天有沒有營業`
+              ? `${cityCfg.name} ${q} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Piccolo / 換燕麥奶），今天有沒有營業`
               : `${q} 必點推薦與現場英文點餐實用句子，今天有沒有營業`
           )}`
         : null;
@@ -475,7 +533,7 @@
               map.flyTo([lat, lng], 15, { duration: 0.7 });
             }
           } else {
-            setGeoToast(`✓ 已定位（距墨爾本 CBD 約 ${formatDist(distToCBD)}，保留墨爾本視角）`, true);
+            setGeoToast(`✓ 已定位（距${cityCfg.name} CBD 約 ${formatDist(distToCBD)}，保留${cityCfg.name}視角）`, true);
             geoHasFlown = true;
           }
           render();
@@ -497,7 +555,7 @@
     document.getElementById('geo-fly-me').onclick = () => {
       if (state.userLoc) map.flyTo([state.userLoc.lat, state.userLoc.lng], 15, { duration: 0.65 });
     };
-    document.getElementById('geo-fly-cbd').onclick = () => map.flyTo(CBD_CENTER, 13, { duration: 0.65 });
+    document.getElementById('geo-fly-cbd').onclick = () => map.flyTo(CBD_CENTER, cityCfg.zoom, { duration: 0.65 });
     sortByMeBtn.onclick = () => {
       state.sortByMe = !state.sortByMe;
       sortByMeBtn.style.backgroundColor = state.sortByMe ? '#2563EB' : '#EFF6FF';
@@ -506,9 +564,42 @@
       render();
     };
 
-    // Check URL hash or ?focus=id
-    const params = new URLSearchParams(window.location.search);
-    const focusId = params.get('focus');
+    function applyMapCityUI() {
+      document.getElementById('back-dashboard-link').href = `./index.html?city=${activeCity}`;
+      document.querySelectorAll('.map-city-btn').forEach(btn => {
+        const isAct = btn.dataset.mapCity === activeCity;
+        btn.style.backgroundColor = isAct ? cityCfg.accent : 'transparent';
+        btn.style.color = isAct ? '#FFFBF7' : '#6B5A4E';
+      });
+      const toggleListBtn = document.getElementById('toggle-list-btn');
+      if (toggleListBtn) toggleListBtn.style.backgroundColor = cityCfg.accent;
+    }
+
+    function switchMapCity(city) {
+      if (!MAP_CITIES[city] || city === activeCity) return;
+      activeCity = city;
+      cityCfg = MAP_CITIES[activeCity];
+      ({ CBD_CENTER, STAYS, PLACES, DAYS } = cityCfg.data);
+      STORAGE_KEY = cityCfg.storageKey;
+      state.activePlaceId = null;
+      loadSaved();
+      radiusCircle.setLatLng(CBD_CENTER);
+      radiusCircle.setStyle({ color: cityCfg.accent, fillColor: cityCfg.accent });
+      renderStays();
+      map.setView(CBD_CENTER, cityCfg.zoom);
+      applyMapCityUI();
+      render();
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('city', activeCity);
+        url.searchParams.delete('focus');
+        history.replaceState(null, '', url.pathname + url.search);
+      } catch (_) {}
+    }
+
+    document.querySelectorAll('.map-city-btn').forEach(btn => {
+      btn.onclick = () => switchMapCity(btn.dataset.mapCity);
+    });
 
     document.querySelectorAll('.cat-btn').forEach(btn => {
       btn.onclick = () => {
@@ -532,6 +623,7 @@
     document.getElementById('toggle-list-btn').onclick = () => drawer.classList.toggle('translate-x-[120%]');
     document.getElementById('close-drawer').onclick = () => drawer.classList.add('translate-x-[120%]');
 
+    applyMapCityUI();
     render();
     if (focusId) setTimeout(() => window.focusPlace(focusId), 300);
   </script>
