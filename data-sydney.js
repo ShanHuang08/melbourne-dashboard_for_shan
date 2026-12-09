@@ -8,34 +8,23 @@ window.SYDNEY_DATA = {
     'syd-si-hydepark': 'Hyde Park, Elizabeth St, Sydney NSW 2000',
     'syd-si-operahouse': 'Sydney Opera House, Bennelong Point, Sydney NSW 2000',
     'syd-si-fishmarket': 'Sydney Fish Market, Corner Pyrmont Bridge Rd & Bank St, Pyrmont NSW 2009',
-    // Dulwich Hill
+    // Dulwich Hill & Nearby Coles
     'syd-di-calibre': 'Cafe Calibre, 66 Constitution Rd, Dulwich Hill NSW 2203',
     'syd-di-general': 'The General Eatery and Supplies, 514 Marrickville Rd, Dulwich Hill NSW 2203',
     'syd-di-sideways': 'Sideways Deli Cafe, 37 Constitution Rd, Dulwich Hill NSW 2203',
     'syd-di-goldies': "Goldie's Dulwich Hill, 492 Marrickville Rd, Dulwich Hill NSW 2203",
-    // Marrickville
-    'syd-di-porkroll': 'Marrickville Pork Roll, 236A Illawarra Rd, Marrickville NSW 2204',
-    'syd-di-phophd': 'Pho PHD, 260 Marrickville Rd, Marrickville NSW 2204',
-    'syd-di-helloauntie': 'Hello Auntie, 278 Illawarra Rd, Marrickville NSW 2204',
-    'syd-di-ona': 'ONA Coffee Marrickville, 140 Marrickville Rd, Marrickville NSW 2204',
-    'syd-di-bourkest': 'Bourke Street Bakery Marrickville, 2 Mitchell St, Marrickville NSW 2204',
-    // Newtown
-    'syd-di-thaipothong': 'Thai Pothong, 294 King St, Newtown NSW 2042',
-    'syd-di-risingsun': 'Rising Sun Workshop, 1C Whateley St, Newtown NSW 2042',
-    'syd-di-mapo': 'Mapo Newtown, 123 King St, Newtown NSW 2042',
+    'syd-di-coles-marrickville': 'Coles Marrickville, Marrickville Metro Shopping Centre, 51-55 Edinburgh Rd, Marrickville NSW 2204',
     // Pyrmont
     'syd-di-coles-pyrmont': 'Coles Pyrmont, 62-72 Harris St, Pyrmont NSW 2009',
     'syd-di-quickbrownfox': 'Quick Brown Fox Eatery, 22 Union St, Pyrmont NSW 2009',
     'syd-di-pioik': 'Pioik Bakery, 176-178 Harris St, Pyrmont NSW 2009',
     // CBD & Haymarket
+    'syd-di-coles-worldsq': 'Coles World Square, 650 George St, Sydney NSW 2000',
+    'syd-di-coles-york': 'Coles Local Sydney CBD, 68 York St, Sydney NSW 2000',
     'syd-di-gumshara': 'Gumshara Ramen, 25-29 Dixon St, Haymarket NSW 2000',
     'syd-di-marketcity': 'Market City, 9-13 Hay St, Haymarket NSW 2000',
     'syd-di-porkfat': 'Porkfat, 33 Ultimo Rd, Haymarket NSW 2000',
-    'syd-di-emperors': "Emperor's Garden Cakes & Bakery, 96-100 Hay St, Haymarket NSW 2000",
-    // Mascot / Airport
-    'syd-di-hongha': 'Hong Ha Bakery, 1151 Botany Rd, Mascot NSW 2020',
-    'syd-di-mascotcentral': 'Mascot Central, 19-33 Kent Rd, Mascot NSW 2020',
-    'syd-di-kingship': 'Kingship Coffee, 526 Botany Rd, Alexandria NSW 2015'
+    'syd-di-emperors': "Emperor's Garden Cakes & Bakery, 96-100 Hay St, Haymarket NSW 2000"
   },
   STAYS: [
     {
@@ -105,7 +94,16 @@ window.SYDNEY_DATA = {
       suggestedDay: '01/02'
     },
 
-    // --- DINING: DULWICH HILL (WALKING FROM STAY) ---
+    // --- DINING & SUPERMARKETS: DULWICH HILL ---
+    {
+      id: 'syd-di-coles-marrickville', cat: 'dining', name: 'Coles Marrickville 超級市場（住宿附近最近 Coles）',
+      zone: 'Dulwich Hill 住宿圈', distCBD: 5.9, distStay: 2.5, lat: -33.9085, lng: 151.1704,
+      dates: '每日 07:00–22:00（跨年／元旦依門市公告）', price: 'A$10–30（跨年採買首選）',
+      transport: '位於 Marrickville Metro 商場內，距 Dulwich Hill 住宿車程約 7 分鐘（公車 428 / Uber）',
+      desc: '距離 Dulwich Hill 住宿最近的大型 Coles 門市！12/30 抵達雪梨後可先來一次買齊跨年 1.5–2L 飲水、運動飲料、野餐零食、烤雞、熟甜蝦與防曬備品。',
+      tags: ['跨年補給', '超市'],
+      budget: 'budget', nyOpen: true, suggestedDay: '12/30'
+    },
     {
       id: 'syd-di-calibre', cat: 'dining', name: 'Café Calibre（Dulwich Hill 人氣第一早午餐）',
       zone: 'Dulwich Hill 住宿圈', distCBD: 7.7, distStay: 0.7, lat: -33.9041, lng: 151.1422,
@@ -143,85 +141,9 @@ window.SYDNEY_DATA = {
       budget: 'budget', nyOpen: false, suggestedDay: '01/02'
     },
 
-    // --- DINING: MARRICKVILLE (INNER WEST FOOD MECCA) ---
+    // --- DINING & SUPERMARKETS: PYRMONT (NYE SUPPLY & CAFE) ---
     {
-      id: 'syd-di-porkroll', cat: 'dining', name: 'Marrickville Pork Roll（雪梨神級越式法國麵包）',
-      zone: 'Marrickville 內西區', distCBD: 6.8, distStay: 1.7, lat: -33.9116, lng: 151.1558,
-      dates: '每日 06:30–17:30', price: 'A$9–11（超高 CP 值）',
-      transport: '住宿搭公車 418 / 428 約 6 分鐘，或步行 18 分鐘',
-      desc: '雪梨公認最強 Banh Mi 之一！脆皮法棍夾入五花脆皮燒肉、豬肝醬與醃蘿蔔，排隊消化極快。強烈建議 12/31 外帶兩條帶去 Pirrama Park 野餐！',
-      tags: ['平價必吃', '外帶野餐', '越式'],
-      budget: 'budget', nyOpen: true, suggestedDay: '12/31'
-    },
-    {
-      id: 'syd-di-phophd', cat: 'dining', name: 'Pho PHD（內西區必吃越式生牛肉河粉）',
-      zone: 'Marrickville 內西區', distCBD: 6.7, distStay: 1.8, lat: -33.9107, lng: 151.1563,
-      dates: '週一至四 17:30–21:30；週五至日 11:30–21:30', price: 'A$16–20',
-      transport: '距 Marrickville Pork Roll 步行 2 分鐘',
-      desc: 'Marrickville 越式一條街的經典老字號！招牌紅碗生牛肉河粉湯頭清甜濃郁，12/30 剛飛抵雪梨晚上想喝熱湯首選。',
-      tags: ['越式河粉', '晚餐'],
-      budget: 'budget', nyOpen: true, suggestedDay: '12/30'
-    },
-    {
-      id: 'syd-di-helloauntie', cat: 'dining', name: 'Hello Auntie（摩登越式餐酒館）',
-      zone: 'Marrickville 內西區', distCBD: 6.8, distStay: 1.7, lat: -33.9126, lng: 151.1553,
-      dates: '午餐 11:00/12:00–14:00；晚餐 17:00–20:30/21:00', price: 'A$24–42',
-      transport: 'Illawarra Rd 上，距住宿約 1.7 km',
-      desc: '母子檔經營的摩登越式名店！秘方河粉、越式脆煎餅（Banh Xeo）與創意調酒都非常有水準，適合 12/30 或 1/1 好好吃頓正餐。',
-      tags: ['人氣正餐', '越式'],
-      budget: 'mid', nyOpen: false, suggestedDay: '12/30'
-    },
-    {
-      id: 'syd-di-ona', cat: 'dining', name: 'ONA Coffee Marrickville（冠軍烘焙咖啡）',
-      zone: 'Marrickville 內西區', distCBD: 6.2, distStay: 2.3, lat: -33.9089, lng: 151.1618,
-      dates: '每日 07:00–15:00', price: 'A$6–22',
-      transport: 'Marrickville Rd 上，距住宿公車約 10 分鐘',
-      desc: '世界咖啡師冠軍創立的精品烘焙名店！單品手沖與義式選擇超齊全，搭配招牌熱壓吐司或鮮蝦堡，咖啡控必朝聖。',
-      tags: ['精品咖啡', '早午餐'],
-      budget: 'cafe', nyOpen: false, suggestedDay: '01/01'
-    },
-    {
-      id: 'syd-di-bourkest', cat: 'dining', name: 'Bourke Street Bakery（雪梨必吃烘焙名店）',
-      zone: 'Marrickville 內西區', distCBD: 6.4, distStay: 2.1, lat: -33.9102, lng: 151.1592,
-      dates: '每日 07:00–16:00', price: 'A$7–15',
-      transport: '2 Mitchell St, Marrickville',
-      desc: '雪梨最具代表性的手工麵包坊！必買招牌薑汁布蕾塔（Ginger Brûlée Tart）、豬肉茴香香腸捲與酸種麵包，外帶野餐或早餐都超讚。',
-      tags: ['烘焙必吃', '外帶野餐'],
-      budget: 'cafe', nyOpen: false, suggestedDay: '12/31'
-    },
-
-    // --- DINING: NEWTOWN (KING STREET) ---
-    {
-      id: 'syd-di-thaipothong', cat: 'dining', name: 'Thai Pothong（Newtown 6,000+ 好評泰菜）',
-      zone: 'Newtown 潮流街', distCBD: 4.5, distStay: 3.7, lat: -33.8980, lng: 151.1786,
-      dates: '每日 12:00–15:30、17:30–22:00', price: 'A$22–38',
-      transport: '住宿搭公車 428 直達 King St（約 15 分鐘）',
-      desc: 'Newtown 最知名的泰式老字號，4.7★ 超高人氣！紅咖哩烤鴨、打拋脆豬與檳榔葉鮮蝦捲幾乎零踩雷，適合 12/30 或 1/1 晚餐。',
-      tags: ['人氣正餐', '泰式'],
-      budget: 'mid', nyOpen: true, suggestedDay: '01/01'
-    },
-    {
-      id: 'syd-di-risingsun', cat: 'dining', name: 'Rising Sun Workshop（車庫拉麵＆早午餐）',
-      zone: 'Newtown 潮流街', distCBD: 4.2, distStay: 4.1, lat: -33.8938, lng: 151.1815,
-      dates: '平日 12:00–21:00；週末 10:00–21:00', price: 'A$20–28',
-      transport: 'Newtown Station 步行 7 分鐘',
-      desc: '把重機工坊改裝成的超酷餐廳！招牌「The Darkness」黑蒜豚骨拉麵與早午餐限定培根蛋拉麵，吃飯順便逛 King St 選物店。',
-      tags: ['拉麵', '特色名店'],
-      budget: 'mid', nyOpen: false, suggestedDay: '01/01'
-    },
-    {
-      id: 'syd-di-mapo', cat: 'dining', name: 'Mapo Gelato Newtown（4.7★ 手工義式冰淇淋）',
-      zone: 'Newtown 潮流街', distCBD: 4.1, distStay: 4.0, lat: -33.8950, lng: 151.1811,
-      dates: '每日 12:00–22:00/23:00', price: 'A$7–10',
-      transport: 'King St 上，距 Newtown Station 步行 5 分鐘',
-      desc: 'Newtown 甜點王者！天然食材小批製作，西西里開心果、烤黑芝麻與夏日雪酪濃郁不甜膩，逛街消暑必來一球。',
-      tags: ['甜點消暑', '平價'],
-      budget: 'cafe', nyOpen: true, suggestedDay: '01/01'
-    },
-
-    // --- DINING: PYRMONT (NYE SUPPLY & CAFE) ---
-    {
-      id: 'syd-di-coles-pyrmont', cat: 'dining', name: 'Coles Pyrmont（12/31 跨年野餐補給站）',
+      id: 'syd-di-coles-pyrmont', cat: 'dining', name: 'Coles Pyrmont 超級市場（12/31 跨年現場旁補給站）',
       zone: 'Pyrmont 跨年區', distCBD: 1.5, distStay: 6.8, lat: -33.8686, lng: 151.1941,
       dates: '每日 06:00–22:00（12/31 跨年營業，1/1 縮短時段）', price: 'A$10–30（超省錢補給）',
       transport: 'L1 輕軌 John Street Square 站步行 3 分鐘，距 Pirrama Park 步行 6 分鐘',
@@ -248,7 +170,25 @@ window.SYDNEY_DATA = {
       budget: 'budget', nyOpen: false, suggestedDay: '12/31'
     },
 
-    // --- DINING: CBD & HAYMARKET (CHINATOWN, L1 DIRECT) ---
+    // --- DINING & SUPERMARKETS: CBD & HAYMARKET (CHINATOWN, L1 DIRECT) ---
+    {
+      id: 'syd-di-coles-worldsq', cat: 'dining', name: 'Coles World Square 超級市場（CBD George St 大門市）',
+      zone: 'CBD & Haymarket', distCBD: 0.9, distStay: 7.2, lat: -33.8768, lng: 151.2067,
+      dates: '每日 06:00–24:00（開到半夜最方便！）', price: 'A$10–30（跨年採買首選）',
+      transport: 'George St 上，距 L1 Capitol Square 站步行 4 分鐘 / Hyde Park 步行 5 分鐘',
+      desc: '雪梨 CBD 最順路的大型 Coles！12/31 上午在 George St / Hyde Park 晃晃時，直接在這裡把野餐食物、水果、飲水與零食一次買齊再搭 L1 去 Pyrmont。',
+      tags: ['跨年補給', 'CBD核心', '超市'],
+      budget: 'budget', nyOpen: true, suggestedDay: '12/31'
+    },
+    {
+      id: 'syd-di-coles-york', cat: 'dining', name: 'Coles Local Sydney CBD（York St / 近 QVB）',
+      zone: 'CBD & Haymarket', distCBD: 0.3, distStay: 7.8, lat: -33.8699, lng: 151.2060,
+      dates: '週一至五 06:00–22:00；週六 07:00–21:00', price: 'A$10–28',
+      transport: '近 QVB 與 Town Hall / Wynyard，步行 2 分鐘至 George St',
+      desc: 'CBD 中段精品型 Coles Local！現成三明治、沙拉、麵包與即食點心選擇多，12/31 上午逛 QVB / George St 順手補貨超方便。',
+      tags: ['跨年補給', 'CBD核心', '超市'],
+      budget: 'budget', nyOpen: true, suggestedDay: '12/31'
+    },
     {
       id: 'syd-di-gumshara', cat: 'dining', name: 'Gumshara Ramen（唐人街傳奇濃厚豚骨拉麵）',
       zone: 'CBD & Haymarket', distCBD: 1.2, distStay: 6.9, lat: -33.8772, lng: 151.2039,
@@ -284,62 +224,33 @@ window.SYDNEY_DATA = {
       desc: '唐人街排隊地標！窗口現擠溫熱香濃的卡士達奶油泡芙，路過買一盒邊走邊吃或帶去跨年野餐當甜點超幸福。',
       tags: ['甜點', '平價必吃', 'L1直達'],
       budget: 'budget', nyOpen: true, suggestedDay: '12/31'
-    },
-
-    // --- DINING: MASCOT / AIRPORT (1/2 STAY) ---
-    {
-      id: 'syd-di-hongha', cat: 'dining', name: 'Hong Ha Bakery（Mascot 傳奇老字號越式麵包）',
-      zone: 'Mascot 機場圈', distCBD: 7.4, distStay: 2.1, lat: -33.9278, lng: 151.1945,
-      dates: '每日 06:00–15:30', price: 'A$8–11',
-      transport: '距 Mantra 機場飯店車程 5 分鐘 / 步行 20 分鐘',
-      desc: '雪梨最具歷史的越式熱麵包名店之一！1/2 搬來機場飯店或 1/3 早上退房前買條脆皮豬肉麵包上飛機前吃，超滿足又省機場餐費。',
-      tags: ['平價必吃', '機場周邊'],
-      budget: 'budget', nyOpen: true, suggestedDay: '01/02'
-    },
-    {
-      id: 'syd-di-mascotcentral', cat: 'dining', name: 'Mascot Central 商圈 & Woolworths（1/2 晚餐最方便）',
-      zone: 'Mascot 機場圈', distCBD: 6.6, distStay: 1.8, lat: -33.9228, lng: 151.1869,
-      dates: '每日 07:00–22:00（各餐廳約至 21:00）', price: 'A$15–32',
-      transport: '距 Mantra 飯店車程 5 分鐘（Mascot 火車站旁）',
-      desc: '機場周邊覓食首選！集結拉麵、韓式炸雞、泰式、中餐館、手搖飲與大型 Woolworths 超市，1/2 晚上吃飯兼買澳洲伴手禮一次搞定。',
-      tags: ['機場周邊', '晚餐', '超市採買'],
-      budget: 'budget', nyOpen: true, suggestedDay: '01/02'
-    },
-    {
-      id: 'syd-di-kingship', cat: 'dining', name: 'Kingship Coffee（機場前最後一杯精品澳白）',
-      zone: 'Mascot 機場圈', distCBD: 6.1, distStay: 2.2, lat: -33.9182, lng: 151.1966,
-      dates: '每日 07:00–15:00', price: 'A$6–22',
-      transport: '距 Mantra 機場飯店車程 6 分鐘',
-      desc: '口碑極佳的在地社區咖啡廳，1/3 上午退房後、前往 T1 國際航廈搭 13:25 Scoot 班機前，喝完澳洲旅程最後一杯 Flat White。',
-      tags: ['咖啡', '機場周邊'],
-      budget: 'cafe', nyOpen: false, suggestedDay: '01/02'
     }
   ],
   DAYS: [
     {
-      date: '12/30', weekday: '週三', title: '✈️ 飛抵雪梨 × Dulwich Hill 內西區美食暖身',
+      date: '12/30', weekday: '週三', title: '✈️ 飛抵雪梨 × 住宿周邊放鬆＆先去 Coles 採買跨年物資',
       stay: '入住 Dulwich Hill Airbnb（22 Ness Ave｜近 L1 輕軌）',
-      alert: 'JetStar JQ520 墨爾本飛雪梨！抵達後先放行李，順便買好明天跨年的野餐墊與乾糧',
+      alert: 'JetStar JQ520 墨爾本飛雪梨！抵達放行李後，建議先去 Coles 把明天跨年的飲水、乾糧與零食買好',
       alertColor: '#2B5B84',
       docPlans: [
         { time: '白天', text: '搭 JetStar JQ520 從墨爾本飛抵雪梨（SYD），前往 Dulwich Hill Airbnb 放行李' },
-        { time: '下午', text: '熟悉住宿周邊 L1 輕軌站，採買 12/31 跨年物資（水、零食、野餐墊）' },
-        { time: '晚上', text: 'Marrickville 越式美食街吃 Pho PHD 或 Hello Auntie 暖胃' }
+        { time: '下午', text: '熟悉住宿周邊 L1 輕軌站，先去 Coles（Marrickville 或 CBD World Square）採買 12/31 跨年物資' },
+        { time: '晚上', text: '在 Dulwich Hill 住宿周邊或搭 L1 去 Haymarket 唐人街輕鬆吃晚餐' }
       ],
       recs: [
-        { id: 'syd-di-phophd', note: '剛下飛機想喝熱湯？去 Marrickville 吃一碗道地 Pho PHD 生牛肉河粉' },
-        { id: 'syd-di-helloauntie', note: '想吃精緻一點可選 Hello Auntie 摩登越式餐酒館' },
-        { id: 'syd-di-general', note: '下午在住宿步行圈 The General 喝杯雪梨第一杯咖啡' }
+        { id: 'syd-di-coles-marrickville', note: '距 Dulwich Hill 住宿最近的 Coles，先把 1.5–2L 飲水、零食與跨年乾糧買齊！' },
+        { id: 'syd-di-general', note: '下午在住宿步行圈 The General 喝杯雪梨第一杯咖啡' },
+        { id: 'syd-di-marketcity', note: '搭 L1 直達 Haymarket 唐人街吃晚餐，選擇多又不怕踩雷' }
       ]
     },
     {
       date: '12/31', weekday: '週四', title: '🎆 雪梨跨年主戰日：L1 輕軌西側免爆肝卡位！',
       stay: 'Dulwich Hill Airbnb（深夜 01:00 後搭 L1 直達回家）',
-      alert: '🚨 上午千萬別進 Circular Quay / 歌劇院（安檢人龍爆滿）！搭 L1 直達 Pyrmont，Pirrama 若滿步行 2 分鐘轉 Giba Park',
+      alert: '🚨 上午千萬別進 Circular Quay / 歌劇院（安檢人龍爆滿）！逛 George St / Coles World Square 後搭 L1 去 Pyrmont，Pirrama 若滿步行 2 分鐘轉 Giba Park',
       alertColor: '#B84A58',
       docPlans: [
-        { time: '上午', text: '（彈性）George St / Hyde Park 晃晃感受跨年氛圍，或睡飽在 Dulwich Hill 吃早午餐' },
-        { time: '中午', text: '搭 L1 輕軌探路 Pirrama Park 草地佔用率，順路在 Coles Pyrmont 買午餐、冰飲與零食' },
+        { time: '上午', text: '（彈性）George St / Hyde Park 晃晃感受跨年氛圍，順路在 Coles World Square 補買野餐食物' },
+        { time: '中午', text: '搭 L1 輕軌探路 Pirrama Park 草地佔用率，順路在 Coles Pyrmont 買冰飲與午餐' },
         { time: '16:00–17:00', text: '進場 Pirrama Park（若已滿立刻步行 2 分鐘轉往 16:00 才開門的 Giba Park 懸崖高地）' },
         { time: '17:00–21:00', text: '港邊野餐、微醺（BYO 鋁罐禁玻璃瓶）、看夕陽與 21:00 家庭煙火秀' },
         { time: '00:00–00:15', text: '🎆 倒數觀賞 2027 雪梨港午夜跨年主煙火！' },
@@ -348,24 +259,24 @@ window.SYDNEY_DATA = {
       recs: [
         { id: 'syd-ev-pirrama', note: '主戰場：空間大、有餐車與 DJ、允許 BYO，約 16:30 滿員' },
         { id: 'syd-ev-giba', note: '神祕備案：16:00 才開門、21:00–23:40 才滿，距 Pirrama 僅 2 分鐘' },
-        { id: 'syd-di-coles-pyrmont', note: '進場前最後補給站：買足 1.5–2L 飲水、烤雞、沙拉與鋁罐飲料' },
-        { id: 'syd-di-porkroll', note: '出門前順路外帶 Marrickville Pork Roll 越式麵包去野餐超讚！' }
+        { id: 'syd-di-coles-pyrmont', note: '公園旁最後補給站：買足飲水、烤雞、沙拉與鋁罐飲料' },
+        { id: 'syd-di-coles-worldsq', note: '若上午在 George St / Hyde Park 散步，直接在這家大型 Coles 先買好更省排隊時間！' }
       ]
     },
     {
-      date: '01/01', weekday: '週五', title: '🌅 2027 元旦睡飽飽 × 補拍歌劇院 × 唐人街／Newtown 吃好料',
+      date: '01/01', weekday: '週五', title: '🌅 2027 元旦睡飽飽 × 補拍歌劇院 × 唐人街吃好料',
       stay: 'Dulwich Hill Airbnb',
       alert: '元旦為國定假日（Public Holiday），部分小店公休或加收 15% 附加費；唐人街 Haymarket 營業率最高！',
       alertColor: '#C4842D',
       docPlans: [
-        { time: '上午', text: '跨完年睡到自然醒，在 Dulwich Hill 附近喝咖啡吃早午餐' },
+        { time: '上午', text: '跨完年睡到自然醒，在 Dulwich Hill 住宿步行圈喝咖啡吃早午餐' },
         { time: '下午', text: '補拍昨晚沒看到的經典視角：雪梨歌劇院 & Circular Quay 港灣散步' },
-        { time: '晚上', text: 'Haymarket 唐人街（Gumshara / Market City）或 Newtown 吃 Thai Pothong + Mapo 冰淇淋' }
+        { time: '晚上', text: '搭 L1 去 Haymarket 唐人街（Gumshara 拉麵 / Market City 1909）吃晚餐' }
       ],
       recs: [
         { id: 'syd-si-operahouse', note: '元旦下午再來拍雪梨歌劇院與港灣大橋，避開跨年萬人封路' },
         { id: 'syd-di-gumshara', note: 'L1 直達唐人街吃傳奇濃厚豚骨拉麵，元旦不怕沒開' },
-        { id: 'syd-di-thaipothong', note: '晚上逛 Newtown King St 吃 Thai Pothong + Mapo 手工冰淇淋' }
+        { id: 'syd-di-marketcity', note: 'Market City 1909 美食區元旦照常營業率最高' }
       ]
     },
     {
@@ -374,14 +285,14 @@ window.SYDNEY_DATA = {
       alert: '明天 1/3 13:25 搭 Scoot 飛新加坡（T1 國際航廈），今晚住機場旁最輕鬆！',
       alertColor: '#3E7B6E',
       docPlans: [
-        { time: '上午', text: '退房 Dulwich Hill，可先搭 L1 去雪梨魚市場大吃生蠔海鮮，或把行李寄放機場飯店' },
-        { time: '下午', text: '入住 Mantra on Sydney Airport（3 Ross Smith Ave, Mascot）' },
-        { time: '晚上', text: 'Mascot Central 商圈吃晚餐 & Woolworths 補齊澳洲伴手禮，整理行李' }
+        { time: '上午', text: '在 Dulwich Hill 吃早餐後退房，可搭 L1 去雪梨魚市場大吃生蠔海鮮' },
+        { time: '下午', text: '前往入住 Mantra on Sydney Airport（3 Ross Smith Ave, Mascot）' },
+        { time: '晚上', text: '整理行李、休息，準備明天 13:25 搭 Scoot 飛新加坡' }
       ],
       recs: [
         { id: 'syd-si-fishmarket', note: '退房前搭 L1 直達雪梨魚市場吃生蠔、甜蝦與生魚片！' },
-        { id: 'syd-di-mascotcentral', note: '距機場飯店 5 分鐘車程，晚餐＋Woolworths 最後採買一次搞定' },
-        { id: 'syd-di-hongha', note: '順路買 Mascot 傳奇老字號 Hong Ha 越式法國麵包超划算' }
+        { id: 'syd-di-goldies', note: '退房前步行去吃 Goldie\'s 手打薯餅早餐漢堡超滿足' },
+        { id: 'syd-di-coles-worldsq', note: '想買最後一波澳洲零食伴手禮，可順路在 Coles World Square 補齊' }
       ]
     }
   ],
@@ -389,7 +300,7 @@ window.SYDNEY_DATA = {
     { id: 'syd-chk-mat', text: '口袋野餐墊（12/31 跨年長時間草地坐臥必備，Doc 紀錄預算 $109）', urgent: true },
     { id: 'syd-chk-sun', text: '高係數防曬乳、遮陽帽、太陽眼鏡、遮陽傘（雪梨 12 月底正午陽光極毒辣！）', urgent: true },
     { id: 'syd-chk-water', text: '足量飲用水與運動飲料（1.5–2L 以上＋空水壺，現場補水排隊極久）', urgent: true },
-    { id: 'syd-chk-food', text: '全天乾糧與易攜帶食物（越式麵包、三明治、堅果、零食；BYO 僅限鋁罐、嚴禁玻璃瓶）', urgent: true },
+    { id: 'syd-chk-food', text: '全天乾糧與易攜帶食物（去 Coles 提前買好三明治、烤雞、零食；BYO 僅限鋁罐、嚴禁玻璃瓶）', urgent: true },
     { id: 'syd-chk-power', text: '行動電源（20,000mAh ≈ 74Wh，低於 100Wh 可上飛機）＋ 充電線', urgent: true },
     { id: 'syd-chk-jacket', text: '保暖薄外套／風衣（雪梨港邊深夜海風大、溫差大）', urgent: false },
     { id: 'syd-chk-hygiene', text: '濕紙巾、乾洗手、衛生紙（臨時廁所常缺紙）＋ 垃圾袋（離場清理或墊濕草地）', urgent: false },
