@@ -8,19 +8,17 @@ window.SYDNEY_DATA = {
     'syd-si-hydepark': 'Hyde Park, Elizabeth St, Sydney NSW 2000',
     'syd-si-operahouse': 'Sydney Opera House, Bennelong Point, Sydney NSW 2000',
     'syd-si-fishmarket': 'Sydney Fish Market, Corner Pyrmont Bridge Rd & Bank St, Pyrmont NSW 2009',
-    // Dulwich Hill & Nearby Coles
+    // Dulwich Hill
     'syd-di-calibre': 'Cafe Calibre, 66 Constitution Rd, Dulwich Hill NSW 2203',
     'syd-di-general': 'The General Eatery and Supplies, 514 Marrickville Rd, Dulwich Hill NSW 2203',
     'syd-di-sideways': 'Sideways Deli Cafe, 37 Constitution Rd, Dulwich Hill NSW 2203',
     'syd-di-goldies': "Goldie's Dulwich Hill, 492 Marrickville Rd, Dulwich Hill NSW 2203",
-    'syd-di-coles-marrickville': 'Coles Marrickville, Marrickville Metro Shopping Centre, 51-55 Edinburgh Rd, Marrickville NSW 2204',
     // Pyrmont
     'syd-di-coles-pyrmont': 'Coles Pyrmont, 62-72 Harris St, Pyrmont NSW 2009',
     'syd-di-quickbrownfox': 'Quick Brown Fox Eatery, 22 Union St, Pyrmont NSW 2009',
     'syd-di-pioik': 'Pioik Bakery, 176-178 Harris St, Pyrmont NSW 2009',
     // CBD & Haymarket
     'syd-di-coles-worldsq': 'Coles World Square, 650 George St, Sydney NSW 2000',
-    'syd-di-coles-york': 'Coles Local Sydney CBD, 68 York St, Sydney NSW 2000',
     'syd-di-gumshara': 'Gumshara Ramen, 25-29 Dixon St, Haymarket NSW 2000',
     'syd-di-marketcity': 'Market City, 9-13 Hay St, Haymarket NSW 2000',
     'syd-di-porkfat': 'Porkfat, 33 Ultimo Rd, Haymarket NSW 2000',
@@ -94,16 +92,7 @@ window.SYDNEY_DATA = {
       suggestedDay: '01/02'
     },
 
-    // --- DINING & SUPERMARKETS: DULWICH HILL ---
-    {
-      id: 'syd-di-coles-marrickville', cat: 'dining', name: 'Coles Marrickville 超級市場（住宿附近最近 Coles）',
-      zone: 'Dulwich Hill 住宿圈', distCBD: 5.9, distStay: 2.5, lat: -33.9085, lng: 151.1704,
-      dates: '每日 07:00–22:00（跨年／元旦依門市公告）', price: 'A$10–30（跨年採買首選）',
-      transport: '位於 Marrickville Metro 商場內，距 Dulwich Hill 住宿車程約 7 分鐘（公車 428 / Uber）',
-      desc: '距離 Dulwich Hill 住宿最近的大型 Coles 門市！12/30 抵達雪梨後可先來一次買齊跨年 1.5–2L 飲水、運動飲料、野餐零食、烤雞、熟甜蝦與防曬備品。',
-      tags: ['跨年補給', '超市'],
-      budget: 'budget', nyOpen: true, suggestedDay: '12/30'
-    },
+    // --- DINING: DULWICH HILL ---
     {
       id: 'syd-di-calibre', cat: 'dining', name: 'Café Calibre（Dulwich Hill 人氣第一早午餐）',
       zone: 'Dulwich Hill 住宿圈', distCBD: 7.7, distStay: 0.7, lat: -33.9041, lng: 151.1422,
@@ -181,15 +170,6 @@ window.SYDNEY_DATA = {
       budget: 'budget', nyOpen: true, suggestedDay: '12/31'
     },
     {
-      id: 'syd-di-coles-york', cat: 'dining', name: 'Coles Local Sydney CBD（York St / 近 QVB）',
-      zone: 'CBD & Haymarket', distCBD: 0.3, distStay: 7.8, lat: -33.8699, lng: 151.2060,
-      dates: '週一至五 06:00–22:00；週六 07:00–21:00', price: 'A$10–28',
-      transport: '近 QVB 與 Town Hall / Wynyard，步行 2 分鐘至 George St',
-      desc: 'CBD 中段精品型 Coles Local！現成三明治、沙拉、麵包與即食點心選擇多，12/31 上午逛 QVB / George St 順手補貨超方便。',
-      tags: ['跨年補給', 'CBD核心', '超市'],
-      budget: 'budget', nyOpen: true, suggestedDay: '12/31'
-    },
-    {
       id: 'syd-di-gumshara', cat: 'dining', name: 'Gumshara Ramen（唐人街傳奇濃厚豚骨拉麵）',
       zone: 'CBD & Haymarket', distCBD: 1.2, distStay: 6.9, lat: -33.8772, lng: 151.2039,
       dates: '每日 11:30–20:30（跨年／元旦多數照常營業）', price: 'A$17–21',
@@ -234,11 +214,11 @@ window.SYDNEY_DATA = {
       alertColor: '#2B5B84',
       docPlans: [
         { time: '白天', text: '搭 JetStar JQ520 從墨爾本飛抵雪梨（SYD），前往 Dulwich Hill Airbnb 放行李' },
-        { time: '下午', text: '熟悉住宿周邊 L1 輕軌站，先去 Coles（Marrickville 或 CBD World Square）採買 12/31 跨年物資' },
+        { time: '下午', text: '熟悉住宿周邊 L1 輕軌站，搭 L1 到 CBD Coles World Square 採買 12/31 跨年物資' },
         { time: '晚上', text: '在 Dulwich Hill 住宿周邊或搭 L1 去 Haymarket 唐人街輕鬆吃晚餐' }
       ],
       recs: [
-        { id: 'syd-di-coles-marrickville', note: '距 Dulwich Hill 住宿最近的 Coles，先把 1.5–2L 飲水、零食與跨年乾糧買齊！' },
+        { id: 'syd-di-coles-worldsq', note: 'CBD George St 大門市（開到半夜 12 點），先把 1.5–2L 飲水、零食與跨年乾糧買齊！' },
         { id: 'syd-di-general', note: '下午在住宿步行圈 The General 喝杯雪梨第一杯咖啡' },
         { id: 'syd-di-marketcity', note: '搭 L1 直達 Haymarket 唐人街吃晚餐，選擇多又不怕踩雷' }
       ]
