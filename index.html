@@ -513,7 +513,7 @@
         dateBadge: '2026 / 12 / 30 – 2027 / 01 / 02',
         docUrl: 'https://docs.google.com/document/d/1YpTYNsMnEFM9cCcs5lhvxPZRebtkXZ7Oz4Gy71mnx54/edit?tab=t.tzo9hzb3w5yo#heading=h.826ow9j1q767',
         docLabel: '📄 Google Doc 雪梨跨年計畫 ↗',
-        title: '雪梨跨年 × 內西區美食儀表板',
+        title: '雪梨跨年儀表板',
         subtitleHtml: '住宿移動：<strong class="ink-main">12/30–1/2 Dulwich Hill Airbnb</strong>（22 Ness Ave · L1 輕軌直達 Pyrmont）➔ <strong class="ink-main">1/2–1/3 Mantra on Sydney Airport</strong>（Mascot · 1/3 13:25 Scoot 飛新加坡）',
         kpiLabels: { events: '跨年戰點', sights: '精選地標', dining: '精選餐飲' },
         tabLabels: { timeline: '📅 12/30–1/2 每日行程', dining: '🍽️ 精選餐飲＆跨年飲食' },
@@ -1842,6 +1842,7 @@
       docLink.href = currentCfg.docUrl;
       docLink.textContent = currentCfg.docLabel;
       document.getElementById('hero-title').textContent = currentCfg.title;
+      document.title = currentCfg.title;
       document.getElementById('hero-subtitle').innerHTML = currentCfg.subtitleHtml;
       document.getElementById('kpi-events-label').textContent = currentCfg.kpiLabels.events;
       document.getElementById('kpi-sights-label').textContent = currentCfg.kpiLabels.sights;
