@@ -238,17 +238,17 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
         <!-- Real OpenStreetMap Container -->
         <div class="lg:col-span-7 surface-card rounded-2xl p-3.5 sm:p-5 flex flex-col gap-2.5 sm:gap-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center justify-between w-full lg:w-auto gap-2">
-              <h2 id="map-title" class="text-sm sm:text-base font-bold ink-main">墨爾本 CBD 實景地圖</h2>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button id="geo-locate-btn" type="button" class="btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1">
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+              <h2 id="map-title" class="text-sm sm:text-base font-bold ink-main leading-snug">墨爾本 CBD 實景地圖</h2>
+              <div class="flex flex-wrap items-center gap-1.5 w-full lg:w-auto">
+                <button id="geo-locate-btn" type="button" class="btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap">
                   📍 定位我
                 </button>
-                <button id="fountain-toggle-btn" type="button" class="btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1" title="顯示方圓 1km 內可裝水壺的飲水機（Bottle Refill Tap）">
+                <button id="fountain-toggle-btn" type="button" class="btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap" title="顯示方圓 1km 內可裝水壺的飲水機（Bottle Refill Tap）">
                   💧 飲水機
                 </button>
-                <button id="toggle-map-btn" type="button" class="lg:hidden btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold">
+                <button id="toggle-map-btn" type="button" class="lg:hidden btn-soft px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ml-auto">
                   ▲ 收合地圖
                 </button>
               </div>
@@ -1227,7 +1227,8 @@
         pos => {
           const { latitude: lat, longitude: lng, accuracy } = pos.coords;
           state.userLoc = { lat, lng, accuracy };
-          geoBtn.textContent = '📍 定位中（點此關閉）';
+          geoBtn.textContent = '📍 定位中 ✕';
+          geoBtn.title = '點此關閉 GPS 定位';
           geoBtn.style.backgroundColor = '#2563EB';
           geoBtn.style.color = '#FFFFFF';
           geoBtn.style.borderColor = '#2563EB';
