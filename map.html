@@ -97,6 +97,7 @@
         <input id="r-slider" type="range" min="1" max="15" step="0.5" value="12" class="w-24" />
       </label>
       <button id="geo-locate-btn" type="button" class="pill-btn px-3 py-1.5 rounded-xl text-xs font-semibold">📍 定位我</button>
+      <button id="fountain-toggle-btn" type="button" class="pill-btn px-3 py-1.5 rounded-xl text-xs font-semibold" title="顯示方圓 1km 內可裝水壺的飲水機（Bottle Refill Tap）">💧 飲水機</button>
       <button id="toggle-list-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#C86D51] text-[#FFFBF7] hover:bg-[#B45C41] transition">☰ 清單 (<span id="count-badge">0</span>)</button>
     </div>
 
@@ -106,6 +107,7 @@
       <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full inline-block border-2 border-white shadow" style="background:#3E7B6E;"></span>景點</span>
       <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full inline-block border-2 border-white shadow" style="background:#D97706;"></span>餐飲</span>
       <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block border-2 border-white shadow" style="background:#B84A58;"></span>住宿</span>
+      <span id="legend-fountain" class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full inline-block border-2 border-white shadow" style="background:#0284C7;"></span>飲水機</span>
       <span class="flex items-center gap-1.5"><svg width="12" height="12" viewBox="0 0 12 12" class="inline-block drop-shadow" aria-hidden="true"><polygon points="6,1 11,11 1,11" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1"/></svg>我的位置</span>
     </div>
   </div>
@@ -537,6 +539,7 @@
             geoHasFlown = true;
           }
           render();
+          if (showFountains && activeCity === 'melbourne') renderFountains(false);
         },
         err => {
           const msgMap = {
@@ -549,6 +552,158 @@
         },
         { enableHighAccuracy: true, timeout: 12000, maximumAge: 5000 }
       );
+    }
+
+    // =========================================================================
+    // MELBOURNE DRINKING FOUNTAINS (Bottle Refill Tap, 10-day cache, 1km radius)
+    // =========================================================================
+    const FOUNTAIN_API_URL = "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/drinking-fountains/exports/json?select=locationdescription,propertyname,latitude,longitude&where=subtype%3D%27Bottle%20Refill%20Tap%27";
+    const FOUNTAIN_CACHE_KEY = 'melb_fountains_bottle_v1';
+    const FOUNTAIN_CACHE_TTL_MS = 10 * 24 * 60 * 60 * 1000; // 保存 10 天
+    const FOUNTAIN_RADIUS_KM = 1.0; // 方圓 1 公里
+    const FOUNTAIN_MOVE_THRESHOLD_KM = 0.1; // GPS 移動超過 100 公尺才重新計算
+
+    const fountainsLayer = L.layerGroup().addTo(map);
+    let fountainsData = null;
+    let showFountains = false;
+    let lastFountainAnchor = null;
+    const fountainBtn = document.getElementById('fountain-toggle-btn');
+
+    function getFountainAnchor() {
+      if (state.userLoc) {
+        const distToMelb = calcDistKm(state.userLoc.lat, state.userLoc.lng, CBD_CENTER[0], CBD_CENTER[1]);
+        if (distToMelb <= 50) {
+          return { lat: state.userLoc.lat, lng: state.userLoc.lng, isUser: true };
+        }
+      }
+      // ===== [TEMP TEST FALLBACK START] 台灣測試用 fallback（測試完可整段註解掉）=====
+      const center = map.getCenter();
+      return { lat: center.lat, lng: center.lng, isUser: false };
+      // ===== [TEMP TEST FALLBACK END] =====
+      return null;
+    }
+
+    async function loadFountainsData() {
+      if (Array.isArray(fountainsData)) return fountainsData;
+      try {
+        const raw = localStorage.getItem(FOUNTAIN_CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (cached && Array.isArray(cached.items) && (Date.now() - cached.ts) < FOUNTAIN_CACHE_TTL_MS) {
+            fountainsData = cached.items;
+            return fountainsData;
+          }
+        }
+      } catch (_) {}
+
+      const res = await fetch(FOUNTAIN_API_URL);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      const items = (Array.isArray(rows) ? rows : [])
+        .map(r => ({
+          lat: parseFloat(r.latitude),
+          lng: parseFloat(r.longitude),
+          prop: r.propertyname || '',
+          desc: r.locationdescription || ''
+        }))
+        .filter(r => Number.isFinite(r.lat) && Number.isFinite(r.lng));
+      fountainsData = items;
+      try {
+        localStorage.setItem(FOUNTAIN_CACHE_KEY, JSON.stringify({ ts: Date.now(), items }));
+      } catch (_) {}
+      return items;
+    }
+
+    function updateFountainBtnStyle(text, active) {
+      if (!fountainBtn) return;
+      fountainBtn.textContent = text;
+      fountainBtn.style.backgroundColor = active ? '#0284C7' : '';
+      fountainBtn.style.color = active ? '#FFFFFF' : '';
+      fountainBtn.style.borderColor = active ? '#0284C7' : '';
+    }
+
+    function clearFountainsLayer() {
+      fountainsLayer.clearLayers();
+      lastFountainAnchor = null;
+      updateFountainBtnStyle('💧 飲水機', false);
+    }
+
+    async function renderFountains(force = false) {
+      if (!showFountains || activeCity !== 'melbourne') {
+        clearFountainsLayer();
+        return;
+      }
+      const anchor = getFountainAnchor();
+      if (!anchor) {
+        fountainsLayer.clearLayers();
+        lastFountainAnchor = null;
+        updateFountainBtnStyle('💧 飲水機（需定位）', true);
+        return;
+      }
+      if (!force && lastFountainAnchor) {
+        const movedKm = calcDistKm(anchor.lat, anchor.lng, lastFountainAnchor.lat, lastFountainAnchor.lng);
+        if (movedKm < FOUNTAIN_MOVE_THRESHOLD_KM) return;
+      }
+
+      if (!fountainsData) updateFountainBtnStyle('⏳ 載入飲水機...', true);
+      let items;
+      try {
+        items = await loadFountainsData();
+      } catch (err) {
+        showFountains = false;
+        clearFountainsLayer();
+        setGeoToast('飲水機資料暫時無法載入，請稍後再試。', false);
+        return;
+      }
+      if (!showFountains || activeCity !== 'melbourne') return;
+
+      lastFountainAnchor = { lat: anchor.lat, lng: anchor.lng };
+      fountainsLayer.clearLayers();
+
+      const nearby = items
+        .map(f => ({ ...f, distKm: calcDistKm(anchor.lat, anchor.lng, f.lat, f.lng) }))
+        .filter(f => f.distKm <= FOUNTAIN_RADIUS_KM)
+        .sort((a, b) => a.distKm - b.distKm);
+
+      nearby.forEach(f => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div style="width:20px;height:20px;border-radius:9999px;background:#0284C7;border:2px solid #FFFBF5;box-shadow:0 2px 6px rgba(2,132,199,0.45);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;">💧</div>`,
+          iconSize: [20, 20],
+          iconAnchor: [10, 10]
+        });
+        const title = f.prop || '水壺裝水點（Bottle Refill Tap）';
+        const gmapUrl = state.userLoc
+          ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${f.lat},${f.lng}`
+          : `https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}`;
+        const distLabel = anchor.isUser ? `距我 ${formatDist(f.distKm)}` : `距測試中心 ${formatDist(f.distKm)}`;
+        L.marker([f.lat, f.lng], { icon, zIndexOffset: 260 })
+          .addTo(fountainsLayer)
+          .bindTooltip(`💧 ${title} (${distLabel})`, { direction: 'top', offset: [0, -10] })
+          .bindPopup(`
+            <div style="min-width:210px;max-width:260px;line-height:1.5;">
+              <div style="font-size:11px;font-weight:700;color:#0284C7;">💧 水壺裝水口 · Bottle Refill Tap</div>
+              <div style="font-size:13px;font-weight:700;color:#3D322B;margin:2px 0;">${title}</div>
+              <div style="font-size:11px;color:#6B5A4E;margin-bottom:6px;">${f.desc || 'City of Melbourne 官方飲水機'}</div>
+              <div style="font-size:11px;color:#0369A1;font-weight:600;margin-bottom:6px;">📍 ${distLabel}（顯示半徑 1 km）</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;">
+                <a href="${gmapUrl}" target="_blank" rel="noopener" style="color:#2563EB;font-weight:600;text-decoration:underline;">Google 導航 ↗</a>
+                <a href="https://maps.melbourne.vic.gov.au/?entity=lyr_drinkingfountain" target="_blank" rel="noopener" style="color:#78675B;text-decoration:underline;">官方完整圖資 ↗</a>
+              </div>
+            </div>
+          `);
+      });
+
+      updateFountainBtnStyle(`💧 飲水機 (${nearby.length})`, true);
+    }
+
+    if (fountainBtn) {
+      fountainBtn.onclick = () => {
+        if (activeCity !== 'melbourne') return;
+        showFountains = !showFountains;
+        if (showFountains) renderFountains(true);
+        else clearFountainsLayer();
+      };
     }
 
     geoBtn.onclick = () => { if (geoWatchId !== null) stopGeo(); else startGeo(); };
@@ -573,6 +728,15 @@
       });
       const toggleListBtn = document.getElementById('toggle-list-btn');
       if (toggleListBtn) toggleListBtn.style.backgroundColor = cityCfg.accent;
+
+      const isMelb = activeCity === 'melbourne';
+      if (fountainBtn) fountainBtn.classList.toggle('hidden', !isMelb);
+      const legendFountain = document.getElementById('legend-fountain');
+      if (legendFountain) legendFountain.classList.toggle('hidden', !isMelb);
+      if (!isMelb) {
+        showFountains = false;
+        clearFountainsLayer();
+      }
     }
 
     function switchMapCity(city) {
