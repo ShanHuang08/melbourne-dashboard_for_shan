@@ -74,6 +74,68 @@
     .city-switch-btn:hover { color: #3D322B; }
     .city-switch-active { background-color: var(--accent); color: #FFFBF7 !important; box-shadow: 0 2px 10px rgba(61, 50, 43, 0.16); }
 
+    /* Weather Forecast Page */
+    body[data-view="weather"] {
+      --accent: #3E7B6E;
+      --accent-hover: #2F6358;
+    }
+    .wx-city-card {
+      background-color: #FFFBF5;
+      border: 1.5px solid #E8DDD0;
+      box-shadow: 0 2px 12px rgba(109, 82, 58, 0.045);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .wx-city-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(109, 82, 58, 0.09);
+    }
+    .wx-city-card.wx-active-melb {
+      border-color: #C86D51;
+      background: linear-gradient(135deg, #FDF4EB 0%, #FFFBF5 65%);
+      box-shadow: 0 6px 20px rgba(200, 109, 81, 0.14);
+    }
+    .wx-city-card.wx-active-syd {
+      border-color: #2B5B84;
+      background: linear-gradient(135deg, #EDF4FA 0%, #FFFBF5 65%);
+      box-shadow: 0 6px 20px rgba(43, 91, 132, 0.14);
+    }
+    .wx-bar-track {
+      position: relative;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #EDE3D7;
+      overflow: hidden;
+    }
+    .wx-bar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 9999px;
+    }
+    .wx-day-row {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .wx-day-row:hover {
+      background-color: #F6EFE6;
+    }
+    .wx-day-row.wx-row-selected {
+      background-color: #F4ECE1;
+      border-color: #DFCBB7;
+    }
+    .wx-ai-chip {
+      background-color: #FFFBF5;
+      color: #4A3B31;
+      border: 1px solid #DFCBB7;
+      transition: all 0.16s ease;
+    }
+    .wx-ai-chip:hover {
+      background-color: #F4ECE1;
+      border-color: #C86D51;
+      color: #2C221B;
+      transform: translateY(-1px);
+    }
+
     /* Leaflet Warm Styling */
     #osm-map {
       width: 100%;
@@ -130,16 +192,20 @@
 <body class="antialiased min-h-screen" data-city="melbourne">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5 sm:space-y-6">
 
-    <!-- Dual-City Switcher Bar (Scheme B: Auto by Date + Manual Toggle) -->
+    <!-- Top-Level Mode Switcher Bar (Melbourne / Sydney / Weather Forecast) -->
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="nav-shell p-1.5 rounded-2xl inline-flex items-center gap-1.5 shadow-sm" role="group" aria-label="切換旅遊城市">
-        <button type="button" data-city-btn="melbourne" class="city-switch-btn city-switch-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+      <div class="nav-shell p-1.5 rounded-2xl inline-flex flex-wrap items-center gap-1.5 shadow-sm" role="group" aria-label="切換旅遊城市與天氣預報">
+        <button type="button" data-city-btn="melbourne" class="city-switch-btn city-switch-active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
           <span>🇦🇺 墨爾本聖誕</span>
           <span class="text-[11px] font-medium opacity-85">12/21–29</span>
         </button>
-        <button type="button" data-city-btn="sydney" class="city-switch-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+        <button type="button" data-city-btn="sydney" class="city-switch-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
           <span>🎆 雪梨跨年</span>
           <span class="text-[11px] font-medium opacity-85">12/30–1/2</span>
+        </button>
+        <button type="button" data-city-btn="weather" class="city-switch-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+          <span>🌤️ 天氣預報</span>
+          <span class="text-[11px] font-medium opacity-85">雙城 7 天</span>
         </button>
       </div>
       <div id="city-auto-hint" class="text-[11px] sm:text-xs ink-muted px-3 py-1.5 rounded-full surface-card">
@@ -147,6 +213,7 @@
       </div>
     </div>
 
+    <div id="city-dashboard-shell" class="space-y-5 sm:space-y-6">
     <!-- Warm Editorial Hero Header -->
     <header class="surface-hero rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
       <div class="space-y-2.5 max-w-2xl">
@@ -396,6 +463,46 @@
         </div>
       </div>
     </section>
+    </div><!-- /#city-dashboard-shell -->
+
+    <!-- Weather Forecast Dedicated Page (3rd top-level mode) -->
+    <section id="weather-page-shell" class="hidden space-y-5">
+      <!-- Dual-City Live Snapshot -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold ink-main flex items-center gap-2">🌤️ 澳洲雙城 7 天天氣預報</h2>
+            <p class="text-xs ink-muted">點選下方任一城市卡片，切換詳細穿搭建議、Google AI 分區行程與 7 天預報（Open-Meteo 即時資料）</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="wx-updated-at" class="text-[11px] ink-subtle"></span>
+            <button type="button" id="wx-refresh-btn" class="btn-soft px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1">↻ 重新整理</button>
+          </div>
+        </div>
+        <div id="wx-city-compare" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="surface-card rounded-2xl p-5 text-sm ink-muted">載入墨爾本即時天氣中…</div>
+          <div class="surface-card rounded-2xl p-5 text-sm ink-muted">載入雪梨即時天氣中…</div>
+        </div>
+      </div>
+
+      <!-- Focused Two-Day Outfit & Google AI Itinerary Advisor -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="wx-advisor-heading" class="text-base sm:text-lg font-bold ink-main">🧥 明後天穿搭與分區行程建議</h3>
+          <span class="text-[11px] sm:text-xs ink-muted">依據高低溫差、降雨機率、紫外線與風速自動整理</span>
+        </div>
+        <div id="wx-two-day-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 7-Day Forecast List -->
+      <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#EDE3D7]">
+          <h3 id="wx-week-heading" class="text-base font-bold ink-main">📅 未來 7 天預報</h3>
+          <span class="text-[11px] sm:text-xs ink-muted">點任一天可切換上方穿搭與 AI 行程建議（以澳洲當地日期為準）</span>
+        </div>
+        <div id="wx-seven-day-list" class="divide-y divide-[#F0E6DA]"></div>
+      </div>
+    </section>
 
   </div>
 
@@ -601,12 +708,15 @@
     function detectInitialCity() {
       const params = new URLSearchParams(window.location.search);
       const qCity = params.get('city');
-      if (qCity === 'sydney' || qCity === 'melbourne') return { city: qCity, reason: 'url' };
-      return { city: detectAutoCityByDate(), reason: 'date' };
+      if (qCity === 'weather') return { city: detectAutoCityByDate(), view: 'weather', reason: 'url' };
+      if (qCity === 'sydney' || qCity === 'melbourne') return { city: qCity, view: qCity, reason: 'url' };
+      const auto = detectAutoCityByDate();
+      return { city: auto, view: auto, reason: 'date' };
     }
 
     const initialDetection = detectInitialCity();
     let activeCity = initialDetection.city;
+    let activeView = initialDetection.view;
     let currentCfg = CITY_CONFIGS[activeCity];
     let { CBD_CENTER, STAYS, PLACES, DAYS, DEFAULT_CHECKLIST } = currentCfg.data;
     let STORAGE_KEY = currentCfg.storageKey;
@@ -2114,8 +2224,39 @@
       fetchCityWeather();
     }
 
+    function showCityDashboardShell() {
+      activeView = activeCity;
+      delete document.body.dataset.view;
+      document.getElementById('city-dashboard-shell')?.classList.remove('hidden');
+      document.getElementById('weather-page-shell')?.classList.add('hidden');
+      document.querySelectorAll('[data-city-btn]').forEach(btn => {
+        btn.classList.toggle('city-switch-active', btn.dataset.cityBtn === activeCity);
+      });
+      document.title = currentCfg.title;
+      setTimeout(() => { if (osmMap) osmMap.invalidateSize(); }, 100);
+    }
+
     function switchCity(city) {
-      if (!CITY_CONFIGS[city] || city === activeCity) return;
+      if (city === 'weather') {
+        openWeatherView(true);
+        return;
+      }
+      if (!CITY_CONFIGS[city]) return;
+      const wasWeather = activeView === 'weather';
+      if (city === activeCity && !wasWeather) return;
+
+      if (city === activeCity && wasWeather) {
+        showCityDashboardShell();
+        const hintEl = document.getElementById('city-auto-hint');
+        if (hintEl) hintEl.textContent = `✨ 已切換回${currentCfg.name}（12/30–1/2 預設雪梨 · 其餘墨爾本）`;
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('city', activeCity);
+          history.replaceState(null, '', url.pathname + url.search);
+        } catch (_) {}
+        return;
+      }
+
       activeCity = city;
       currentCfg = CITY_CONFIGS[activeCity];
       ({ CBD_CENTER, STAYS, PLACES, DAYS, DEFAULT_CHECKLIST } = currentCfg.data);
@@ -2132,6 +2273,7 @@
       document.querySelectorAll('.map-cat-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.mapCat === 'all'));
       document.querySelectorAll('.dine-filter-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.dineFilter === 'all'));
 
+      showCityDashboardShell();
       loadState();
       applyCityUI(true);
       renderAll();
@@ -2143,6 +2285,413 @@
       } catch (_) {}
     }
 
+    /* ============================================================
+       WEATHER FORECAST DEDICATED PAGE (3rd Top-Level Mode)
+       ============================================================ */
+    const WX_CITIES = {
+      melbourne: {
+        id: 'melbourne',
+        name: '墨爾本',
+        emoji: '🇦🇺',
+        stayNote: '12/21–29 · 南墨爾本 / CBD',
+        accent: '#C86D51',
+        activeClass: 'wx-active-melb',
+        barGrad: 'linear-gradient(90deg, #3E7B6E 0%, #D99B4E 55%, #C86D51 100%)',
+        lat: -37.8136,
+        lng: 144.9631,
+        tz: 'Australia/Melbourne',
+        cacheKey: 'melb_wx7_v1',
+        zones: [
+          { label: '🏙️ CBD 逛逛', name: 'Melbourne CBD', places: 'Flinders Street Station、Federation Square、Hosier Lane、Degraves St 巷弄咖啡、維多利亞州立圖書館、Bourke St 與 Emporium' },
+          { label: '🛍️ South Melbourne', name: 'South Melbourne', places: 'South Melbourne Market（Dim Sim、Agathé 可頌、海鮮）、Clarendon St 咖啡廳、Albert Park Lake' },
+          { label: '🏖️ 海灘放空', name: '墨爾本海灘', places: 'Brighton Bathing Boxes 彩虹小屋、Port Melbourne Beach、Middle Park Beach 海濱散步與看夕陽' },
+          { label: '🐧 St Kilda 單車', name: 'St Kilda', places: 'St Kilda Pier 黃昏看野生小企鵝、Luna Park、Acland St 甜點街、海濱單車道' },
+          { label: '🎨 Fitzroy & Collingwood', name: 'Fitzroy & Collingwood 文青區', places: 'Gertrude St、Brunswick St、Smith St 選物店、Lune Croissanterie、精品咖啡與街頭塗鴉' }
+        ]
+      },
+      sydney: {
+        id: 'sydney',
+        name: '雪梨',
+        emoji: '🎆',
+        stayNote: '12/30–1/2 · Dulwich Hill / Pyrmont',
+        accent: '#2B5B84',
+        activeClass: 'wx-active-syd',
+        barGrad: 'linear-gradient(90deg, #2B5B84 0%, #4E94B5 55%, #D97706 100%)',
+        lat: -33.8688,
+        lng: 151.2093,
+        tz: 'Australia/Sydney',
+        cacheKey: 'syd_wx7_v1',
+        zones: [
+          { label: '🎆 Pyrmont 跨年區', name: 'Pyrmont 跨年區', places: 'Pirrama Park、Giba Park、雪梨魚市場（Sydney Fish Market）、Coles Pyrmont、L1 輕軌 John Street Square' },
+          { label: '⛵ 歌劇院 & 港灣', name: '雪梨歌劇院 & Circular Quay', places: '雪梨歌劇院、Circular Quay、皇家植物園、Mrs Macquarie’s Chair、The Rocks 岩石區' },
+          { label: '🏙️ CBD & QVB', name: 'Sydney CBD & QVB', places: 'Queen Victoria Building (QVB)、George St、Hyde Park、St Mary’s Cathedral、Coles World Square' },
+          { label: '🍜 Haymarket 唐人街', name: 'Haymarket 唐人街', places: 'Market City 1909 Dining Precinct、Paddy’s Markets、Dixon St、Gumshara 拉麵' },
+          { label: '☕ Dulwich Hill 住宿圈', name: 'Dulwich Hill 內西區', places: 'Dulwich Hill 社區咖啡（Café Calibre、The General、Sideways Deli）、L1 輕軌沿線散步' }
+        ]
+      }
+    };
+
+    const WX_CACHE_TTL_MS = 30 * 60 * 1000;
+    const WX_WEEKDAYS = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+    let wxDataCache = { melbourne: null, sydney: null };
+    let wxFocusCity = activeCity;
+    let wxFocusIndices = [1, 2];
+
+    function wxWmoInfo(code, isDay = true) {
+      if (code === 0) return { icon: isDay ? '☀️' : '🌙', label: '晴朗' };
+      if (code === 1 || code === 2) return { icon: isDay ? '⛅' : '🌙', label: isDay ? '晴時多雲' : '少雲' };
+      if (code === 3) return { icon: '☁️', label: '多雲陰天' };
+      if (code === 45 || code === 48) return { icon: '🌫️', label: '有霧' };
+      if (code >= 51 && code <= 57) return { icon: isDay ? '🌦️' : '🌧️', label: '毛毛雨' };
+      if (code >= 61 && code <= 67) return { icon: '🌧️', label: '下雨' };
+      if (code >= 71 && code <= 77) return { icon: '❄️', label: '降雪' };
+      if (code >= 80 && code <= 82) return { icon: isDay ? '🌦️' : '🌧️', label: '陣雨' };
+      if (code >= 85 && code <= 86) return { icon: '🌨️', label: '陣雪' };
+      if (code >= 95) return { icon: '⛈️', label: '雷雨' };
+      return { icon: isDay ? '🌤️' : '🌙', label: '多雲' };
+    }
+
+    function wxFormatDate(isoDate, idx) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      const wd = WX_WEEKDAYS[dt.getUTCDay()];
+      const rel = idx === 0 ? '今天' : idx === 1 ? '明天' : idx === 2 ? '後天' : `第 ${idx + 1} 天`;
+      return { shortDate: `${m}/${d}`, wd, dateLabel: `${m}/${d}（${wd}）`, relLabel: rel };
+    }
+
+    function wxParseDay(daily, idx) {
+      const dMeta = wxFormatDate(daily.time[idx], idx);
+      const tMax = Math.round(daily.temperature_2m_max[idx]);
+      const tMin = Math.round(daily.temperature_2m_min[idx]);
+      const swing = tMax - tMin;
+      const rain = Math.round(daily.precipitation_probability_max[idx] ?? 0);
+      const uv = Math.round((daily.uv_index_max[idx] ?? 0) * 10) / 10;
+      const wind = Math.round(daily.wind_speed_10m_max[idx] ?? 0);
+      const sunrise = (daily.sunrise[idx] || '').slice(11, 16) || '--:--';
+      const sunset = (daily.sunset[idx] || '').slice(11, 16) || '--:--';
+      const info = wxWmoInfo(daily.weather_code[idx], true);
+      return { idx, ...dMeta, tMax, tMin, swing, rain, uv, wind, sunrise, sunset, info };
+    }
+
+    function buildOutfitAdvice(day) {
+      const tags = [];
+      let daytime = '';
+      let evening = '';
+
+      if (day.tMax >= 30) {
+        daytime = '短袖透氣排汗衣、短褲／輕薄長裙；中午強烈日曬建議戴帽子與太陽眼鏡。';
+        tags.push('🥵 偏熱防曬');
+      } else if (day.tMax >= 24) {
+        daytime = '短袖上衣搭配輕便長褲或短褲，白天體感舒適微暖。';
+        tags.push('☀️ 舒適夏日');
+      } else if (day.tMax >= 19) {
+        daytime = '短袖或薄長袖為主，走陰影處或海風吹來會微涼，建議帶件薄襯衫。';
+        tags.push('🌤️ 溫和涼爽');
+      } else {
+        daytime = '薄長袖搭輕外套或針織衫，整天體感偏涼。';
+        tags.push('🧥 偏涼有感');
+      }
+
+      if (day.tMin <= 13) {
+        evening = `早晚最低 ${day.tMin}°C 偏冷，傍晚看夕陽或回程務必帶防風連帽外套或輕羽絨。`;
+      } else if (day.tMin <= 16) {
+        evening = `入夜降到 ${day.tMin}°C 微涼，隨身帶一件薄防風外套或針織罩衫最保險。`;
+      } else {
+        evening = `夜晚約 ${day.tMin}°C 相當舒服，備一件超薄襯衫防室內冷氣即可。`;
+      }
+
+      if (day.swing >= 10) tags.push(`🌡️ 溫差 ${day.swing}°C 洋蔥式`);
+      if (day.rain >= 50) {
+        evening += ` 降雨機率 ${day.rain}%，建議攜帶折疊傘並穿防潑水好走鞋。`;
+        tags.push(`☔ 帶雨具 ${day.rain}%`);
+      } else if (day.rain >= 25) {
+        evening += ` 偶有陣雨可能（${day.rain}%），包裡放支輕量折疊傘備用。`;
+        tags.push(`🌦️ 備傘 ${day.rain}%`);
+      }
+      if (day.wind >= 30) {
+        evening += ` 陣風偏強（${day.wind} km/h），海邊防風外套比雨傘實用。`;
+        tags.push(`💨 強風 ${day.wind}km/h`);
+      }
+      if (day.uv >= 8) {
+        tags.push(`🕶️ UV ${day.uv} 高紫外線`);
+      }
+
+      return { daytime, evening, tags };
+    }
+
+    function buildGoogleAiZoneUrl(cityCfg, day, zone) {
+      const prompt = `我 ${day.dateLabel}（${day.relLabel}）在澳洲${cityCfg.name}自由行，當天預報天氣為${day.info.label}，氣溫 ${day.tMin}–${day.tMax}°C（溫差 ${day.swing}°C），降雨機率 ${day.rain}%，UV 指數 ${day.uv}，最大風速 ${day.wind} km/h，日落約 ${day.sunset}。我想去「${zone.name}」（附近有 ${zone.places}），請結合這個天氣狀況，幫我規劃實用的早中晚順路行程順序、太熱或下雨時的室內備案，以及早晚穿搭提醒（請用繁體中文條列回答）。`;
+      return `https://www.google.com/search?udm=50&q=${encodeURIComponent(prompt)}`;
+    }
+
+    async function loadWeather7Day(cityId, forceRefresh = false) {
+      const cfg = WX_CITIES[cityId];
+      if (!forceRefresh) {
+        if (wxDataCache[cityId]) return wxDataCache[cityId];
+        try {
+          const raw = localStorage.getItem(cfg.cacheKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.data && (Date.now() - parsed.ts) < WX_CACHE_TTL_MS) {
+              wxDataCache[cityId] = { data: parsed.data, ts: parsed.ts };
+              return wxDataCache[cityId];
+            }
+          }
+        } catch (_) {}
+      }
+      const tzParam = encodeURIComponent(cfg.tz);
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lng}&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max,sunrise,sunset&timezone=${tzParam}&forecast_days=7`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const entry = { data, ts: Date.now() };
+      wxDataCache[cityId] = entry;
+      try { localStorage.setItem(cfg.cacheKey, JSON.stringify(entry)); } catch (_) {}
+      return entry;
+    }
+
+    function renderWeatherPage() {
+      const compareEl = document.getElementById('wx-city-compare');
+      const cardsEl = document.getElementById('wx-two-day-cards');
+      const weekEl = document.getElementById('wx-seven-day-list');
+      const advHeading = document.getElementById('wx-advisor-heading');
+      const weekHeading = document.getElementById('wx-week-heading');
+      const updatedEl = document.getElementById('wx-updated-at');
+      if (!compareEl || !cardsEl || !weekEl) return;
+
+      // 1. Dual-City Snapshot Cards
+      compareEl.innerHTML = ['melbourne', 'sydney'].map(cid => {
+        const cfg = WX_CITIES[cid];
+        const entry = wxDataCache[cid];
+        const isSelected = wxFocusCity === cid;
+        const activeCls = isSelected ? cfg.activeClass : '';
+        if (!entry || !entry.data) {
+          return `<div class="wx-city-card ${activeCls} rounded-2xl p-5 text-sm ink-muted">載入${cfg.name}天氣中…</div>`;
+        }
+        const cur = entry.data.current || {};
+        const today = wxParseDay(entry.data.daily, 0);
+        const curInfo = wxWmoInfo(cur.weather_code, cur.is_day !== 0);
+        const curTemp = typeof cur.temperature_2m === 'number' ? Math.round(cur.temperature_2m) : '--';
+        const curFeel = typeof cur.apparent_temperature === 'number' ? Math.round(cur.apparent_temperature) : '--';
+        const curWind = typeof cur.wind_speed_10m === 'number' ? Math.round(cur.wind_speed_10m) : '--';
+
+        return `
+          <button type="button" onclick="selectWxCity('${cid}')" class="wx-city-card ${activeCls} rounded-2xl p-4 sm:p-5 text-left w-full cursor-pointer">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-base sm:text-lg font-bold ink-main">${cfg.emoji} ${cfg.name}</span>
+                  ${isSelected ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:${cfg.accent}; color:#FFFBF7;">目前檢視</span>` : `<span class="text-[11px] ink-subtle px-2 py-0.5 rounded-full surface-soft">點此切換</span>`}
+                </div>
+                <div class="text-xs ink-muted mt-0.5">${cfg.stayNote}</div>
+              </div>
+              <div class="text-right tabular-nums">
+                <div class="text-3xl sm:text-4xl font-bold ink-main leading-none flex items-center justify-end gap-1.5">
+                  <span class="text-2xl sm:text-3xl">${curInfo.icon}</span>
+                  <span>${curTemp}°</span>
+                </div>
+                <div class="text-xs ink-muted mt-1">${curInfo.label} · 體感 ${curFeel}°</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#EDE3D7] text-xs tabular-nums">
+              <div class="surface-soft rounded-xl px-2.5 py-2 text-center">
+                <div class="text-[11px] ink-subtle">今日高低溫</div>
+                <div class="font-bold ink-main mt-0.5">${today.tMin}° / ${today.tMax}°</div>
+              </div>
+              <div class="surface-soft rounded-xl px-2.5 py-2 text-center">
+                <div class="text-[11px] ink-subtle">降雨 / 風速</div>
+                <div class="font-bold ink-main mt-0.5">☔${today.rain}% · ${curWind}km/h</div>
+              </div>
+              <div class="surface-soft rounded-xl px-2.5 py-2 text-center">
+                <div class="text-[11px] ink-subtle">日出 / 日落</div>
+                <div class="font-bold ink-main mt-0.5">${today.sunrise}–${today.sunset}</div>
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+
+      const focusCfg = WX_CITIES[wxFocusCity];
+      const focusEntry = wxDataCache[wxFocusCity];
+      if (!focusEntry || !focusEntry.data) return;
+
+      if (updatedEl) {
+        const d = new Date(focusEntry.ts);
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        updatedEl.textContent = `更新於 ${hh}:${mm}`;
+      }
+
+      const daily = focusEntry.data.daily;
+      const days = daily.time.map((_, i) => wxParseDay(daily, i));
+
+      // 2. Focused Day Cards (default Tomorrow & Day-After-Tomorrow; or Day 7 single card)
+      const validIndices = wxFocusIndices.filter(i => i >= 0 && i < days.length);
+      const isDefaultTwo = validIndices.length === 2 && validIndices[0] === 1 && validIndices[1] === 2;
+      if (advHeading) {
+        advHeading.textContent = isDefaultTwo
+          ? `🧥 ${focusCfg.name} · 明後天穿搭與分區行程建議`
+          : validIndices.length === 1
+            ? `🧥 ${focusCfg.name} · ${days[validIndices[0]].dateLabel} 穿搭與分區行程建議`
+            : `🧥 ${focusCfg.name} · ${days[validIndices[0]].shortDate}–${days[validIndices[validIndices.length - 1]].shortDate} 穿搭與分區行程建議`;
+      }
+
+      cardsEl.className = validIndices.length === 1
+        ? 'grid grid-cols-1 gap-4'
+        : 'grid grid-cols-1 lg:grid-cols-2 gap-4';
+
+      cardsEl.innerHTML = validIndices.map(idx => {
+        const day = days[idx];
+        const outfit = buildOutfitAdvice(day);
+        const chipsHtml = focusCfg.zones.map(z => `
+          <a href="${buildGoogleAiZoneUrl(focusCfg, day, z)}" target="_blank" rel="noopener noreferrer"
+             class="wx-ai-chip px-2.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1">
+            <span>${z.label}</span>
+            <span class="opacity-65 text-[11px]">↗</span>
+          </a>`).join('');
+
+        return `
+          <article class="surface-card rounded-2xl p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3 pb-3 border-b border-[#EDE3D7]">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background:${focusCfg.accent}; color:#FFFBF7;">${day.relLabel}</span>
+                  <span class="text-base font-bold ink-main">${day.dateLabel}</span>
+                </div>
+                <div class="text-xs ink-muted flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
+                  <span>☔ 降雨 ${day.rain}%</span>
+                  <span>☀️ UV ${day.uv}</span>
+                  <span>💨 風速 ${day.wind} km/h</span>
+                  <span>🌇 日落 ${day.sunset}</span>
+                </div>
+              </div>
+              <div class="text-right tabular-nums shrink-0">
+                <div class="text-2xl font-bold ink-main leading-none flex items-center justify-end gap-1.5">
+                  <span>${day.info.icon}</span>
+                  <span>${day.tMin}°–${day.tMax}°</span>
+                </div>
+                <div class="text-xs ink-muted mt-1">${day.info.label} · 溫差 ${day.swing}°C</div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold ink-main mr-1">👕 早晚建議穿著</span>
+                ${outfit.tags.map(t => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full surface-soft ink-main">${t}</span>`).join('')}
+              </div>
+              <div class="surface-soft rounded-xl p-3 space-y-1.5 text-xs leading-relaxed ink-muted">
+                <div><strong class="ink-main">白天：</strong>${outfit.daytime}</div>
+                <div><strong class="ink-main">早晚／備品：</strong>${outfit.evening}</div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold ink-main">🗺️ 這天想去哪區？點一下問 Google AI 行程建議</div>
+              <div class="flex flex-wrap gap-2">${chipsHtml}</div>
+            </div>
+          </article>`;
+      }).join('');
+
+      // 3. 7-Day Forecast List with Apple-Weather-style horizontal range bars
+      if (weekHeading) weekHeading.textContent = `📅 ${focusCfg.name} · 未來 7 天預報`;
+      const weekMin = Math.min(...days.map(d => d.tMin));
+      const weekMax = Math.max(...days.map(d => d.tMax));
+      const span = Math.max(1, weekMax - weekMin);
+
+      weekEl.innerHTML = days.map(day => {
+        const leftPct = ((day.tMin - weekMin) / span) * 100;
+        const widthPct = Math.max(8, ((day.tMax - day.tMin) / span) * 100);
+        const isPicked = validIndices.includes(day.idx);
+        return `
+          <button type="button" onclick="inspectWxDay(${day.idx})"
+            class="wx-day-row ${isPicked ? 'wx-row-selected' : ''} w-full text-left px-3 py-3 rounded-xl flex items-center justify-between gap-2 sm:gap-4 cursor-pointer">
+            <div class="w-24 sm:w-28 shrink-0">
+              <div class="text-xs sm:text-sm font-bold ink-main flex items-center gap-1.5">
+                <span>${day.shortDate}</span>
+                <span class="text-[11px] font-medium ink-muted">${day.idx === 0 ? '今天' : day.idx === 1 ? '明天' : day.idx === 2 ? '後天' : day.wd}</span>
+              </div>
+              <div class="text-[11px] ink-subtle">${day.info.label}</div>
+            </div>
+            <div class="w-16 sm:w-20 shrink-0 flex items-center gap-1.5 text-xs tabular-nums">
+              <span class="text-lg leading-none">${day.info.icon}</span>
+              <span class="${day.rain >= 40 ? 'font-semibold text-[#2B5B84]' : 'ink-muted'}">${day.rain}%</span>
+            </div>
+            <div class="flex-1 flex items-center gap-2 sm:gap-3 min-w-[110px] tabular-nums">
+              <span class="text-xs font-semibold ink-muted w-7 text-right">${day.tMin}°</span>
+              <div class="wx-bar-track flex-1">
+                <div class="wx-bar-fill" style="left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%; background:${focusCfg.barGrad};"></div>
+              </div>
+              <span class="text-xs font-bold ink-main w-7">${day.tMax}°</span>
+            </div>
+            <div class="hidden sm:block text-xs ink-subtle tabular-nums w-16 text-right shrink-0">🌇 ${day.sunset}</div>
+          </button>`;
+      }).join('');
+    }
+
+    async function loadAndRenderWeatherPage(forceRefresh = false) {
+      const refreshBtn = document.getElementById('wx-refresh-btn');
+      if (refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = '更新中…';
+      }
+      try {
+        await Promise.all([
+          loadWeather7Day('melbourne', forceRefresh),
+          loadWeather7Day('sydney', forceRefresh)
+        ]);
+        renderWeatherPage();
+      } catch (err) {
+        const compareEl = document.getElementById('wx-city-compare');
+        if (compareEl) {
+          compareEl.innerHTML = `<div class="sm:col-span-2 surface-card rounded-2xl p-5 text-sm text-[#A85238]">⚠️ 天氣資料暫時無法載入，請確認網路連線後點擊「重新整理」。</div>`;
+        }
+      } finally {
+        if (refreshBtn) {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = '↻ 重新整理';
+        }
+      }
+    }
+
+    window.selectWxCity = cid => {
+      if (!WX_CITIES[cid]) return;
+      wxFocusCity = cid;
+      wxFocusIndices = [1, 2];
+      renderWeatherPage();
+    };
+
+    window.inspectWxDay = idx => {
+      wxFocusIndices = idx === 6 ? [6] : [idx, idx + 1];
+      renderWeatherPage();
+      const adv = document.getElementById('wx-advisor-heading');
+      if (adv) adv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    function openWeatherView(updateUrl = true) {
+      activeView = 'weather';
+      wxFocusCity = activeCity;
+      wxFocusIndices = [1, 2];
+      document.body.dataset.view = 'weather';
+      document.getElementById('city-dashboard-shell')?.classList.add('hidden');
+      document.getElementById('weather-page-shell')?.classList.remove('hidden');
+      document.querySelectorAll('[data-city-btn]').forEach(btn => {
+        btn.classList.toggle('city-switch-active', btn.dataset.cityBtn === 'weather');
+      });
+      document.title = '澳洲雙城 7 天天氣預報｜墨爾本 × 雪梨';
+      const hintEl = document.getElementById('city-auto-hint');
+      if (hintEl) hintEl.textContent = '🌤️ 雙城 7 天預報 · 穿衣建議 & Google AI 分區行程';
+
+      if (updateUrl) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('city', 'weather');
+          history.replaceState(null, '', url.pathname + url.search);
+        } catch (_) {}
+      }
+      loadAndRenderWeatherPage(false);
+    }
+
+    document.getElementById('wx-refresh-btn')?.addEventListener('click', () => loadAndRenderWeatherPage(true));
+
     document.querySelectorAll('[data-city-btn]').forEach(btn => {
       btn.addEventListener('click', () => switchCity(btn.dataset.cityBtn));
     });
@@ -2150,7 +2699,9 @@
     initMap();
     applyCityUI(false);
     renderAll();
-    if (loadedFromSyncLink) {
+    if (activeView === 'weather') {
+      openWeatherView(false);
+    } else if (loadedFromSyncLink) {
       switchTab('timeline');
       showSyncBanner(`✓ 已成功從同步連結載入你的${currentCfg.name} ${DAYS.length} 天行程，並自動儲存到本裝置瀏覽器！`);
     }
