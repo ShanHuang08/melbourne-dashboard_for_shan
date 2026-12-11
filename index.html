@@ -2302,11 +2302,11 @@
         tz: 'Australia/Melbourne',
         cacheKey: 'melb_wx7_v1',
         zones: [
-          { label: '🏙️ CBD 逛逛', name: 'Melbourne CBD', places: 'Flinders Street Station、Federation Square、Hosier Lane、Degraves St 巷弄咖啡、維多利亞州立圖書館、Bourke St 與 Emporium' },
-          { label: '🛍️ South Melbourne', name: 'South Melbourne', places: 'South Melbourne Market（Dim Sim、Agathé 可頌、海鮮）、Clarendon St 咖啡廳、Albert Park Lake' },
-          { label: '🏖️ 海灘放空', name: '墨爾本海灘', places: 'Brighton Bathing Boxes 彩虹小屋、Port Melbourne Beach、Middle Park Beach 海濱散步與看夕陽' },
-          { label: '🐧 St Kilda 單車', name: 'St Kilda', places: 'St Kilda Pier 黃昏看野生小企鵝、Luna Park、Acland St 甜點街、海濱單車道' },
-          { label: '🎨 Fitzroy & Collingwood', name: 'Fitzroy & Collingwood 文青區', places: 'Gertrude St、Brunswick St、Smith St 選物店、Lune Croissanterie、精品咖啡與街頭塗鴉' }
+          { label: '🏙️ CBD 逛逛', name: 'Melbourne CBD', roamPhrase: '我打算在「Melbourne CBD」一帶輕鬆漫遊。', recommendHint: '經典地標、巷弄咖啡或室內景點' },
+          { label: '🛍️ South Melbourne', name: 'South Melbourne', roamPhrase: '我打算去「South Melbourne」逛市場、喝咖啡並順遊周邊。', recommendHint: '市場必吃攤位、特色早午餐與周邊散步景點' },
+          { label: '🏖️ 海灘放空', name: '墨爾本海灘（Brighton / Port Melbourne）', roamPhrase: '我打算去「墨爾本海灘（Brighton / Port Melbourne）」吹海風散步放空。', recommendHint: '代表性海灘拍照點、海景咖啡廳與看夕陽最佳位置' },
+          { label: '🐧 St Kilda 單車', name: 'St Kilda', roamPhrase: '我打算去「St Kilda」騎單車、逛甜點街，黃昏順便看小企鵝。', recommendHint: '海濱單車路線、人氣甜點咖啡與黃昏看企鵝攻略' },
+          { label: '🎨 Fitzroy & Collingwood', name: 'Fitzroy & Collingwood', roamPhrase: '我打算在「Fitzroy & Collingwood」文青區挖寶選物、喝精品咖啡。', recommendHint: '特色選物店、冠軍烘焙咖啡、早午餐與街頭藝術巷弄' }
         ]
       },
       sydney: {
@@ -2322,11 +2322,11 @@
         tz: 'Australia/Sydney',
         cacheKey: 'syd_wx7_v1',
         zones: [
-          { label: '🎆 Pyrmont 跨年區', name: 'Pyrmont 跨年區', places: 'Pirrama Park、Giba Park、雪梨魚市場（Sydney Fish Market）、Coles Pyrmont、L1 輕軌 John Street Square' },
-          { label: '⛵ 歌劇院 & 港灣', name: '雪梨歌劇院 & Circular Quay', places: '雪梨歌劇院、Circular Quay、皇家植物園、Mrs Macquarie’s Chair、The Rocks 岩石區' },
-          { label: '🏙️ CBD & QVB', name: 'Sydney CBD & QVB', places: 'Queen Victoria Building (QVB)、George St、Hyde Park、St Mary’s Cathedral、Coles World Square' },
-          { label: '🍜 Haymarket 唐人街', name: 'Haymarket 唐人街', places: 'Market City 1909 Dining Precinct、Paddy’s Markets、Dixon St、Gumshara 拉麵' },
-          { label: '☕ Dulwich Hill 住宿圈', name: 'Dulwich Hill 內西區', places: 'Dulwich Hill 社區咖啡（Café Calibre、The General、Sideways Deli）、L1 輕軌沿線散步' }
+          { label: '🎆 Pyrmont 跨年區', name: 'Pyrmont 港灣區', roamPhrase: '我打算在「Pyrmont」港灣與魚市場一帶活動（兼顧海港漫步或跨年踩點）。', recommendHint: '海鮮美食、海濱公園視野點、咖啡廳與輕軌順遊路線' },
+          { label: '⛵ 歌劇院 & 港灣', name: '雪梨歌劇院 & Circular Quay', roamPhrase: '我打算在「雪梨歌劇院 & Circular Quay」港灣區散步看風景。', recommendHint: '港灣經典地標、植物園步道、岩石區巷弄與景觀餐廳' },
+          { label: '🏙️ CBD & QVB', name: 'Sydney CBD & QVB', roamPhrase: '我打算在「Sydney CBD & QVB」一帶逛歷史商場與市區公園。', recommendHint: '歷史建築商場、公園綠地、必逛街區與質感咖啡廳' },
+          { label: '🍜 Haymarket 唐人街', name: 'Haymarket 唐人街', roamPhrase: '我打算在「Haymarket 唐人街」一帶逛市集、找在地人氣美食。', recommendHint: '必吃人氣餐廳、傳統市集與周邊順路逛街點' },
+          { label: '☕ Dulwich Hill 住宿圈', name: 'Dulwich Hill 內西區', roamPhrase: '我打算在「Dulwich Hill」住宿周邊與內西區悠閒喝咖啡散步。', recommendHint: '社區人氣早午餐、精品咖啡廳與 L1 輕軌沿線特色小店' }
         ]
       }
     };
@@ -2419,8 +2419,53 @@
       return { daytime, evening, tags };
     }
 
+    function wxUvLevel(uv) {
+      if (uv >= 11) return '極端';
+      if (uv >= 8) return '極高';
+      if (uv >= 6) return '偏高';
+      if (uv >= 3) return '中等';
+      return '低';
+    }
+
     function buildGoogleAiZoneUrl(cityCfg, day, zone) {
-      const prompt = `我 ${day.dateLabel}（${day.relLabel}）在澳洲${cityCfg.name}自由行，當天預報天氣為${day.info.label}，氣溫 ${day.tMin}–${day.tMax}°C（溫差 ${day.swing}°C），降雨機率 ${day.rain}%，UV 指數 ${day.uv}，最大風速 ${day.wind} km/h，日落約 ${day.sunset}。我想去「${zone.name}」（附近有 ${zone.places}），請結合這個天氣狀況，幫我規劃實用的早中晚順路行程順序、太熱或下雨時的室內備案，以及早晚穿搭提醒（請用繁體中文條列回答）。`;
+      const swingText = day.swing >= 10 ? `溫差高達 ${day.swing}°C` : `溫差 ${day.swing}°C`;
+      const uvText = `UV 指數 ${day.uv}（${wxUvLevel(day.uv)}）`;
+      const isHotOrHighUv = day.tMax >= 28 || day.uv >= 8;
+      const isRainy = day.rain >= 40;
+      const isWindy = day.wind >= 30;
+
+      const outfitFactors = [`${day.tMin}°C 清晨/深夜`, `${day.tMax}°C 午後氣溫`, `UV ${day.uv}`];
+      if (isRainy) outfitFactors.push(`降雨機率 ${day.rain}%`);
+      if (isWindy) outfitFactors.push(`最大風速 ${day.wind} km/h`);
+
+      const paceHint = isRainy && isHotOrHighUv
+        ? '視降雨與日照時段彈性穿插室內與有遮蔽動線，避開正午曝曬與陣雨'
+        : isRainy
+          ? '將戶外步行排在降雨空檔，降雨機率高時優先排入室內或有遮蔽的商場與咖啡廳'
+          : isHotOrHighUv
+            ? '將戶外步行排在氣溫舒適時段，正午高溫時段優先排入冷氣室內或遮蔭處'
+            : '依氣溫與光線安排最順路的戶外漫步與室內休憩節奏';
+
+      const backupSection = isRainy && isHotOrHighUv
+        ? `雨天與高溫防曬備案：針對降雨機率 ${day.rain}%、${day.tMax}°C 與 UV ${day.uv} 時段的彈性室內替代方案。`
+        : isRainy
+          ? `雨天室內備案：針對降雨機率 ${day.rain}% 時段的彈性室內替代方案與避雨咖啡廳／商場。`
+          : isHotOrHighUv
+            ? `午後高溫與強紫外線避暑備案：針對 ${day.tMax}°C 與 UV ${day.uv} 時段的彈性室內替代方案。`
+            : `彈性室內與休息備案：若遇天氣驟變、起風或走累時的附近室內替代方案。`;
+
+      const prompt = [
+        `我 ${day.dateLabel}在澳洲${cityCfg.name}自由行，當天預報為${day.info.label}，氣溫 ${day.tMin}–${day.tMax}°C（${swingText}），降雨機率 ${day.rain}%，${uvText}，最大風速 ${day.wind} km/h，日落約 ${day.sunset}。${zone.roamPhrase}`,
+        '',
+        '請直接進入重點（不需開場白），用繁體中文條列式回答，並務必嚴格依照以下順序輸出：',
+        '',
+        `第一段優先回答：早、中、晚分段穿搭與隨身物品建議（請直接針對 ${outfitFactors.join('、')} 給出具體的洋蔥式穿法、材質或配件建議）。`,
+        '',
+        `早、中、晚順路行程推薦：由你主動推薦 ${zone.name} 的${zone.recommendHint}；${paceHint}。`,
+        '',
+        backupSection
+      ].join('\n');
+
       return `https://www.google.com/search?udm=50&q=${encodeURIComponent(prompt)}`;
     }
 
