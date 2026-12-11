@@ -1212,8 +1212,11 @@ window.MELBOURNE_DATA = {
         { time: '晚上', text: 'CBD 聖誕燈飾散步 & Federation Square 17.5m 聖誕樹' }
       ],
       recs: [
-        { id: 'ev-fedsq', note: '夜晚必看 Federation Square 17.5m 巨型聖誕樹點燈（12/25 後撤展）' },
-        { id: 'di-shandong', note: '午餐推薦：山東媽媽鯖魚水餃 或 Soi 38 泰式船麵（≤A$20）' }
+        { id: 'si-flinders', note: 'CBD 第一站地標，對面就是聖保羅座堂與聯邦廣場' },
+        { id: 'si-degraves', note: '熟悉 CBD 巷弄文化，順走 Hosier Lane 塗鴉街與皇家／布洛克拱廊' },
+        { id: 'ev-fedsq', note: '12/25 後撤展，第一晚就先打卡 17.5m 巨型聖誕樹夜間點燈' },
+        { id: 'di-shandong', note: 'CBD 巷弄人氣水餃，第一晚輕鬆解決晚餐' },
+        { id: 'si-coles-southerncross', note: 'Atlantis 飯店旁超市，入住先採買部分食材與飲水' }
       ]
     },
     {
@@ -1226,9 +1229,11 @@ window.MELBOURNE_DATA = {
         { time: '19:00', text: '《My Fair Lady》經典音樂劇（Arts Centre Melbourne，約 3 小時）' }
       ],
       recs: [
-        { id: 'si-carlton', note: '博物館出來順逛 Carlton Gardens 與 Lygon St 小義大利' },
-        { id: 'di-chirico', note: '下午茶：Baker D. Chirico 爆漿甜甜圈 + Market Lane Coffee' },
-        { id: 'si-fitzroy', note: '有空檔可散步 10 分鐘到 Fitzroy 逛塗鴉壁畫與 Lune 可頌' }
+        { id: 'di-stali', note: '南墨爾本必朝聖的傳奇精品咖啡，先熟悉住家周邊' },
+        { id: 'si-coles-portmelb', note: '入住 Airbnb 先採買飲水、水果與早餐食材' },
+        { id: 'si-southmelbbeach', note: '南墨爾本海灘騎腳踏車吹海風，熟悉海岸線生活圈' },
+        { id: 'si-docklands-walk', note: '散步吹海風、避開 CBD 擠人潮' },
+        { id: 'di-saluministi', note: 'Docklands 傳奇義式帕尼尼＆咖啡' }
       ]
     },
     {
@@ -1241,9 +1246,10 @@ window.MELBOURNE_DATA = {
         { time: '白天（彈性）', text: 'Queen Victoria Market 維多利亞女王市場（白天逛熟食與伴手禮，視狀況安排）' }
       ],
       recs: [
-        { id: 'si-yarracruise', note: '已標記於地圖！點此可直接查看 2 號泊位位置並開啟路線導航' },
-        { id: 'ev-crownshow', note: '21:00–23:00 免費看 Crown 聖誕河上水秀（噴泉＋雷射光影），離住宿超近！' },
-        { id: 'ev-moonlight', note: '晚間彈性提案：植物園 Moonlight Cinema 聖誕經典電影最後一晚！' }
+        { id: 'si-yarracruise', note: '直接標記集合點，方便查地圖導航' },
+        { id: 'si-southbank', note: '下船順著河岸散步，串連王子橋拍照超順路' },
+        { id: 'si-royalarcade', note: '逛 CBD 核心街區：皇家拱廊、布洛克拱廊、Bourke St 商場一路順逛' },
+        { id: 'ev-crownshow', note: '21:00–23:00 免費噴泉雷射秀，離住宿超近' }
       ]
     },
     {
@@ -1257,9 +1263,11 @@ window.MELBOURNE_DATA = {
         { time: '晚上', text: 'Carols by Candlelight 平安夜正式演出（Sidney Myer Music Bowl）' }
       ],
       recs: [
-        { id: 'si-shrine', note: '植物園旁免費上戰爭紀念館頂樓拍 CBD 中軸線風景' },
-        { id: 'ev-arborist', note: '下午在植物園 The Arborist Gin Pop-Up 喝杯原生植物調酒' },
-        { id: 'ev-carnival', note: '把握最後一天去 Birrarung Marr 聖誕嘉年華拍河岸夜景' }
+        { id: 'si-botanic', note: '上午看戶外劇順逛湖畔與溫室' },
+        { id: 'si-shrine', note: '從植物園步行即達，免費觀景台俯瞰 CBD 軸線' },
+        { id: 'ev-carnival', note: '今天最後一天，下午逛完順接晚上燭光音樂會' },
+        { id: 'si-statelib', note: '下午若太熱進 CBD 吹冷氣＋拍絕美八角穹頂' },
+        { id: 'si-smm', note: '12/24 平安夜 6:00 加開！回南墨爾本吃 Dim Sim、Borek 捲餅與 Padre 咖啡，順便準備聖誕節要吃的食物' }
       ]
     },
     {
@@ -1272,9 +1280,9 @@ window.MELBOURNE_DATA = {
         { time: '餐飲', text: '事先預訂好的 Christmas Day 聖誕大餐' }
       ],
       recs: [
-        { id: 'si-zoo', note: '墨爾本動物園 12/25 正常營業，搭 Tram 58 直達看無尾熊' },
-        { id: 'di-leftbank', note: '晚間 17:00 Left Bank 河畔聖誕餐（無限生蠔）或中午 Yassas / Ludlow' },
-        { id: 'di-chinatown', note: '不想吃貴價套餐？Chinatown 唐人街多數中餐館照常營業' }
+        { id: 'si-zoo', note: '聖誕節照常營業，白天最穩定的大型景點' },
+        { id: 'si-skydeck', note: '離住宿近、室內吹冷氣看墨爾本全景' },
+        { id: 'di-chinatown', note: '🎄 12/25 有開：免訂位的彈性熱食備案' }
       ]
     },
     {
@@ -1287,8 +1295,9 @@ window.MELBOURNE_DATA = {
         { time: '10:30', text: 'MCG Boxing Day Test Day 1（Australia vs New Zealand）' }
       ],
       recs: [
-        { id: 'si-dfo', note: '住 Montague St 超有優勢！先走去 DFO South Wharf 掃完貨回家放戰利品再去看球' },
-        { id: 'di-mamak', note: '晚上體力消耗大，去 Mamak 吃印度甩餅＋咖哩補能量' }
+        { id: 'si-dfo', note: '走路就到，清晨搶 Boxing Day 折扣最省力' },
+        // TBD: 保留 Boxing Day 下午彈性空檔
+        { id: 'di-mamak', note: '晚上進市區吃馬來西亞印度煎餅，順逛 CBD 商場折扣' }
       ]
     },
     {
@@ -1301,8 +1310,10 @@ window.MELBOURNE_DATA = {
         { time: '下午/晚', text: '《The Nutcracker 胡桃鉗》(Regent Theatre) 或《My Fair Lady》' }
       ],
       recs: [
-        { id: 'si-stkilda', note: '建議今天排你的 St Kilda 單車圈（Albert Park ➔ 企鵝碼頭 ➔ Point Ormond 夕陽）' },
-        { id: 'di-derby', note: '中午在 St Kilda 吃 Derby Thai + Acland St 百年蛋糕店' }
+        { id: 'si-espmarket', note: '週日限定海濱手作藝術市集，搭配 St Kilda 逛逛最對味' },
+        { id: 'ev-ripponlea', note: 'St Kilda 鄰近的百年英式莊園與花園' },
+        { id: 'si-stkilda', note: '黃昏免費看野生小企鵝歸巢＋Point Ormond 夕陽' },
+        { id: 'di-espy', note: 'St Kilda 百年海景酒吧餐廳，看企鵝前吃晚餐超有氣氛' }
       ]
     },
     {
@@ -1314,8 +1325,10 @@ window.MELBOURNE_DATA = {
         { time: '全日', text: '彈性慢遊：Port Melbourne 海灘／Princes Pier 夕陽／南區咖啡散步' }
       ],
       recs: [
-        { id: 'si-portmelb', note: '白天搭家門口 Tram 109 往西 8 分鐘到 Port Melbourne 沙灘放空' },
-        { id: 'si-princespier', note: '傍晚去 Princes Pier 百年舊木樁拍夕陽長曝光，離住宿僅 2.1 km' }
+        { id: 'si-portmelb', note: '離家最近的海灘，悠閒吹海風散步' },
+        { id: 'si-princespier', note: '百年舊木樁夕陽，人少好拍的海岸秘境' },
+        { id: 'si-brighton', note: '想走遠一點拍墨爾本最經典彩色小屋' },
+        { id: 'di-ciaocielo', note: 'Port Melbourne 百年藍石義式餐廳，海邊散步完走回住處順吃' }
       ]
     },
     {
@@ -1327,9 +1340,12 @@ window.MELBOURNE_DATA = {
         { time: '全日', text: '（原文件尚未安排 — 建議從右側 2 條跳出 CBD 路線擇一，傍晚打包行李）' }
       ],
       recs: [
-        { id: 'si-williamstown', note: '方案 A：Southbank 搭渡輪去 Williamstown 歷史海港小鎮吃炸魚薯條看天際線' },
-        { id: 'si-abbotsford', note: '方案 B：騎單車走 Main Yarra Trail ➔ Abbotsford 修道院＋Studley Park 划船' },
-        { id: 'di-alimentari', note: '順遊 Fitzroy / Collingwood 吃 Smith Street Alimentari 買最後伴手禮' }
+        { id: 'si-fitzroy', note: '把最後一天留給墨爾本最有特色的街區' },
+        { id: 'di-lune', note: '墨爾本必吃世界級可頌，順喝周邊精品咖啡' },
+        { id: 'si-comohouse', note: '喜歡歷史莊園與花園散步的優雅替代路線' },
+        { id: 'si-williamstown', note: '想看海的話可搭亞拉河渡輪去小鎮半日遊，傍晚回住宿打包準備飛雪梨' },
+        { id: 'si-carlton', note: '白天去 Melbourne Museum 看展順逛皇家展覽館與周邊' },
+        { id: 'di-chirico', note: 'Carlton 必吃爆漿甜甜圈＋Market Lane 咖啡' }
       ]
     }
   ],
