@@ -2373,7 +2373,7 @@
       return { idx, ...dMeta, tMax, tMin, swing, rain, uv, wind, sunrise, sunset, info };
     }
 
-    function buildOutfitAdvice(day) {
+    function buildOutfitAdvice(day, prevDay = null) {
       const tags = [];
       let daytime = '';
       let evening = '';
@@ -2416,7 +2416,35 @@
         tags.push(`🕶️ UV ${day.uv} 高紫外線`);
       }
 
-      return { daytime, evening, tags };
+      const highlightParts = [];
+      if (prevDay) {
+        const diff = day.tMax - prevDay.tMax;
+        if (diff <= -6) {
+          highlightParts.push(`典型冷鋒降溫（高溫比前一天驟降 ${Math.abs(diff)}°C）`);
+        } else if (diff >= 6) {
+          highlightParts.push(`氣溫明顯跳升（高溫比前一天大增 ${diff}°C）`);
+        }
+      }
+      if (day.tMax >= 33) {
+        highlightParts.push('酷熱高溫，白天盡量排室內冷氣點＋多補水防曬');
+      } else if (day.tMax >= 29) {
+        highlightParts.push('乾熱偏曬，正午避開烈日並注意補水');
+      } else if (day.rain >= 45) {
+        highlightParts.push('最有機會遇到陣雨或毛毛雨，備輕量折疊傘或防潑水薄外套');
+      } else if (day.rain >= 25) {
+        highlightParts.push('偶飄毛毛雨或局部陣雨，備輕便折疊傘以防萬一');
+      } else if (day.wind >= 30) {
+        highlightParts.push('陣風偏強，去海邊或港灣以防風外套為主');
+      } else if (day.tMin <= 14) {
+        highlightParts.push('早晚偏涼有感，傍晚或海邊散步務必加件防風外套');
+      } else if (day.swing >= 11) {
+        highlightParts.push(`日夜溫差高達 ${day.swing}°C，務必洋蔥式穿搭`);
+      } else {
+        highlightParts.push('晴朗舒適、體感宜人，適合戶外散步與跑行程');
+      }
+      const highlight = highlightParts.join('＋') + '。';
+
+      return { daytime, evening, highlight, tags };
     }
 
     const WX_TEMP_STOPS = [
@@ -2628,7 +2656,7 @@
 
       cardsEl.innerHTML = validIndices.map(idx => {
         const day = days[idx];
-        const outfit = buildOutfitAdvice(day);
+        const outfit = buildOutfitAdvice(day, idx > 0 ? days[idx - 1] : null);
         const chipsHtml = focusCfg.zones.map(z => `
           <a href="${buildGoogleAiZoneUrl(focusCfg, day, z)}" target="_blank" rel="noopener noreferrer"
              class="wx-ai-chip px-2.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1">
@@ -2666,6 +2694,7 @@
                 ${outfit.tags.map(t => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full surface-soft ink-main">${t}</span>`).join('')}
               </div>
               <div class="surface-soft rounded-xl p-3 space-y-1.5 text-xs leading-relaxed ink-muted">
+                <div class="pb-1.5 mb-1.5 border-b border-[#E7DACE]"><strong class="ink-main">💡 重點提醒：</strong><span class="ink-main">${outfit.highlight}</span></div>
                 <div><strong class="ink-main">早晚／備品：</strong>${outfit.evening}</div>
                 <div><strong class="ink-main">白天：</strong>${outfit.daytime}</div>
               </div>
