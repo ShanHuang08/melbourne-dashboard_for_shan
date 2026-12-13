@@ -205,7 +205,7 @@
         </button>
         <button type="button" data-city-btn="weather" class="city-switch-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
           <span>🌤️ 天氣預報</span>
-          <span class="text-[11px] font-medium opacity-85">雙城 7 天</span>
+          <span class="text-[11px] font-medium opacity-85">雙城 10 天</span>
         </button>
       </div>
       <!-- <div id="city-auto-hint" class="text-[11px] sm:text-xs ink-muted px-3 py-1.5 rounded-full surface-card">
@@ -471,8 +471,8 @@
       <div class="space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg sm:text-xl font-bold ink-main flex items-center gap-2">🌤️ 澳洲雙城 7 天天氣預報</h2>
-            <p class="text-xs ink-muted">點選下方任一城市卡片，切換詳細穿搭建議、Google AI 分區行程與 7 天預報（Open-Meteo 即時資料）</p>
+            <h2 class="text-lg sm:text-xl font-bold ink-main flex items-center gap-2">🌤️ 澳洲雙城 10 天天氣預報</h2>
+            <p class="text-xs ink-muted">點選下方任一城市卡片，切換詳細穿搭建議、Google AI 分區行程與 10 天預報（Open-Meteo 即時資料）</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="wx-updated-at" class="text-[11px] ink-subtle"></span>
@@ -494,10 +494,10 @@
         <div id="wx-two-day-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- 7-Day Forecast List -->
+      <!-- 10-Day Forecast List -->
       <div class="surface-card rounded-2xl p-4 sm:p-6 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#EDE3D7]">
-          <h3 id="wx-week-heading" class="text-base font-bold ink-main">📅 未來 7 天預報</h3>
+          <h3 id="wx-week-heading" class="text-base font-bold ink-main">📅 未來 10 天預報</h3>
           <span class="text-[11px] sm:text-xs ink-muted">點任一天可切換上方穿搭與 AI 行程建議（以澳洲當地日期為準）</span>
         </div>
         <div id="wx-seven-day-list" class="divide-y divide-[#F0E6DA]"></div>
@@ -2300,7 +2300,7 @@
         lat: -37.8136,
         lng: 144.9631,
         tz: 'Australia/Melbourne',
-        cacheKey: 'melb_wx7_v1',
+        cacheKey: 'melb_wx10_v1',
         zones: [
           { label: '🏙️ CBD 逛逛', name: 'Melbourne CBD', roamPhrase: '我打算在「Melbourne CBD」一帶輕鬆漫遊。', recommendHint: '經典地標、巷弄咖啡或室內景點' },
           { label: '🛍️ 南墨爾本', name: 'South Melbourne', roamPhrase: '我打算去「South Melbourne」逛市場、喝咖啡並順遊周邊。', recommendHint: '市場必吃攤位、特色早午餐與周邊散步景點' },
@@ -2320,7 +2320,7 @@
         lat: -33.8688,
         lng: 151.2093,
         tz: 'Australia/Sydney',
-        cacheKey: 'syd_wx7_v1',
+        cacheKey: 'syd_wx10_v1',
         zones: [
           { label: '🎆 Pyrmont 跨年區', name: 'Pyrmont 港灣區', roamPhrase: '我打算在「Pyrmont」港灣與魚市場一帶活動（兼顧海港漫步或跨年踩點）。', recommendHint: '海鮮美食、海濱公園視野點、咖啡廳與輕軌順遊路線' },
           { label: '⛵ 歌劇院 & 港灣', name: '雪梨歌劇院 & Circular Quay', roamPhrase: '我打算在「雪梨歌劇院 & Circular Quay」港灣區散步看風景。', recommendHint: '港灣經典地標、植物園步道、岩石區巷弄與景觀餐廳' },
@@ -2555,7 +2555,7 @@
         } catch (_) {}
       }
       const tzParam = encodeURIComponent(cfg.tz);
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lng}&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max,sunrise,sunset&timezone=${tzParam}&forecast_days=7`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${cfg.lat}&longitude=${cfg.lng}&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max,sunrise,sunset&timezone=${tzParam}&forecast_days=10`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
@@ -2707,8 +2707,8 @@
           </article>`;
       }).join('');
 
-      // 3. 7-Day Forecast List with Apple-Weather-style horizontal range bars
-      if (weekHeading) weekHeading.textContent = `📅 ${focusCfg.name} · 未來 7 天預報`;
+      // 3. 10-Day Forecast List with Apple-Weather-style horizontal range bars
+      if (weekHeading) weekHeading.textContent = `📅 ${focusCfg.name} · 未來 10 天預報`;
       const weekMin = Math.min(...days.map(d => d.tMin));
       const weekMax = Math.max(...days.map(d => d.tMax));
       const span = Math.max(1, weekMax - weekMin);
@@ -2776,7 +2776,8 @@
     };
 
     window.inspectWxDay = idx => {
-      wxFocusIndices = idx === 6 ? [6] : [idx, idx + 1];
+      const maxIdx = (wxDataCache[wxFocusCity]?.data?.daily?.time?.length || 10) - 1;
+      wxFocusIndices = idx >= maxIdx ? [maxIdx] : [idx, idx + 1];
       renderWeatherPage();
       const adv = document.getElementById('wx-advisor-heading');
       if (adv) adv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2792,9 +2793,9 @@
       document.querySelectorAll('[data-city-btn]').forEach(btn => {
         btn.classList.toggle('city-switch-active', btn.dataset.cityBtn === 'weather');
       });
-      document.title = '澳洲雙城 7 天天氣預報｜墨爾本 × 雪梨';
+      document.title = '澳洲雙城 10 天天氣預報｜墨爾本 × 雪梨';
       const hintEl = document.getElementById('city-auto-hint');
-      if (hintEl) hintEl.textContent = '🌤️ 雙城 7 天預報 · 穿衣建議 & Google AI 分區行程';
+      if (hintEl) hintEl.textContent = '🌤️ 雙城 10 天預報 · 穿衣建議 & Google AI 分區行程';
 
       if (updateUrl) {
         try {
