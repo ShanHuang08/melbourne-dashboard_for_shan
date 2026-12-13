@@ -2402,13 +2402,12 @@
       }
 
       if (day.swing >= 10) tags.push(`🌡️ 溫差 ${day.swing}°C 洋蔥式`);
-      const mmText = day.rainMm > 0 ? ` · 約 ${day.rainMm} mm` : '';
       if (day.rain >= 50) {
         evening += ` 降雨機率 ${day.rain}%，建議攜帶折疊傘並穿防潑水好走鞋。`;
-        tags.push(`☔ 帶雨具 ${day.rain}%${mmText}`);
+        tags.push(day.rainMm > 0 ? `☔ 降雨約 ${day.rainMm} mm` : `☔ 帶雨具 ${day.rain}%`);
       } else if (day.rain >= 25) {
         evening += ` 偶有陣雨可能（${day.rain}%），包裡放支輕量折疊傘備用。`;
-        tags.push(`🌦️ 備傘 ${day.rain}%${mmText}`);
+        tags.push(day.rainMm > 0 ? `☔ 降雨約 ${day.rainMm} mm` : `🌦️ 備傘 ${day.rain}%`);
       }
       if (day.wind >= 30) {
         evening += ` 陣風偏強（${day.wind} km/h），海邊防風外套比雨傘實用。`;
