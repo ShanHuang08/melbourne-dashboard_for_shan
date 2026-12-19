@@ -451,12 +451,14 @@
         </div>
 
         <div class="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 id="checklist-title" class="text-base font-bold ink-main">✅ 行前待辦檢查表</h3>
-            <span id="checklist-progress" class="text-xs font-mono px-2.5 py-1 rounded-full surface-soft ink-muted">0/8</span>
+          <div id="checklist-section" class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="checklist-title" class="text-base font-bold ink-main">✅ 行前待辦檢查表</h3>
+              <span id="checklist-progress" class="text-xs font-mono px-2.5 py-1 rounded-full surface-soft ink-muted">0/8</span>
+            </div>
+            <div id="checklist-container" class="space-y-2.5 text-sm"></div>
           </div>
-          <div id="checklist-container" class="space-y-2.5 text-sm"></div>
-          <div class="pt-4 border-t border-[#EDE3D7] space-y-2.5 text-xs">
+          <div id="transport-memo-section" class="pt-4 border-t border-[#EDE3D7] space-y-2.5 text-xs">
             <div class="font-bold text-sm ink-main">🚇 交通速查備忘</div>
             <ul id="transport-memo-list" class="space-y-1.5 ink-muted list-disc pl-4 leading-relaxed"></ul>
           </div>
@@ -546,6 +548,7 @@
         holidayFilterLabel: '🎄 12/25 聖誕節有開',
         holidayBadgeLabel: '🎄 12/25 有開',
         holidayField: 'xmasOpen',
+        showChecklist: false,
         checklistTitle: '✅ 行前待辦檢查表',
         mdTitle: '# 墨爾本 12/21–12/29 我的行程清單',
         weather: { lat: -37.8136, lng: 144.9631, tz: 'Australia/Melbourne', cacheKey: 'melb_weather_cache_v2' },
@@ -2200,6 +2203,14 @@
       document.getElementById('dine-holiday-btn').textContent = currentCfg.holidayFilterLabel;
 
       // Planner checklist title & transport memo
+      const showChecklist = currentCfg.showChecklist !== false;
+      document.getElementById('checklist-section')?.classList.toggle('hidden', !showChecklist);
+      const transportSec = document.getElementById('transport-memo-section');
+      if (transportSec) {
+        transportSec.classList.toggle('pt-4', showChecklist);
+        transportSec.classList.toggle('border-t', showChecklist);
+        transportSec.classList.toggle('border-[#EDE3D7]', showChecklist);
+      }
       document.getElementById('checklist-title').textContent = currentCfg.checklistTitle;
       document.getElementById('transport-memo-list').innerHTML = currentCfg.transportMemoHtml;
 
