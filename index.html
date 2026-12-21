@@ -1139,6 +1139,30 @@
       }
     }
 
+    function decodePolyline6(str) {
+      let index = 0, lat = 0, lng = 0;
+      const coords = [];
+      while (index < str.length) {
+        let b, shift = 0, result = 0;
+        do {
+          b = str.charCodeAt(index++) - 63;
+          result |= (b & 0x1f) << shift;
+          shift += 5;
+        } while (b >= 0x20);
+        lat += (result & 1) ? ~(result >> 1) : (result >> 1);
+        shift = 0;
+        result = 0;
+        do {
+          b = str.charCodeAt(index++) - 63;
+          result |= (b & 0x1f) << shift;
+          shift += 5;
+        } while (b >= 0x20);
+        lng += (result & 1) ? ~(result >> 1) : (result >> 1);
+        coords.push([lat / 1e6, lng / 1e6]);
+      }
+      return coords;
+    }
+
     async function fetchRoadRoute(lat, lng, place) {
       const reqId = ++roadRouteReqId;
       if (roadRouteAbort) {
@@ -1147,32 +1171,73 @@
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       roadRouteAbort = controller;
 
-      const endpoints = [
-        `https://router.project-osrm.org/route/v1/driving/${lng},${lat};${place.lng},${place.lat}?overview=full&geometries=geojson`,
-        `https://routing.openstreetmap.de/routed-car/route/v1/driving/${lng},${lat};${place.lng},${place.lat}?overview=full&geometries=geojson`
+      const applyRouteEntry = entry => {
+        roadRouteCache.set(place.id, entry);
+        if (reqId !== roadRouteReqId || !state.userLoc || state.selectedPlaceId !== place.id) return;
+        setUserLine(entry.latLngs, true, `🚶 沿路約 ${formatDist(entry.distKm)}（步行約 ${formatWalkTime(entry.distKm)}）`);
+        updateRoadDistanceUI(place, entry.distKm);
+      };
+
+      // 1) Primary: Valhalla pedestrian routing (no car one-way / U-turn limits, prefers main sidewalks over dark alleys, picks shortest)
+      try {
+        const valhallaReq = {
+          locations: [{ lon: lng, lat }, { lon: place.lng, lat: place.lat }],
+          costing: 'pedestrian',
+          costing_options: {
+            pedestrian: {
+              shortest: true,
+              alley_factor: 6,
+              walkway_factor: 1.25,
+              step_penalty: 30
+            }
+          },
+          alternates: 2,
+          units: 'kilometers'
+        };
+        const vUrl = `https://valhalla1.openstreetmap.de/route?json=${encodeURIComponent(JSON.stringify(valhallaReq))}`;
+        const vRes = await fetch(vUrl, controller ? { signal: controller.signal } : undefined);
+        if (vRes.ok) {
+          const vData = await vRes.json();
+          const trips = [vData && vData.trip, ...((vData && vData.alternates) || []).map(a => a && a.trip)]
+            .filter(t => t && t.summary && typeof t.summary.length === 'number' && Array.isArray(t.legs) && t.legs[0] && typeof t.legs[0].shape === 'string');
+          if (trips.length > 0) {
+            trips.sort((a, b) => a.summary.length - b.summary.length);
+            const best = trips[0];
+            const pts = decodePolyline6(best.legs[0].shape);
+            if (pts.length >= 2) {
+              applyRouteEntry({ lat, lng, distKm: best.summary.length, latLngs: pts, ts: Date.now() });
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+
+      // 2) Fallback: OSRM foot / bike / car with alternatives=3, picking shortest distance
+      const osrmEndpoints = [
+        `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${lng},${lat};${place.lng},${place.lat}?alternatives=3&overview=full&geometries=geojson`,
+        `https://routing.openstreetmap.de/routed-bike/route/v1/driving/${lng},${lat};${place.lng},${place.lat}?alternatives=3&overview=full&geometries=geojson`,
+        `https://router.project-osrm.org/route/v1/driving/${lng},${lat};${place.lng},${place.lat}?alternatives=3&overview=full&geometries=geojson`
       ];
 
-      for (const url of endpoints) {
+      for (const url of osrmEndpoints) {
         try {
           const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
           if (!res.ok) continue;
           const data = await res.json();
-          const route = data && Array.isArray(data.routes) && data.routes[0];
-          const coords = route && route.geometry && Array.isArray(route.geometry.coordinates) ? route.geometry.coordinates : null;
-          if (!coords || coords.length < 2 || typeof route.distance !== 'number') continue;
-
-          const entry = {
+          const routes = (data && Array.isArray(data.routes) ? data.routes : [])
+            .filter(r => r && typeof r.distance === 'number' && r.geometry && Array.isArray(r.geometry.coordinates) && r.geometry.coordinates.length >= 2);
+          if (routes.length === 0) continue;
+          routes.sort((a, b) => a.distance - b.distance);
+          const best = routes[0];
+          applyRouteEntry({
             lat,
             lng,
-            distKm: route.distance / 1000,
-            latLngs: coords.map(c => [c[1], c[0]]),
+            distKm: best.distance / 1000,
+            latLngs: best.geometry.coordinates.map(c => [c[1], c[0]]),
             ts: Date.now()
-          };
-          roadRouteCache.set(place.id, entry);
-
-          if (reqId !== roadRouteReqId || !state.userLoc || state.selectedPlaceId !== place.id) return;
-          setUserLine(entry.latLngs, true, `🛣️ 沿路約 ${formatDist(entry.distKm)}（步行約 ${formatWalkTime(entry.distKm)}）`);
-          updateRoadDistanceUI(place, entry.distKm);
+          });
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
@@ -1220,15 +1285,15 @@
         userAccuracyCircle.setLatLng([lat, lng]).setRadius(clampedAcc);
       }
 
-      // Draw road-following route when user is within 50km of Melbourne CBD
+      // Draw road-following route when user is within 50km of city CBD
       const distToCBD = calcDistKm(lat, lng, CBD_CENTER[0], CBD_CENTER[1]);
       if (selectedPlace && distToCBD <= 50) {
         const cached = getFreshRoadRoute(selectedPlace.id);
         if (cached) {
-          setUserLine(cached.latLngs, true, `🛣️ 沿路約 ${formatDist(cached.distKm)}（步行約 ${formatWalkTime(cached.distKm)}）`);
+          setUserLine(cached.latLngs, true, `🚶 沿路約 ${formatDist(cached.distKm)}（步行約 ${formatWalkTime(cached.distKm)}）`);
         } else {
           const dKm = calcDistKm(lat, lng, selectedPlace.lat, selectedPlace.lng);
-          setUserLine([[lat, lng], [selectedPlace.lat, selectedPlace.lng]], false, `計算大馬路路線中...（直線約 ${formatDist(dKm)}）`);
+          setUserLine([[lat, lng], [selectedPlace.lat, selectedPlace.lng]], false, `計算最近步行路線中...（直線約 ${formatDist(dKm)}）`);
           fetchRoadRoute(lat, lng, selectedPlace);
         }
       } else if (userLine) {
@@ -1252,8 +1317,8 @@
       }
       const dest = encodeURIComponent(q);
       return state.userLoc
-        ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${dest}`
-        : `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
+        ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${dest}&travelmode=walking`
+        : `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=walking`;
     }
 
     function getOrderTipUrl(p) {
