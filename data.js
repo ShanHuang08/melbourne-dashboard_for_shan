@@ -61,6 +61,7 @@ window.MELBOURNE_DATA = {
     'si-acdc': 'AC/DC Lane, Melbourne VIC 3000',
     'si-princesbridge': 'Princes Bridge, Melbourne VIC 3000',
     'si-southbank': 'Southbank Promenade, Southbank VIC 3006',
+    'si-crown': 'Crown Melbourne, 8 Whiteman St, Southbank VIC 3006',
     'si-botanic': 'Royal Botanic Gardens Victoria, Melbourne Gardens, VIC 3004',
     'si-exhibition': 'Royal Exhibition Building, 9 Nicholson St, Carlton VIC 3053',
     'si-fitzroygardens': 'Fitzroy Gardens, Wellington Parade, East Melbourne VIC 3002',
@@ -83,7 +84,7 @@ window.MELBOURNE_DATA = {
     'di-borek': 'South Melbourne Market, 322 Coventry St, South Melbourne VIC 3205',
     'di-proper': 'Proper & Son, 322 Coventry St, South Melbourne VIC 3205',
     'di-shandong': 'ShanDong MaMa, 200 Bourke St, Melbourne VIC 3000',
-    'di-soi38': 'Soi 38, 38 McKillop St, Melbourne VIC 3000',
+    'di-taiwanvillage': 'Taiwan Village West Melbourne, 362 Spencer St, West Melbourne VIC 3003',
     'di-mamak': 'Mamak Melbourne, 366 Lonsdale St, Melbourne VIC 3000',
     'di-nicos': "Nico's Sandwich Deli, 168 Kerr St, Fitzroy VIC 3065",
     'di-alimentari': 'Alimentari, 251 Brunswick St, Fitzroy VIC 3065',
@@ -686,6 +687,15 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/23'
     },
     {
+      id: 'si-crown', cat: 'sight', name: 'Crown Melbourne（皇冠娛樂綜合體）',
+      zone: 'South Melbourne & Southbank', distCBD: 1.0, distStay: 1.7, lat: -37.8235301, lng: 144.9580953,
+      dates: '24 小時開放（商場與餐廳依各店營業時間）', price: '免費入場逛逛',
+      transport: '8 Whiteman St, Southbank VIC 3006（Tram 109 / 96 / 12 直達，離南墨爾本住宿超近）',
+      desc: '南半球規模最大的河畔娛樂綜合體！集結挑高大廳、精品購物街、各國餐廳美食街、電影院與亞拉河畔散步道，換宿日或傍晚看音樂劇前後順逛吹冷氣都很方便。',
+      tags: ['Southbank地標', '室內吹冷氣', '離住宿超近'],
+      suggestedDay: '12/22'
+    },
+    {
       id: 'si-botanic', cat: 'sight', name: 'Royal Botanic Gardens 墨爾本皇家植物園',
       zone: 'Botanic & Parkville', distCBD: 1.7, distStay: 3.4, lat: -37.8304, lng: 144.9796,
       dates: '每日 07:30 至日落', price: '免費入場',
@@ -814,12 +824,12 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/21'
     },
     {
-      id: 'di-soi38', cat: 'dining', name: 'Soi 38（停車場裡的曼谷船麵）',
-      zone: 'CBD', distCBD: 0.6, distStay: 2.4, lat: -37.8154, lng: 144.9614,
-      dates: '每日午餐／晚餐', price: 'A$14–22', budget: 'budget', xmasOpen: false,
-      transport: 'McKillop St 巷弄',
-      desc: '從停車場起家的超道地泰式船麵與街頭小炒，湯頭濃郁道地，午餐時段大排長龍但翻桌快。',
-      tags: ['≤A$20', '泰式船麵', 'CBD必吃'],
+      id: 'di-taiwanvillage', cat: 'dining', name: 'Taiwan Village West Melbourne（老街台式料理／雞排飯）',
+      zone: 'CBD', distCBD: 1.6, distStay: 2.1, lat: -37.8119094, lng: 144.9511214,
+      dates: '每日 11:00–21:30', price: 'A$18–25', budget: 'budget', xmasOpen: false,
+      transport: '362 Spencer St, West Melbourne VIC 3003（Atlantis 飯店往北步行 3 分鐘）',
+      desc: '墨爾本超人氣台灣味餐廳「老街」！必點招牌刷醬雞排便當、古早味雞排、滷肉飯、鹽酥雞與大腸蚵仔麵線，內用還附古早味紅茶，就在 Atlantis 飯店同條街往北走約 200 公尺。',
+      tags: ['≤A$20', '台灣料理', '近Atlantis'],
       suggestedDay: '12/21'
     },
     {
@@ -1229,6 +1239,7 @@ window.MELBOURNE_DATA = {
         { time: '19:00', text: '《My Fair Lady》經典音樂劇（Arts Centre Melbourne，約 3 小時）' }
       ],
       recs: [
+        { id: 'si-crown', note: '8 Whiteman St, Southbank｜離新住宿與晚上 Arts Centre 音樂劇都很順路，換宿空檔或晚餐前後逛逛吹冷氣剛剛好' },
         { id: 'di-stali', note: '南墨爾本必朝聖的傳奇精品咖啡，先熟悉住家周邊' },
         { id: 'si-coles-portmelb', note: '入住 Airbnb 先採買飲水、水果與早餐食材' },
         { id: 'si-southmelbbeach', note: '南墨爾本海灘騎腳踏車吹海風，熟悉海岸線生活圈' },
