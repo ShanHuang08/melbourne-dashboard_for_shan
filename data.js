@@ -127,9 +127,9 @@ window.MELBOURNE_DATA = {
       id: 'stay-atlantis',
       name: 'Atlantis Hotel Melbourne（墨爾本亞特蘭蒂斯酒店）',
       dates: '12/21 – 12/22（1 晚）',
-      lat: -37.8145,
-      lng: 144.9536,
-      desc: '近 Southern Cross Station（SkyBus 終點站），第一晚抵達最省力。'
+      lat: -37.8136041,
+      lng: 144.9518625,
+      desc: '300 Spencer St, Melbourne VIC 3000｜近 Southern Cross Station（SkyBus 終點站），第一晚抵達最省力。'
     },
     {
       id: 'stay-airbnb',

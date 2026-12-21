@@ -212,6 +212,13 @@
       if (km < 100) return `${km.toFixed(1)} km`;
       return `${Math.round(km).toLocaleString()} km`;
     }
+    function formatWalkTime(km) {
+      const mins = Math.max(1, Math.round((km * 1000) / 75));
+      if (mins < 60) return `${mins} 分鐘`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m ? `${h} 小時 ${m} 分` : `${h} 小時`;
+    }
 
     // Initialize Leaflet + OpenStreetMap
     const map = L.map('full-map', { zoomControl: false }).setView(CBD_CENTER, cityCfg.zoom);
@@ -291,6 +298,99 @@
     const markerById = {};
     let userMarker = null, userAccuracyCircle = null, userLine = null, geoWatchId = null, geoHasFlown = false;
 
+    const roadRouteCache = new Map();
+    let roadRouteReqId = 0;
+    let roadRouteAbort = null;
+
+    function getFreshRoadRoute(placeId) {
+      if (!state.userLoc) return null;
+      const cached = roadRouteCache.get(placeId);
+      if (!cached) return null;
+      const movedKm = calcDistKm(state.userLoc.lat, state.userLoc.lng, cached.lat, cached.lng);
+      if (movedKm > 0.04 || (Date.now() - cached.ts) > 10 * 60 * 1000) return null;
+      return cached;
+    }
+
+    function setUserLine(pts, isRoad, tooltipText) {
+      const style = isRoad
+        ? { color: '#7C3AED', weight: 4, dashArray: null, opacity: 0.85 }
+        : { color: '#7C3AED', weight: 2.5, dashArray: '6 6', opacity: 0.65 };
+      if (!userLine) {
+        userLine = L.polyline(pts, style).addTo(map);
+      } else {
+        userLine.setLatLngs(pts);
+        userLine.setStyle(style);
+      }
+      if (userLine.getTooltip()) {
+        userLine.setTooltipContent(tooltipText);
+      } else {
+        userLine.bindTooltip(tooltipText, { sticky: true });
+      }
+    }
+
+    function updateRoadDistanceUI(place, distKm) {
+      const walkStr = formatWalkTime(distKm);
+      const popupEl = document.querySelector(`.popup-dist-me[data-place-id="${place.id}"]`);
+      if (popupEl) {
+        popupEl.textContent = `🛣️ 沿路 ${formatDist(distKm)} · 步行約 ${walkStr}`;
+      }
+      const listSpan = document.querySelector(`[data-list-dist="${place.id}"]`);
+      if (listSpan) {
+        listSpan.textContent = formatDist(distKm);
+        listSpan.title = `沿大馬路 ${formatDist(distKm)}（步行約 ${walkStr}）`;
+      }
+      const m = markerById[place.id];
+      if (m && m.getTooltip()) {
+        m.setTooltipContent(`${place.name} (沿路 ${formatDist(distKm)})`);
+      }
+    }
+
+    async function fetchRoadRoute(lat, lng, place) {
+      const reqId = ++roadRouteReqId;
+      if (roadRouteAbort) {
+        try { roadRouteAbort.abort(); } catch (_) {}
+      }
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      roadRouteAbort = controller;
+
+      const endpoints = [
+        `https://router.project-osrm.org/route/v1/driving/${lng},${lat};${place.lng},${place.lat}?overview=full&geometries=geojson`,
+        `https://routing.openstreetmap.de/routed-car/route/v1/driving/${lng},${lat};${place.lng},${place.lat}?overview=full&geometries=geojson`
+      ];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const route = data && Array.isArray(data.routes) && data.routes[0];
+          const coords = route && route.geometry && Array.isArray(route.geometry.coordinates) ? route.geometry.coordinates : null;
+          if (!coords || coords.length < 2 || typeof route.distance !== 'number') continue;
+
+          const entry = {
+            lat,
+            lng,
+            distKm: route.distance / 1000,
+            latLngs: coords.map(c => [c[1], c[0]]),
+            ts: Date.now()
+          };
+          roadRouteCache.set(place.id, entry);
+
+          if (reqId !== roadRouteReqId || !state.userLoc || state.activePlaceId !== place.id) return;
+          setUserLine(entry.latLngs, true, `🛣️ 沿路約 ${formatDist(entry.distKm)}（步行約 ${formatWalkTime(entry.distKm)}）`);
+          updateRoadDistanceUI(place, entry.distKm);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      if (reqId === roadRouteReqId && state.userLoc && state.activePlaceId === place.id) {
+        const dKm = calcDistKm(lat, lng, place.lat, place.lng);
+        setUserLine([[lat, lng], [place.lat, place.lng]], false, `直線距目標約 ${formatDist(dKm)}`);
+      }
+    }
+
     function updateUserLayer() {
       if (!state.userLoc) {
         if (userMarker) { map.removeLayer(userMarker); userMarker = null; }
@@ -324,14 +424,14 @@
       const target = state.activePlaceId ? PLACES.find(x => x.id === state.activePlaceId) : null;
       const distToCBD = calcDistKm(lat, lng, CBD_CENTER[0], CBD_CENTER[1]);
       if (target && distToCBD <= 50) {
-        const pts = [[lat, lng], [target.lat, target.lng]];
-        const dKm = calcDistKm(lat, lng, target.lat, target.lng);
-        if (!userLine) {
-          userLine = L.polyline(pts, { color: '#7C3AED', weight: 2.5, dashArray: '6 6', opacity: 0.78 }).addTo(map);
+        const cached = getFreshRoadRoute(target.id);
+        if (cached) {
+          setUserLine(cached.latLngs, true, `🛣️ 沿路約 ${formatDist(cached.distKm)}（步行約 ${formatWalkTime(cached.distKm)}）`);
         } else {
-          userLine.setLatLngs(pts);
+          const dKm = calcDistKm(lat, lng, target.lat, target.lng);
+          setUserLine([[lat, lng], [target.lat, target.lng]], false, `計算大馬路路線中...（直線約 ${formatDist(dKm)}）`);
+          fetchRoadRoute(lat, lng, target);
         }
-        userLine.bindTooltip(`距目標約 ${formatDist(dKm)}`, { sticky: true });
       } else if (userLine) {
         map.removeLayer(userLine);
         userLine = null;
@@ -358,6 +458,10 @@
     function buildPopup(p) {
       const osmUrl = `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=16/${p.lat}/${p.lng}`;
       const distMe = state.userLoc ? calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng) : null;
+      const roadCached = state.userLoc ? getFreshRoadRoute(p.id) : null;
+      const distMeText = roadCached
+        ? `🛣️ 沿路 ${formatDist(roadCached.distKm)} · 步行約 ${formatWalkTime(roadCached.distKm)}`
+        : (distMe !== null ? `📍 直線距我 ${formatDist(distMe)}` : '');
       const explicit = p.gmapQuery || (cityCfg.data.GMAP_QUERIES && cityCfg.data.GMAP_QUERIES[p.id]);
       let q = explicit;
       if (!q) {
@@ -387,7 +491,7 @@
             <span style="font-size:11px;font-weight:700;color:${catColor(p.cat)};">${catLabel(p.cat)}</span>
             <span style="font-size:11px;color:#78675B;">距CBD ${p.distCBD}km · 住宿 ${p.distStay}km</span>
           </div>
-          ${distMe !== null ? `<div style="display:inline-block;font-size:11px;font-weight:700;color:#1D4ED8;background:#EFF6FF;border:1px solid #BFDBFE;padding:1px 8px;border-radius:999px;margin-bottom:4px;">📍 距我目前位置 ${formatDist(distMe)}</div>` : ''}
+          ${distMe !== null ? `<div class="popup-dist-me" data-place-id="${p.id}" style="display:inline-block;font-size:11px;font-weight:700;color:#1D4ED8;background:#EFF6FF;border:1px solid #BFDBFE;padding:1px 8px;border-radius:999px;margin-bottom:4px;">${distMeText}</div>` : ''}
           <div style="font-size:14px;font-weight:700;color:#3D322B;margin-bottom:4px;">${p.name}</div>
           <div style="font-size:12px;color:#6B5A4E;margin-bottom:6px;">${p.desc}</div>
           <div style="font-size:11px;background:#F4ECE1;padding:6px 8px;border-radius:8px;margin-bottom:8px;">
@@ -434,8 +538,9 @@
           iconSize: [15, 15],
           iconAnchor: [7.5, 7.5]
         });
+        const roadCached = state.userLoc ? getFreshRoadRoute(p.id) : null;
         const distTag = state.userLoc
-          ? `距我 ${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}`
+          ? (roadCached ? `沿路 ${formatDist(roadCached.distKm)}` : `直線 ${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}`)
           : `距住宿 ${p.distStay}km`;
         const m = L.marker([p.lat, p.lng], { icon })
           .addTo(markersLayer)
@@ -444,6 +549,10 @@
           .on('click', () => {
             state.activePlaceId = p.id;
             updateUserLayer();
+          })
+          .on('popupopen', () => {
+            const fresh = getFreshRoadRoute(p.id);
+            if (fresh) updateRoadDistanceUI(p, fresh.distKm);
           });
         markerById[p.id] = m;
       });
@@ -451,8 +560,12 @@
       updateUserLayer();
 
       document.getElementById('place-list').innerHTML = filtered.map(p => {
+        const roadCached = state.userLoc ? getFreshRoadRoute(p.id) : null;
+        const listDistKm = state.userLoc
+          ? (roadCached ? roadCached.distKm : calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))
+          : null;
         const distSpan = state.userLoc
-          ? `<span class="font-mono font-semibold shrink-0" style="color:#2563EB;">${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}</span>`
+          ? `<span data-list-dist="${p.id}" title="${roadCached ? `沿大馬路 ${formatDist(roadCached.distKm)}（步行約 ${formatWalkTime(roadCached.distKm)}）` : '直線距離（點選後計算大馬路路線）'}" class="font-mono font-semibold shrink-0" style="color:#2563EB;">${formatDist(listDistKm)}</span>`
           : `<span class="font-mono text-[#78675B] shrink-0">${p.distStay}km</span>`;
         return `
           <button onclick="focusPlace('${p.id}')" class="w-full text-left px-3 py-2 rounded-xl bg-[#FFFBF5] hover:bg-[#F4ECE1] border border-[#EDE3D7] text-xs transition flex items-center justify-between gap-2">
@@ -496,6 +609,12 @@
 
     function stopGeo() {
       if (geoWatchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(geoWatchId);
+      if (roadRouteAbort) {
+        try { roadRouteAbort.abort(); } catch (_) {}
+        roadRouteAbort = null;
+      }
+      roadRouteReqId++;
+      roadRouteCache.clear();
       geoWatchId = null;
       geoHasFlown = false;
       state.userLoc = null;
