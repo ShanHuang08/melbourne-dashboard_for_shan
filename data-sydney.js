@@ -42,6 +42,7 @@ window.SYDNEY_DATA = {
       desc: '雪梨機場旁飯店，步行 9 分鐘到國內航廈 T2/T3，距國際航廈 T1 約 10 分鐘車程，1/3 13:25 搭 Scoot 飛新加坡超從容。'
     }
   ],
+  TRANSIT_STOPS: [],
   PLACES: [
     // --- NYE EVENTS ---
     {
