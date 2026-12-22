@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
-  <script src="./data.js"></script>
-  <script src="./data-sydney.js"></script>
+  <script src="./data.js?v=20261222c"></script>
+  <script src="./data-sydney.js?v=20261222c"></script>
   <style>
     :root {
       --accent: #C86D51;
@@ -897,7 +897,8 @@
         const fallback = encodeURIComponent(webUrl);
         return {
           isAndroid: true,
-          href: `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10000000;package=${pkg};S.browser_fallback_url=${fallback};end`,
+          // Chrome 會替 intent:// 自動加上 BROWSABLE 類別，App 啟動器 (MAIN/LAUNCHER) 不接受 → 改由 Play 商店的 market://launch 代為開啟已安裝的 App
+          href: `intent://launch?id=${pkg}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${fallback};end`,
           targetAttr: '',
           label: '📱 開啟 PT+ (PTV) App'
         };
@@ -912,7 +913,9 @@
 
     function buildTransitPopupHtml(t) {
       const link = getTransitLinkProps(t);
-      const walkUrl = `https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lng}&travelmode=walking`;
+      // 用站名搜尋讓 Google 對到公車站 POI；只給座標會被吸附到站牌後方的 Raglan St
+      const walkDest = encodeURIComponent(t.gmapQuery || `${t.lat},${t.lng}`);
+      const walkUrl = `https://www.google.com/maps/dir/?api=1&destination=${walkDest}&travelmode=walking`;
       return `
         <div style="min-width:235px;max-width:280px;line-height:1.5;">
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
@@ -922,7 +925,7 @@
           <div style="font-size:13.5px;font-weight:700;color:#3D322B;margin:2px 0;">${t.name}</div>
           <div style="font-size:11.5px;color:#78675B;margin-bottom:4px;">📍 ${t.address}</div>
           ${t.freq ? `<div style="font-size:11.5px;color:#9A3412;font-weight:600;margin-bottom:4px;">🕒 ${t.freq}</div>` : ''}
-          <div style="font-size:12px;color:#4A3E36;margin-bottom:8px;">${t.desc}</div>
+          ${t.desc ? `<div style="font-size:12px;color:#4A3E36;margin-bottom:8px;">${t.desc}</div>` : '<div style="margin-bottom:6px;"></div>'}
           <a href="${link.href}" ${link.targetAttr} style="display:block;text-align:center;background:#EA580C;color:#FFFBF5 !important;font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;text-decoration:none;margin-bottom:6px;">
             ${link.label}
           </a>
