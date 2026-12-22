@@ -147,14 +147,14 @@ window.MELBOURNE_DATA = {
       route: '235',
       name: 'Port Melbourne Cricket Ground/Williamstown Rd',
       address: 'Cricket Club, 525 Williamstown Rd, Port Melbourne VIC 3207',
-      lat: -37.8299865,
-      lng: 144.9418640,
+      lat: -37.83166,
+      lng: 144.94271,
       stopId: '21738',
       webUrl: 'https://transport.vic.gov.au/journey',
       liveStopUrl: 'https://transport.vic.gov.au/stop/21738/port-melbourne-cricket-groundwilliamstown-rd/2/bus',
       androidPackage: 'au.gov.vic.ptv',
       freq: '約每 8–10 分鐘一班（清晨～午夜）',
-      desc: 'Montague St Airbnb 步行約 2 分鐘！搭 235 公車約 8–10 分鐘直達 Southern Cross Station（南十字星車站／SkyBus 機場巴士站），或往西至 Fishermans Bend。'
+      desc: 'Montague St Airbnb 步行約 4 分鐘！搭 235 公車約 8–10 分鐘直達 Southern Cross Station（南十字星車站／SkyBus 機場巴士站），或往西至 Fishermans Bend。'
     }
   ],
   PLACES: [
