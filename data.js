@@ -70,7 +70,7 @@ window.MELBOURNE_DATA = {
     'si-district-docklands': 'The District Docklands, 440 Docklands Dr, Docklands VIC 3008',
     'si-marvel': 'Marvel Stadium, 740 Bourke St, Docklands VIC 3008',
     // Dining, Coffee, Supermarkets & Fast Food
-    'si-coles-portmelb': 'Coles Port Melbourne, 203 Bay St, Port Melbourne VIC 3207',
+    'si-coles-normanby': 'Coles Local South Melbourne - Normanby Road, 253-273 Normanby Rd, South Melbourne VIC 3205',
     'si-coles-southerncross': 'Coles Spencer St, 201 Spencer St, Docklands VIC 3008',
     'si-coles-cbd': 'Coles Central Melbourne Central, 211 La Trobe St, Melbourne VIC 3000',
     'di-stali': 'ST. ALi Coffee Roasters, 12-18 Yarra Pl, South Melbourne VIC 3205',
@@ -243,11 +243,11 @@ window.MELBOURNE_DATA = {
       suggestedDay: '12/26'
     },
     {
-      id: 'si-coles-portmelb', cat: 'dining', name: 'Coles Port Melbourne（離住宿最近大型超市！）',
-      zone: 'Port & Williamstown', distCBD: 3.2, distStay: 1.1, lat: -37.8388, lng: 144.9418,
-      dates: '每日 06:00–22:00（12/25 聖誕節休）', price: '超市採買', budget: 'budget', xmasOpen: false,
-      transport: 'Cnr Bay St & Liardet St (203 Bay St), Port Melbourne（Airbnb 步行約 12 分鐘）',
-      desc: '離你 Port Melbourne 住宿最近的大型 Coles 超市！買早餐牛奶、水果、礦泉水、Tim Tam 餅乾、袋鼠餅乾與澳洲伴手禮最方便。',
+      id: 'si-coles-normanby', cat: 'dining', name: 'Coles Local South Melbourne - Normanby Road',
+      zone: 'South Melbourne & Southbank', distCBD: 2.4, distStay: 0.5, lat: -37.83032, lng: 144.94651,
+      dates: '每日 07:00–22:00（12/25 聖誕節休）', price: '超市採買', budget: 'budget', xmasOpen: false,
+      transport: '253-273 Normanby Rd, South Melbourne VIC 3205（Airbnb 步行約 6–7 分鐘）',
+      desc: '離你 Montague St 住宿最近的 Coles Local 超市！買早餐牛奶、水果、礦泉水、Tim Tam 餅乾與澳洲伴手禮最方便。',
       tags: ['Coles超市', '離住宿超近', '伴手禮採買'],
       suggestedDay: '12/22'
     },
@@ -1257,7 +1257,7 @@ window.MELBOURNE_DATA = {
       recs: [
         { id: 'si-crown', note: '8 Whiteman St, Southbank｜離新住宿與晚上 Arts Centre 音樂劇都很順路，換宿空檔或晚餐前後逛逛吹冷氣剛剛好' },
         { id: 'di-stali', note: '南墨爾本必朝聖的傳奇精品咖啡，先熟悉住家周邊' },
-        { id: 'si-coles-portmelb', note: '入住 Airbnb 先採買飲水、水果與早餐食材' },
+        { id: 'si-coles-normanby', note: '入住 Airbnb 先採買飲水、水果與早餐食材（步行約 6–7 分鐘）' },
         { id: 'si-southmelbbeach', note: '南墨爾本海灘騎腳踏車吹海風，熟悉海岸線生活圈' },
         { id: 'si-docklands-walk', note: '散步吹海風、避開 CBD 擠人潮' },
         { id: 'di-saluministi', note: 'Docklands 傳奇義式帕尼尼＆咖啡' }
@@ -1386,7 +1386,7 @@ window.MELBOURNE_DATA = {
     { id: 'chk-boxing', text: '準備 Boxing Day 血拼穿搭（好套試衣物、大購物袋、水壺）', urgent: false },
     { id: 'chk-syd', text: '12/29 晚上確認 12/30 JetStar JQ520 飛雪梨托運與 SkyBus 回機場時間', urgent: false }
   ],
-  DEFAULT_PLAN_VERSION: '2026-12-23-v1',
+  DEFAULT_PLAN_VERSION: '2026-12-23-v2',
   DEFAULT_PLAN: {
     '12/21': [
       { type: 'place', id: 'si-parliament', time: '晚上' },
@@ -1413,7 +1413,7 @@ window.MELBOURNE_DATA = {
       { type: 'place', id: 'ev-crownshow', time: '晚上' }
     ],
     '12/24': [
-      { type: 'place', id: 'si-coles-portmelb', time: '' },
+      { type: 'place', id: 'si-coles-normanby', time: '' },
       { type: 'place', id: 'si-smm', time: '' },
       { type: 'place', id: 'di-stali', time: '' }
     ]
