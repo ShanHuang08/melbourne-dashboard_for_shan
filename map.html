@@ -581,7 +581,6 @@
       }
       saved = full.saved;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(full));
-      render();
     }
     window.saveToDay = saveToDay;
 
@@ -592,6 +591,7 @@
       const distMeText = roadCached
         ? `🛣️ 沿路 ${formatDist(roadCached.distKm)} · 步行約 ${formatWalkTime(roadCached.distKm)}`
         : (distMe !== null ? `📍 直線距我 ${formatDist(distMe)}` : '');
+      const isSavedToSuggested = Array.isArray(saved[p.suggestedDay]) && saved[p.suggestedDay].includes(p.id);
       const explicit = p.gmapQuery || (cityCfg.data.GMAP_QUERIES && cityCfg.data.GMAP_QUERIES[p.id]);
       let q = explicit;
       if (!q) {
@@ -630,7 +630,7 @@
             <div><strong>交通：</strong>${p.transport}</div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <button onclick="saveToDay('${p.id}','${p.suggestedDay}');this.textContent='✓ 已加入 ${p.suggestedDay}';" style="background:#C86D51;color:#FFFBF7;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;">＋ 加入 ${p.suggestedDay}</button>
+            <button onclick="saveToDay('${p.id}','${p.suggestedDay}');this.textContent='✓ 已加入 ${p.suggestedDay}';" style="background:#C86D51;color:#FFFBF7;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;">${isSavedToSuggested ? `✓ 已加入 ${p.suggestedDay}` : `＋ 加入 ${p.suggestedDay}`}</button>
             <div style="display:flex;gap:8px;font-size:11px;flex-wrap:wrap;">
               ${orderTipUrl ? `<a href="${orderTipUrl}" target="_blank" style="color:#9E671C;font-weight:600;text-decoration:underline;">🗣️ 點餐英文 ↗</a>` : ''}
               <a href="${gmapUrl}" target="_blank" style="color:#2563EB;font-weight:600;text-decoration:underline;">${state.userLoc ? '路線導航 ↗' : 'Google導航 ↗'}</a>
@@ -640,13 +640,9 @@
       `;
     }
 
-    function render() {
-      document.getElementById('r-val').textContent = `${state.radius} km`;
-      radiusCircle.setRadius(state.radius * 1000);
-      markersLayer.clearLayers();
-
+    function getFilteredPlaces() {
       const q = state.query.trim().toLowerCase();
-      const filtered = PLACES.filter(p => {
+      return PLACES.filter(p => {
         if (state.cat !== 'all' && p.cat !== state.cat) return false;
         if (p.distCBD > state.radius) return false;
         if (q && !(p.name.toLowerCase().includes(q) || p.zone.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))) return false;
@@ -658,37 +654,10 @@
         }
         return a.distStay - b.distStay;
       });
+    }
 
+    function renderPlaceList(filtered = getFilteredPlaces()) {
       document.getElementById('count-badge').textContent = filtered.length;
-
-      filtered.forEach(p => {
-        const icon = L.divIcon({
-          className: '',
-          html: `<div class="custom-dot" style="width:15px;height:15px;background:${catColor(p.cat)};"></div>`,
-          iconSize: [15, 15],
-          iconAnchor: [7.5, 7.5]
-        });
-        const roadCached = state.userLoc ? getFreshRoadRoute(p.id) : null;
-        const distTag = state.userLoc
-          ? (roadCached ? `沿路 ${formatDist(roadCached.distKm)}` : `直線 ${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}`)
-          : `距住宿 ${p.distStay}km`;
-        const m = L.marker([p.lat, p.lng], { icon })
-          .addTo(markersLayer)
-          .bindTooltip(`${p.name} (${distTag})`, { direction: 'top', offset: [0, -8] })
-          .bindPopup(buildPopup(p))
-          .on('click', () => {
-            state.activePlaceId = p.id;
-            updateUserLayer();
-          })
-          .on('popupopen', () => {
-            const fresh = getFreshRoadRoute(p.id);
-            if (fresh) updateRoadDistanceUI(p, fresh.distKm);
-          });
-        markerById[p.id] = m;
-      });
-
-      updateUserLayer();
-
       document.getElementById('place-list').innerHTML = filtered.map(p => {
         const roadCached = state.userLoc ? getFreshRoadRoute(p.id) : null;
         const listDistKm = state.userLoc
@@ -712,6 +681,76 @@
       }).join('');
     }
 
+    function refreshMarkerDistances() {
+      PLACES.forEach(p => {
+        const m = markerById[p.id];
+        if (!m || !m.getTooltip()) return;
+        const roadCached = state.userLoc ? getFreshRoadRoute(p.id) : null;
+        const distTag = state.userLoc
+          ? (roadCached ? `沿路 ${formatDist(roadCached.distKm)}` : `直線 ${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}`)
+          : `距住宿 ${p.distStay}km`;
+        m.setTooltipContent(`${p.name} (${distTag})`);
+      });
+      if (state.userLoc) {
+        document.querySelectorAll('.popup-dist-me[data-place-id]').forEach(el => {
+          const p = PLACES.find(x => x.id === el.dataset.placeId);
+          if (!p) return;
+          const roadCached = getFreshRoadRoute(p.id);
+          el.textContent = roadCached
+            ? `🛣️ 沿路 ${formatDist(roadCached.distKm)} · 步行約 ${formatWalkTime(roadCached.distKm)}`
+            : `📍 直線距我 ${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}`;
+        });
+      }
+    }
+
+    function updateGeoUI() {
+      updateUserLayer();
+      refreshMarkerDistances();
+      renderPlaceList();
+    }
+
+    function render() {
+      document.getElementById('r-val').textContent = `${state.radius} km`;
+      radiusCircle.setRadius(state.radius * 1000);
+      markersLayer.clearLayers();
+      Object.keys(markerById).forEach(k => delete markerById[k]);
+
+      const filtered = getFilteredPlaces();
+
+      filtered.forEach(p => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="custom-dot" style="width:15px;height:15px;background:${catColor(p.cat)};"></div>`,
+          iconSize: [15, 15],
+          iconAnchor: [7.5, 7.5]
+        });
+        const roadCached = state.userLoc ? getFreshRoadRoute(p.id) : null;
+        const distTag = state.userLoc
+          ? (roadCached ? `沿路 ${formatDist(roadCached.distKm)}` : `直線 ${formatDist(calcDistKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng))}`)
+          : `距住宿 ${p.distStay}km`;
+        const m = L.marker([p.lat, p.lng], { icon })
+          .addTo(markersLayer)
+          .bindTooltip(`${p.name} (${distTag})`, { direction: 'top', offset: [0, -8] })
+          .bindPopup(() => buildPopup(p), {
+            autoPanPaddingTopLeft: L.point(12, 130),
+            autoPanPaddingBottomRight: L.point(12, 24),
+            maxWidth: 290
+          })
+          .on('click', () => {
+            state.activePlaceId = p.id;
+            updateUserLayer();
+          })
+          .on('popupopen', () => {
+            const fresh = getFreshRoadRoute(p.id);
+            if (fresh) updateRoadDistanceUI(p, fresh.distKm);
+          });
+        markerById[p.id] = m;
+      });
+
+      updateUserLayer();
+      renderPlaceList(filtered);
+    }
+
     window.focusPlace = id => {
       const p = PLACES.find(x => x.id === id);
       const m = markerById[id];
@@ -720,7 +759,9 @@
         updateUserLayer();
         if (window.innerWidth < 768) drawer.classList.add('translate-x-[120%]');
         map.flyTo([p.lat, p.lng], 15, { duration: 0.6 });
-        setTimeout(() => m.openPopup(), 650);
+        setTimeout(() => {
+          if (state.activePlaceId === id && markerById[id]) markerById[id].openPopup();
+        }, 650);
       }
     };
 
@@ -755,7 +796,7 @@
       geoBtn.style.borderColor = '';
       geoToast.classList.add('hidden');
       sortByMeBtn.classList.add('hidden');
-      render();
+      updateGeoUI();
     }
 
     function startGeo() {
@@ -786,7 +827,7 @@
             setGeoToast(`✓ 已定位（距${cityCfg.name} CBD 約 ${formatDist(distToCBD)}，保留${cityCfg.name}視角）`, true);
             geoHasFlown = true;
           }
-          render();
+          updateGeoUI();
           if (showFountains) renderFountains(false);
         },
         err => {
@@ -1016,7 +1057,7 @@
       sortByMeBtn.style.backgroundColor = state.sortByMe ? '#2563EB' : '#EFF6FF';
       sortByMeBtn.style.color = state.sortByMe ? '#FFFFFF' : '#1D4ED8';
       sortByMeBtn.textContent = state.sortByMe ? '✓ 依離我最近' : '📍 依離我最近';
-      render();
+      renderPlaceList();
     };
 
     function applyMapCityUI() {
