@@ -1386,7 +1386,7 @@ window.MELBOURNE_DATA = {
     { id: 'chk-boxing', text: '準備 Boxing Day 血拼穿搭（好套試衣物、大購物袋、水壺）', urgent: false },
     { id: 'chk-syd', text: '12/29 晚上確認 12/30 JetStar JQ520 飛雪梨托運與 SkyBus 回機場時間', urgent: false }
   ],
-  DEFAULT_PLAN_VERSION: '2026-12-23-v2',
+  DEFAULT_PLAN_VERSION: '2026-12-24-v1',
   DEFAULT_PLAN: {
     '12/21': [
       { type: 'place', id: 'si-parliament', time: '晚上' },
@@ -1402,7 +1402,8 @@ window.MELBOURNE_DATA = {
       { type: 'place', id: 'di-dukes', time: '早上' },
       { type: 'place', id: 'si-crown', time: '下午' },
       { type: 'place', id: 'si-stpauls', time: '早上' },
-      { type: 'place', id: 'si-manchester', time: '早上' }
+      { type: 'place', id: 'si-manchester', time: '早上' },
+      { type: 'place', id: 'si-townhall', time: '' }
     ],
     '12/23': [
       { type: 'place', id: 'si-yarracruise', time: '早上' },
@@ -1410,12 +1411,36 @@ window.MELBOURNE_DATA = {
       { type: 'place', id: 'si-princesbridge', time: '早上' },
       { type: 'place', id: 'di-dukes', time: '中午' },
       { type: 'place', id: 'si-smm', time: '下午' },
+      { type: 'place', id: 'si-coles-normanby', time: '下午' },
       { type: 'place', id: 'ev-crownshow', time: '晚上' }
     ],
     '12/24': [
-      { type: 'place', id: 'si-coles-normanby', time: '' },
       { type: 'place', id: 'si-smm', time: '' },
-      { type: 'place', id: 'di-stali', time: '' }
+      { type: 'place', id: 'di-stali', time: '' },
+      { type: 'place', id: 'si-botanic', time: '' },
+      { type: 'place', id: 'si-shrine', time: '' },
+      { type: 'place', id: 'si-coles-normanby', time: '' },
+      { type: 'place', id: 'ev-fedsq', time: '' },
+      { type: 'place', id: 'ev-carnival', time: '' },
+      { type: 'place', id: 'si-townhall', time: '' }
+    ],
+    '12/25': [
+      { type: 'place', id: 'si-zoo', time: '' },
+      { type: 'place', id: 'di-chinatown', time: '' },
+      { type: 'place', id: 'si-acdc', time: '' },
+      { type: 'place', id: 'si-brighton', time: '' },
+      { type: 'place', id: 'si-stkildagarden', time: '' },
+      { type: 'place', id: 'si-stkilda', time: '' },
+      { type: 'place', id: 'si-middlepark', time: '' },
+      { type: 'place', id: 'si-kerferdpier', time: '' },
+      { type: 'place', id: 'si-southmelbbeach', time: '' },
+      { type: 'place', id: 'si-albertpark', time: '' }
+    ],
+    '12/26': [
+      { type: 'place', id: 'si-portmelb', time: '' },
+      { type: 'place', id: 'si-princespier', time: '' },
+      { type: 'place', id: 'si-sandridge', time: '' },
+      { type: 'place', id: 'si-westgate', time: '' }
     ]
   }
 };
