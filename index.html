@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
-  <script src="./data.js?v=20261222c"></script>
-  <script src="./data-sydney.js?v=20261222c"></script>
+  <script src="./data.js?v=20261223a"></script>
+  <script src="./data-sydney.js?v=20261223a"></script>
   <style>
     :root {
       --accent: #C86D51;
@@ -809,20 +809,45 @@
       banner.classList.remove('hidden');
     }
 
+    function clonePlan(planObj) {
+      const out = {};
+      Object.entries(planObj || {}).forEach(([date, items]) => {
+        out[date] = (items || []).map(it => ({ ...it }));
+      });
+      return out;
+    }
+
     function loadState() {
       state.plan = {};
       state.saved = {};
       state.checked = {};
+      state.planVersion = null;
+      const defaultPlan = currentCfg.data && currentCfg.data.DEFAULT_PLAN;
+      const defaultVer = currentCfg.data && currentCfg.data.DEFAULT_PLAN_VERSION;
+      let parsed = null;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.plan = parsed.plan && typeof parsed.plan === 'object' ? parsed.plan : {};
-          if (parsed.saved) mergeSavedIntoPlan(parsed.saved);
-          syncSavedFromPlan();
-          if (parsed.checked) state.checked = parsed.checked;
-        }
+        if (raw) parsed = JSON.parse(raw);
       } catch (e) {}
+
+      if (parsed && parsed.checked && typeof parsed.checked === 'object') {
+        state.checked = parsed.checked;
+      }
+
+      if (defaultPlan && defaultVer && (!parsed || parsed.planVersion !== defaultVer)) {
+        state.plan = clonePlan(defaultPlan);
+        state.planVersion = defaultVer;
+        syncSavedFromPlan();
+        persist();
+        return;
+      }
+
+      if (parsed) {
+        state.plan = parsed.plan && typeof parsed.plan === 'object' ? parsed.plan : {};
+        state.planVersion = parsed.planVersion || defaultVer || null;
+        if (parsed.saved) mergeSavedIntoPlan(parsed.saved);
+        syncSavedFromPlan();
+      }
     }
 
     let loadedFromSyncLink = false;
@@ -842,6 +867,7 @@
           }
           if (data.p && typeof data.p === 'object') state.plan = data.p;
           if (data.c && typeof data.c === 'object') state.checked = data.c;
+          state.planVersion = (currentCfg.data && currentCfg.data.DEFAULT_PLAN_VERSION) || null;
           syncSavedFromPlan();
           persist();
           loadedFromSyncLink = true;
@@ -861,7 +887,8 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           saved: state.saved,
           plan: state.plan,
-          checked: state.checked
+          checked: state.checked,
+          planVersion: state.planVersion || (currentCfg.data && currentCfg.data.DEFAULT_PLAN_VERSION) || null
         }));
       } catch (e) {}
     }

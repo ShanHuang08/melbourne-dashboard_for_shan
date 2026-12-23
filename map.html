@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
-  <script src="./data.js?v=20261222c"></script>
-  <script src="./data-sydney.js?v=20261222c"></script>
+  <script src="./data.js?v=20261223a"></script>
+  <script src="./data-sydney.js?v=20261223a"></script>
   <style>
     html, body {
       height: 100%;
@@ -189,10 +189,21 @@
 
     function loadSaved() {
       saved = {};
+      const defaultPlan = cityCfg.data && cityCfg.data.DEFAULT_PLAN;
+      const defaultVer = cityCfg.data && cityCfg.data.DEFAULT_PLAN_VERSION;
+      let parsed = null;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) saved = JSON.parse(raw).saved || {};
+        if (raw) parsed = JSON.parse(raw);
       } catch (e) {}
+      if (defaultPlan && defaultVer && (!parsed || parsed.planVersion !== defaultVer)) {
+        Object.entries(defaultPlan).forEach(([date, items]) => {
+          const ids = (items || []).filter(it => it.type === 'place' && it.id).map(it => it.id);
+          if (ids.length) saved[date] = ids;
+        });
+        return;
+      }
+      if (parsed && parsed.saved) saved = parsed.saved;
     }
     loadSaved();
 

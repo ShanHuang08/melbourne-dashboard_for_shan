@@ -1385,5 +1385,37 @@ window.MELBOURNE_DATA = {
     { id: 'chk-bike', text: '註冊 Lime App（考慮 LimePrime $113）或預約 Blue Tongue Bikes 單車', urgent: false },
     { id: 'chk-boxing', text: '準備 Boxing Day 血拼穿搭（好套試衣物、大購物袋、水壺）', urgent: false },
     { id: 'chk-syd', text: '12/29 晚上確認 12/30 JetStar JQ520 飛雪梨托運與 SkyBus 回機場時間', urgent: false }
-  ]
+  ],
+  DEFAULT_PLAN_VERSION: '2026-12-23-v1',
+  DEFAULT_PLAN: {
+    '12/21': [
+      { type: 'place', id: 'si-parliament', time: '晚上' },
+      { type: 'place', id: 'si-statelib', time: '下午' },
+      { type: 'place', id: 'si-flinders', time: '上午' },
+      { type: 'place', id: 'di-mcd-spencer', time: '中午晚上' },
+      { type: 'place', id: 'si-coles-southerncross', time: '下午' }
+    ],
+    '12/22': [
+      { type: 'place', id: 'ev-fedsq', time: '早上' },
+      { type: 'place', id: 'si-flinders', time: '早上' },
+      { type: 'place', id: 'si-coles-southerncross', time: '中午' },
+      { type: 'place', id: 'di-dukes', time: '早上' },
+      { type: 'place', id: 'si-crown', time: '下午' },
+      { type: 'place', id: 'si-stpauls', time: '早上' },
+      { type: 'place', id: 'si-manchester', time: '早上' }
+    ],
+    '12/23': [
+      { type: 'place', id: 'si-yarracruise', time: '早上' },
+      { type: 'place', id: 'si-southbank', time: '早上' },
+      { type: 'place', id: 'si-princesbridge', time: '早上' },
+      { type: 'place', id: 'di-dukes', time: '中午' },
+      { type: 'place', id: 'si-smm', time: '下午' },
+      { type: 'place', id: 'ev-crownshow', time: '晚上' }
+    ],
+    '12/24': [
+      { type: 'place', id: 'si-coles-portmelb', time: '' },
+      { type: 'place', id: 'si-smm', time: '' },
+      { type: 'place', id: 'di-stali', time: '' }
+    ]
+  }
 };
