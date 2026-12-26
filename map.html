@@ -855,7 +855,7 @@
     }
 
     // =========================================================================
-    // DRINKING FOUNTAINS (Melbourne: Bottle Refill Tap / Sydney: 5 Key Spots)
+    // DRINKING FOUNTAINS (Melbourne: Bottle Refill Tap / Sydney: 15 Key Spots)
     // =========================================================================
     const FOUNTAIN_API_URLS = {
       melbourne: "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/drinking-fountains/exports/json?select=locationdescription,propertyname,latitude,longitude&where=subtype%3D%27Bottle%20Refill%20Tap%27",
@@ -863,7 +863,7 @@
     };
     const FOUNTAIN_CACHE_KEYS = {
       melbourne: 'melb_fountains_bottle_v1',
-      sydney: 'syd_fountains_top5_v1'
+      sydney: 'syd_fountains_top15_v1'
     };
     const SYDNEY_FOUNTAIN_ANCHORS = [
       { name: 'Coles Pyrmont', lat: -33.8686, lng: 151.1941 },
@@ -872,6 +872,7 @@
       { name: '雪梨 QVB', lat: -33.8718, lng: 151.2067 },
       { name: 'Coles World Square', lat: -33.8768, lng: 151.2067 }
     ];
+    const SYDNEY_FOUNTAINS_PER_ANCHOR = 3;
     const FOUNTAIN_CACHE_TTL_MS = 10 * 24 * 60 * 60 * 1000; // 保存 10 天
     const FOUNTAIN_RADIUS_KM = 1.0; // 方圓 1 公里
     const FOUNTAIN_MOVE_THRESHOLD_KM = 0.1; // GPS 移動超過 100 公尺才重新計算
@@ -945,12 +946,13 @@
 
         const usedKeys = new Set();
         SYDNEY_FOUNTAIN_ANCHORS.forEach(a => {
-          const best = all
+          const picks = all
             .filter(f => !usedKeys.has(f.key))
             .map(f => ({ ...f, anchorDistKm: calcDistKm(a.lat, a.lng, f.lat, f.lng) }))
             .filter(f => f.anchorDistKm <= FOUNTAIN_RADIUS_KM)
-            .sort((x, y) => x.anchorDistKm - y.anchorDistKm)[0];
-          if (best) {
+            .sort((x, y) => x.anchorDistKm - y.anchorDistKm)
+            .slice(0, SYDNEY_FOUNTAINS_PER_ANCHOR);
+          picks.forEach(best => {
             usedKeys.add(best.key);
             items.push({
               lat: best.lat,
@@ -959,7 +961,7 @@
               nearLabel: a.name,
               nearDistKm: best.anchorDistKm
             });
-          }
+          });
         });
       }
 
@@ -1087,7 +1089,7 @@
         fountainBtn.classList.remove('hidden');
         fountainBtn.title = activeCity === 'melbourne'
           ? '顯示方圓 1km 內可裝水壺的飲水機（Bottle Refill Tap）'
-          : '顯示雪梨 5 大重點地點最近的 5 座飲水站（方圓 1km）';
+          : '顯示雪梨 5 大重點地點最近的 15 座飲水站（每區 3 座，方圓 1km）';
       }
     }
 
