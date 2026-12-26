@@ -1396,7 +1396,7 @@ window.MELBOURNE_DATA = {
     { id: 'chk-boxing', text: '準備 Boxing Day 血拼穿搭（好套試衣物、大購物袋、水壺）', urgent: false },
     { id: 'chk-syd', text: '12/29 晚上確認 12/30 JetStar JQ520 飛雪梨托運與 SkyBus 回機場時間', urgent: false }
   ],
-  DEFAULT_PLAN_VERSION: '2026-12-24-v1',
+  DEFAULT_PLAN_VERSION: '2026-12-26-v1',
   DEFAULT_PLAN: {
     '12/21': [
       { type: 'place', id: 'si-parliament', time: '晚上' },
@@ -1425,32 +1425,35 @@ window.MELBOURNE_DATA = {
       { type: 'place', id: 'ev-crownshow', time: '晚上' }
     ],
     '12/24': [
-      { type: 'place', id: 'si-smm', time: '' },
-      { type: 'place', id: 'di-stali', time: '' },
-      { type: 'place', id: 'si-botanic', time: '' },
-      { type: 'place', id: 'si-shrine', time: '' },
-      { type: 'place', id: 'si-coles-normanby', time: '' },
-      { type: 'place', id: 'ev-fedsq', time: '' },
-      { type: 'place', id: 'ev-carnival', time: '' },
-      { type: 'place', id: 'si-townhall', time: '' }
+      { type: 'place', id: 'di-stali', time: '早上' },
+      { type: 'place', id: 'si-botanic', time: '中午' },
+      { type: 'place', id: 'si-shrine', time: '中午' },
+      { type: 'place', id: 'si-coles-normanby', time: '下午' },
+      { type: 'place', id: 'ev-fedsq', time: '晚上' },
+      { type: 'place', id: 'ev-carnival', time: '晚上' },
+      { type: 'place', id: 'si-townhall', time: '晚上' }
     ],
     '12/25': [
-      { type: 'place', id: 'si-zoo', time: '' },
-      { type: 'place', id: 'di-chinatown', time: '' },
-      { type: 'place', id: 'si-acdc', time: '' },
-      { type: 'place', id: 'si-brighton', time: '' },
-      { type: 'place', id: 'si-stkildagarden', time: '' },
-      { type: 'place', id: 'si-stkilda', time: '' },
-      { type: 'place', id: 'si-middlepark', time: '' },
-      { type: 'place', id: 'si-kerferdpier', time: '' },
-      { type: 'place', id: 'si-southmelbbeach', time: '' },
-      { type: 'place', id: 'si-albertpark', time: '' }
+      { type: 'place', id: 'si-albertpark', time: '早上' },
+      { type: 'place', id: 'si-brighton', time: '中午' },
+      { type: 'place', id: 'si-docklands-walk', time: '下午' }
     ],
     '12/26': [
-      { type: 'place', id: 'si-portmelb', time: '' },
-      { type: 'place', id: 'si-princespier', time: '' },
-      { type: 'place', id: 'si-sandridge', time: '' },
-      { type: 'place', id: 'si-westgate', time: '' }
+      { type: 'place', id: 'di-sandbar', time: '早上' },
+      { type: 'place', id: 'si-abbotsford', time: '中午' },
+      { type: 'place', id: 'si-yarracruise', time: '下午' },
+      { type: 'place', id: 'si-skydeck', time: '下午' }
+    ],
+    '12/27': [
+      { type: 'place', id: 'si-espmarket', time: '' },
+      { type: 'place', id: 'si-middlepark', time: '' },
+      { type: 'place', id: 'di-westbeach', time: '' },
+      { type: 'place', id: 'si-southmelbbeach', time: '' },
+      { type: 'place', id: 'si-stkilda', time: '' },
+      { type: 'place', id: 'si-portmelb', time: '' }
+    ],
+    '12/28': [
+      { type: 'place', id: 'si-comohouse', time: '' }
     ]
   }
 };
