@@ -1396,7 +1396,7 @@ window.MELBOURNE_DATA = {
     { id: 'chk-boxing', text: '準備 Boxing Day 血拼穿搭（好套試衣物、大購物袋、水壺）', urgent: false },
     { id: 'chk-syd', text: '12/29 晚上確認 12/30 JetStar JQ520 飛雪梨托運與 SkyBus 回機場時間', urgent: false }
   ],
-  DEFAULT_PLAN_VERSION: '2026-12-26-v1',
+  DEFAULT_PLAN_VERSION: '2026-12-26-v2',
   DEFAULT_PLAN: {
     '12/21': [
       { type: 'place', id: 'si-parliament', time: '晚上' },
@@ -1446,14 +1446,18 @@ window.MELBOURNE_DATA = {
     ],
     '12/27': [
       { type: 'place', id: 'si-espmarket', time: '' },
-      { type: 'place', id: 'si-middlepark', time: '' },
       { type: 'place', id: 'di-westbeach', time: '' },
-      { type: 'place', id: 'si-southmelbbeach', time: '' },
-      { type: 'place', id: 'si-stkilda', time: '' },
-      { type: 'place', id: 'si-portmelb', time: '' }
+      { type: 'place', id: 'si-portmelb', time: '' },
+      { type: 'place', id: 'si-comohouse', time: '' },
+      { type: 'place', id: 'si-carlton', time: '' },
+      { type: 'place', id: 'si-edinburgh', time: '' },
+      { type: 'place', id: 'si-fitzroy', time: '' }
     ],
     '12/28': [
-      { type: 'place', id: 'si-comohouse', time: '' }
+      { type: 'place', id: 'si-portmelb', time: '' },
+      { type: 'place', id: 'si-southmelbbeach', time: '' },
+      { type: 'place', id: 'si-middlepark', time: '' },
+      { type: 'place', id: 'si-stkilda', time: '' }
     ]
   }
 };
