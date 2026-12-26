@@ -121,7 +121,8 @@ window.MELBOURNE_DATA = {
     'di-bettys-cbd': "Betty's Burgers, 97 Elizabeth St, Melbourne VIC 3000",
     'di-spout': 'Spout Cafe, 48 Glen Eira Rd, Ripponlea VIC 3185',
     'di-pantry': 'Pantry, 1 Church St, Brighton VIC 3186',
-    'di-glicks': "Glick's Cakes and Bagels, 330 Carlisle St, Balaclava VIC 3183"
+    'di-glicks': "Glick's Cakes and Bagels, 330 Carlisle St, Balaclava VIC 3183",
+    'di-sandbar': 'The Sandbar, 175B Beaconsfield Parade, Middle Park VIC 3206'
   },
   STAYS: [
     {
@@ -900,6 +901,15 @@ window.MELBOURNE_DATA = {
       transport: 'Fitzroy St / Acland St, St Kilda',
       desc: '騎 St Kilda 單車圈的中午補給首選！Derby Thai 泰式熱炒穩定美味，下午再到 Acland St 百年歐式餅店 Monarch Cakes 吃波蘭起司蛋糕。',
       tags: ['A$20-50', '單車午餐', 'St Kilda'],
+      suggestedDay: '12/27'
+    },
+    {
+      id: 'di-sandbar', cat: 'dining', name: 'The Sandbar（Middle Park 海景早午餐咖啡館）',
+      zone: 'St Kilda & Albert Park', distCBD: 4.2, distStay: 2.7, lat: -37.8509552, lng: 144.9545834,
+      dates: '每日 07:00–19:00（外帶咖啡 06:30 起）', price: 'A$18–30', budget: 'mid', xmasOpen: false,
+      transport: '175B Beaconsfield Parade, Middle Park VIC 3206（Middle Park 海灘正前方，近 Kerferd Rd Pier）',
+      desc: '坐落於 Middle Park 海灘正前方的海景餐廳咖啡館！大片木棧露天座位直面 Port Phillip Bay 海景與夕陽，招牌全日早午餐、炸花枝、鮮蝦塔可、魚薯條與冰咖啡都超受歡迎。',
+      tags: ['海景第一排', '早午餐咖啡', 'Middle Park'],
       suggestedDay: '12/27'
     },
     {
