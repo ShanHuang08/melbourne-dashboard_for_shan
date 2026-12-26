@@ -7,6 +7,7 @@ window.SYDNEY_DATA = {
     'syd-ev-giba': 'Giba Park, Point St, Pyrmont NSW 2009',
     'syd-si-hydepark': 'Hyde Park, Elizabeth St, Sydney NSW 2000',
     'syd-si-operahouse': 'Sydney Opera House, Bennelong Point, Sydney NSW 2000',
+    'syd-si-harbourbridge': 'Sydney Harbour Bridge, Sydney Hbr Brg, Sydney NSW',
     'syd-si-fishmarket': 'Sydney Fish Market, Corner Pyrmont Bridge Rd & Bank St, Pyrmont NSW 2009',
     // Dulwich Hill
     'syd-di-calibre': 'Cafe Calibre, 66 Constitution Rd, Dulwich Hill NSW 2203',
@@ -81,6 +82,15 @@ window.SYDNEY_DATA = {
       transport: 'L1 輕軌至 Central 轉火車 T2/T3/T8 至 Circular Quay',
       desc: '跨年夜看不到歌劇院沒關係，安排在 1/1 元旦睡飽後再來拍港灣大橋與歌劇院經典同框，人少又舒服！',
       tags: ['經典地標', '元旦散步'],
+      suggestedDay: '01/01'
+    },
+    {
+      id: 'syd-si-harbourbridge', cat: 'sight', name: '悉尼港灣大橋（Sydney Harbour Bridge）',
+      zone: 'CBD & Haymarket', distCBD: 1.8, distStay: 9.1, lat: -33.8523, lng: 151.2108,
+      dates: '全天候開放步行（建議 12/30 傍晚或 01/01 元旦前往，12/31 避開管制）', price: '免費步行（東南橋塔觀景台／攀橋另計）',
+      transport: 'Sydney Hbr Brg, Sydney NSW（Circular Quay 站步行經 The Rocks 上橋步道，或搭火車至 Milsons Point）',
+      desc: '雪梨最具代表性的鋼拱地標！東側人行步道可免費漫步橫跨雪梨港，從高處零死角俯瞰雪梨歌劇院與整片港灣全景，與歌劇院及 Circular Quay 排在同一天最順路。',
+      tags: ['經典地標', '免費步道', '港灣全景'],
       suggestedDay: '01/01'
     },
     {
@@ -256,6 +266,7 @@ window.SYDNEY_DATA = {
       ],
       recs: [
         { id: 'syd-si-operahouse', note: '元旦下午再來拍雪梨歌劇院與港灣大橋，避開跨年萬人封路' },
+        { id: 'syd-si-harbourbridge', note: '從 Circular Quay / The Rocks 走上港灣大橋東側免費人行步道，俯瞰歌劇院全景' },
         { id: 'syd-di-gumshara', note: 'L1 直達唐人街吃傳奇濃厚豚骨拉麵，元旦不怕沒開' },
         { id: 'syd-di-marketcity', note: 'Market City 1909 美食區元旦照常營業率最高' }
       ]
