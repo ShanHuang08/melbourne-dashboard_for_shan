@@ -18,7 +18,10 @@ window.SYDNEY_DATA = {
     'syd-di-coles-pyrmont': 'Coles Pyrmont, 62-72 Harris St, Pyrmont NSW 2009',
     'syd-di-quickbrownfox': 'Quick Brown Fox Eatery, 22 Union St, Pyrmont NSW 2009',
     'syd-di-pioik': 'Pioik Bakery, 176-178 Harris St, Pyrmont NSW 2009',
-    // CBD & Haymarket
+    'syd-di-hotstar-star': 'Hot-Star Large Fried Chicken, 80 Pyrmont St, Pyrmont NSW 2009',
+    // CBD & Haymarket / Darling Harbour (L1 Light Rail)
+    'syd-di-mcd-darlingqtr': "McDonald's Darling Quarter, 1 Harbour St, Haymarket NSW 2000",
+    'syd-di-mcd-darlingsq': "McDonald's Darling Square, NE11/9 Little Pier St, Haymarket NSW 2000",
     'syd-di-coles-worldsq': 'Coles World Square, 650 George St, Sydney NSW 2000',
     'syd-di-gumshara': 'Gumshara Ramen, 25-29 Dixon St, Haymarket NSW 2000',
     'syd-di-marketcity': 'Market City, 9-13 Hay St, Haymarket NSW 2000',
@@ -169,8 +172,35 @@ window.SYDNEY_DATA = {
       tags: ['烘焙', '外帶野餐'],
       budget: 'budget', nyOpen: false, suggestedDay: '12/31'
     },
+    {
+      id: 'syd-di-hotstar-star', cat: 'dining', name: 'Hot-Star 豪大大雞排 & The Star 美食街（L1 輕軌站正上方）',
+      zone: 'Pyrmont 跨年區', distCBD: 1.3, distStay: 6.8, lat: -33.868695, lng: 151.195597,
+      dates: '每日營業（美食街晚間多營業至 22:00–深夜）', price: 'A$12–22',
+      transport: '80 Pyrmont St（L1 輕軌 The Star 站下車即達，距 Pirrama Park 步行約 7 分鐘）',
+      desc: 'Pyrmont 半島上沒有麥當勞，這裡是離 Pirrama Park 步行最近、出餐最快的速食美食街！有台灣豪大大雞排、漢堡與亞洲快餐，跨年前後外帶最方便。',
+      tags: ['速食快餐', 'L1直達', '離Pirrama最近'],
+      budget: 'budget', nyOpen: true, suggestedDay: '12/31'
+    },
 
     // --- DINING & SUPERMARKETS: CBD & HAYMARKET (CHINATOWN, L1 DIRECT) ---
+    {
+      id: 'syd-di-mcd-darlingqtr', cat: 'dining', name: "McDonald's Darling Quarter（離 Pirrama / L1 輕軌最近麥當勞）",
+      zone: 'Pyrmont 跨年區', distCBD: 0.9, distStay: 6.9, lat: -33.874432, lng: 151.201796,
+      dates: '週日～四 06:00–24:00｜週五六 24 小時營業', price: 'A$10–18',
+      transport: '1 Harbour St, Haymarket（L1 輕軌 Exhibition Centre / Convention 站步行 3 分鐘；Pirrama 搭 L1 僅 3 站）',
+      desc: '離 Pirrama Park 與 L1 輕軌沿線最近的麥當勞（Pyrmont 島上無門市）！營業到半夜甚至 24 小時，12/31 跨年前買漢堡帶去野餐或元旦快速解決一餐超穩。',
+      tags: ['麥當勞', '速食', 'L1直達'],
+      budget: 'budget', nyOpen: true, suggestedDay: '12/31'
+    },
+    {
+      id: 'syd-di-mcd-darlingsq', cat: 'dining', name: "McDonald's Darling Square（L1 Paddy's Markets 站旁麥當勞）",
+      zone: 'CBD & Haymarket', distCBD: 1.2, distStay: 6.8, lat: -33.877925, lng: 151.203015,
+      dates: '每日 06:00–23:00', price: 'A$10–18',
+      transport: "NE11, 9 Little Pier St, Haymarket（L1 輕軌 Paddy's Markets 站步行 2 分鐘）",
+      desc: '就在 L1 輕軌 Paddy\'s Markets 站與唐人街旁，搭輕軌從 Dulwich Hill 往返 Pirrama Park 都會經過，順路外帶或宵夜很方便。',
+      tags: ['麥當勞', '速食', 'L1直達'],
+      budget: 'budget', nyOpen: true, suggestedDay: '12/31'
+    },
     {
       id: 'syd-di-coles-worldsq', cat: 'dining', name: 'Coles World Square 超級市場（CBD George St 大門市）',
       zone: 'CBD & Haymarket', distCBD: 0.9, distStay: 7.2, lat: -33.8768, lng: 151.2067,
