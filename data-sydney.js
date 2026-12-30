@@ -16,7 +16,7 @@ window.SYDNEY_DATA = {
     'syd-di-sideways': 'Sideways Deli Cafe, 37 Constitution Rd, Dulwich Hill NSW 2203',
     'syd-di-goldies': "Goldie's Dulwich Hill, 492 Marrickville Rd, Dulwich Hill NSW 2203",
     // Pyrmont
-    'syd-di-coles-pyrmont': 'Coles Pyrmont, 62-72 Harris St, Pyrmont NSW 2009',
+    'syd-di-coles-pyrmont': 'Coles Pyrmont, Union St & Edward St, Pyrmont NSW 2009',
     'syd-di-quickbrownfox': 'Quick Brown Fox Eatery, 22 Union St, Pyrmont NSW 2009',
     'syd-di-pioik': 'Pioik Bakery, 176-178 Harris St, Pyrmont NSW 2009',
     'syd-di-hotstar-star': 'Hot-Star Large Fried Chicken, 80 Pyrmont St, Pyrmont NSW 2009',
@@ -61,7 +61,7 @@ window.SYDNEY_DATA = {
     },
     {
       id: 'syd-ev-giba', cat: 'event', name: 'Giba Park 跨年神祕備案（Pyrmont 懸崖高地）',
-      zone: 'Pyrmont 跨年區', distCBD: 1.8, distStay: 6.7, lat: -33.8662, lng: 151.1905,
+      zone: 'Pyrmont 跨年區', distCBD: 1.6, distStay: 7.0, lat: -33.8641232, lng: 151.192628,
       dates: '12/31 16:00 開門（約 21:00–23:40 才滿員！）', price: '免費｜允許 BYO（鋁罐，禁玻璃瓶）',
       transport: '距 Pirrama Park 步行僅 2 分鐘 / L1 John Street Square 站',
       desc: '最晚宣告滿員的隱藏版備案！因 16:00 才開門且看不到歌劇院，篩掉 80% 觀光客。懸崖高地第一排視野極佳，Pirrama 若滿立刻轉來這裡。',
@@ -157,9 +157,9 @@ window.SYDNEY_DATA = {
     // --- DINING & SUPERMARKETS: PYRMONT (NYE SUPPLY & CAFE) ---
     {
       id: 'syd-di-coles-pyrmont', cat: 'dining', name: 'Coles Pyrmont 超級市場（12/31 跨年現場旁補給站）',
-      zone: 'Pyrmont 跨年區', distCBD: 1.5, distStay: 6.8, lat: -33.8686, lng: 151.1941,
+      zone: 'Pyrmont 跨年區', distCBD: 1.2, distStay: 6.8, lat: -33.869488, lng: 151.1963751,
       dates: '每日 06:00–22:00（12/31 跨年營業，1/1 縮短時段）', price: 'A$10–30（超省錢補給）',
-      transport: 'L1 輕軌 John Street Square 站步行 3 分鐘，距 Pirrama Park 步行 6 分鐘',
+      transport: 'Union St & Edward St, Pyrmont NSW 2009（L1 輕軌 Pyrmont Bay / The Star 站步行 3 分鐘，距 Pirrama Park 步行約 8 分鐘）',
       desc: '你 Google Doc 特別提到的跨年補給點！進 Pirrama / Giba Park 前來這裡買足 1.5–2L 飲水、烤雞、沙拉、冰飲與零食，避開公園餐車大排長龍。',
       tags: ['跨年補給', 'L1直達', '超市'],
       budget: 'budget', nyOpen: true, suggestedDay: '12/31'
@@ -213,7 +213,7 @@ window.SYDNEY_DATA = {
     },
     {
       id: 'syd-di-coles-worldsq', cat: 'dining', name: 'Coles World Square 超級市場（CBD George St 大門市）',
-      zone: 'CBD & Haymarket', distCBD: 0.9, distStay: 7.2, lat: -33.8768, lng: 151.2067,
+      zone: 'CBD & Haymarket', distCBD: 0.9, distStay: 7.2, lat: -33.8770719, lng: 151.2071568,
       dates: '每日 06:00–24:00（開到半夜最方便！）', price: 'A$10–30（跨年採買首選）',
       transport: 'George St 上，距 L1 Capitol Square 站步行 4 分鐘 / Hyde Park 步行 5 分鐘',
       desc: '雪梨 CBD 最順路的大型 Coles！12/31 上午在 George St / Hyde Park 晃晃時，直接在這裡把野餐食物、水果、飲水與零食一次買齊再搭 L1 去 Pyrmont。',
