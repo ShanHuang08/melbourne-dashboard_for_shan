@@ -8,6 +8,7 @@ window.SYDNEY_DATA = {
     'syd-si-hydepark': 'Hyde Park, Elizabeth St, Sydney NSW 2000',
     'syd-si-operahouse': 'Sydney Opera House, Bennelong Point, Sydney NSW 2000',
     'syd-si-harbourbridge': 'Sydney Harbour Bridge, Sydney Hbr Brg, Sydney NSW',
+    'syd-si-pyrmontbridge': 'Pyrmont Bridge, Sydney NSW 2000',
     'syd-si-fishmarket': 'Sydney Fish Market, Corner Pyrmont Bridge Rd & Bank St, Pyrmont NSW 2009',
     // Dulwich Hill
     'syd-di-calibre': 'Cafe Calibre, 66 Constitution Rd, Dulwich Hill NSW 2203',
@@ -95,6 +96,15 @@ window.SYDNEY_DATA = {
       desc: '雪梨最具代表性的鋼拱地標！東側人行步道可免費漫步橫跨雪梨港，從高處零死角俯瞰雪梨歌劇院與整片港灣全景，與歌劇院及 Circular Quay 排在同一天最順路。',
       tags: ['經典地標', '免費步道', '港灣全景'],
       suggestedDay: '01/01'
+    },
+    {
+      id: 'syd-si-pyrmontbridge', cat: 'sight', name: 'Pyrmont Bridge 皮爾蒙特橋（Darling Harbour 百年步行橋）',
+      zone: 'Pyrmont 跨年區', distCBD: 0.9, distStay: 7.0, lat: -33.8703366, lng: 151.1991966,
+      dates: '全天候開放步行（1902 年建成的世界最古老電動旋轉橋之一）', price: '免費步行',
+      transport: 'Pyrmont Bridge, Sydney NSW 2000（L1 輕軌 Pyrmont Bay 站步行 3 分鐘，連接 Pyrmont 與 Darling Harbour / CBD）',
+      desc: '橫跨達令港（Darling Harbour）的百年歷史木結構步行橋！走路連接 Pyrmont 與市區超方便，橋上視野開闊，傍晚與夜景倒映水岸非常漂亮。',
+      tags: ['歷史名橋', '達令港', 'L1直達'],
+      suggestedDay: '12/31'
     },
     {
       id: 'syd-si-fishmarket', cat: 'sight', name: 'Sydney Fish Market 雪梨魚市場',
