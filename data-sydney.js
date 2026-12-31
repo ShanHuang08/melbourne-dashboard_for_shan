@@ -3,6 +3,7 @@ window.SYDNEY_DATA = {
   CBD_CENTER: [-33.8688, 151.2093], // Sydney CBD / Wynyard–Circular Quay
   GMAP_QUERIES: {
     // NYE Events & Sights
+    'syd-ev-tarpeian': 'Tarpeian Lawn, Royal Botanic Gardens, Mrs Macquaries Rd, Sydney NSW 2000',
     'syd-ev-pirrama': 'Pirrama Park, Pirrama Rd, Pyrmont NSW 2009',
     'syd-ev-giba': 'Giba Park, Point St, Pyrmont NSW 2009',
     'syd-si-hydepark': 'Hyde Park, Elizabeth St, Sydney NSW 2000',
@@ -50,6 +51,15 @@ window.SYDNEY_DATA = {
   TRANSIT_STOPS: [],
   PLACES: [
     // --- NYE EVENTS ---
+    {
+      id: 'syd-ev-tarpeian', cat: 'event', name: 'Tarpeian Lawn（🎆 我的 2027 跨年煙火主場地！）',
+      zone: 'CBD & Haymarket', distCBD: 1.2, distStay: 8.9, lat: -33.8591, lng: 151.2147,
+      dates: '12/31 跨年煙火觀賞場地（皇家植物園內，建議提早入場）', price: '免費入場（依官網安檢管制規定）',
+      transport: 'Tarpeian Lawn, Royal Botanic Gardens, Mrs Macquaries Rd, Sydney NSW 2000（Circular Quay 站步行約 8 分鐘）',
+      desc: '今年跨年實際去的超神視野場地！位於皇家植物園高地草坪，正面同時將雪梨歌劇院與雪梨港灣大橋跨年煙火一網打盡！',
+      tags: ['我的跨年場地', '歌劇院+大橋同框', '皇家植物園'],
+      suggestedDay: '12/31'
+    },
     {
       id: 'syd-ev-pirrama', cat: 'event', name: 'Pirrama Park 跨年煙火主戰場（Pyrmont）',
       zone: 'Pyrmont 跨年區', distCBD: 1.7, distStay: 7.0, lat: -33.8634, lng: 151.1924,
@@ -288,7 +298,8 @@ window.SYDNEY_DATA = {
         { time: '01:00 後', text: '原地吃宵夜避開首波人潮，散步搭 L1 輕軌直達回 Dulwich Hill' }
       ],
       recs: [
-        { id: 'syd-ev-pirrama', note: '主戰場：空間大、有餐車與 DJ、允許 BYO，約 16:30 滿員' },
+        { id: 'syd-ev-tarpeian', note: '🎆 我的跨年主場地！皇家植物園高地草坪，歌劇院＋港灣大橋跨年煙火同框超強視野' },
+        { id: 'syd-ev-pirrama', note: 'Pyrmont 備案：空間大、有餐車與 DJ、允許 BYO，約 16:30 滿員' },
         { id: 'syd-ev-giba', note: '神祕備案：16:00 才開門、21:00–23:40 才滿，距 Pirrama 僅 2 分鐘' },
         { id: 'syd-di-coles-pyrmont', note: '公園旁最後補給站：買足飲水、烤雞、沙拉與鋁罐飲料' },
         { id: 'syd-di-coles-worldsq', note: '若上午在 George St / Hyde Park 散步，直接在這家大型 Coles 先買好更省排隊時間！' }
