@@ -7,6 +7,8 @@ window.SYDNEY_DATA = {
     'syd-ev-pirrama': 'Pirrama Park, Pirrama Rd, Pyrmont NSW 2009',
     'syd-ev-giba': 'Giba Park, Point St, Pyrmont NSW 2009',
     'syd-si-hydepark': 'Hyde Park, Elizabeth St, Sydney NSW 2000',
+    'syd-si-qvb': 'Queen Victoria Building, 455 George St, Sydney NSW 2000',
+    'syd-si-stmarys': "St Mary's Cathedral, St Mary's Rd, Sydney NSW 2000",
     'syd-si-operahouse': 'Sydney Opera House, Bennelong Point, Sydney NSW 2000',
     'syd-si-harbourbridge': 'Sydney Harbour Bridge, Sydney Hbr Brg, Sydney NSW',
     'syd-si-pyrmontbridge': 'Pyrmont Bridge, Sydney NSW 2000',
@@ -88,6 +90,24 @@ window.SYDNEY_DATA = {
       desc: '12/31 上午想感受雪梨市區跨年氣氛的最佳範圍！記得千萬不要走進 Circular Quay 或歌劇院周邊，早上 8–9 點安檢人龍就已塞爆。',
       tags: ['市區散步', '避開管制'],
       suggestedDay: '12/31'
+    },
+    {
+      id: 'syd-si-qvb', cat: 'sight', name: 'Queen Victoria Building 維多利亞女王大廈（QVB）',
+      zone: 'CBD & Haymarket', distCBD: 0.4, distStay: 7.4, lat: -33.871835, lng: 151.206679,
+      dates: '週一～六 09:00–18:00（週四至 21:00）｜週日 11:00–17:00', price: '免費逛逛',
+      transport: '455 George St, Sydney NSW 2000（Town Hall 站連通／輕軌 QVB 站即達）',
+      desc: '被譽為全世界最美的百年羅馬式商場！建於 1898 年，彩色玻璃圓頂、復古吊鐘（Royal Clock）與典雅拱廊超好拍，室內有冷氣逛起來非常舒服。',
+      tags: ['百年建築', '室內避暑', 'CBD核心'],
+      suggestedDay: '01/01'
+    },
+    {
+      id: 'syd-si-stmarys', cat: 'sight', name: "聖母主教座堂（St Mary's Cathedral）",
+      zone: 'CBD & Haymarket', distCBD: 0.5, distStay: 8.0, lat: -33.871167, lng: 151.213419,
+      dates: '每日約 06:30–18:30（彌撒時段請保持安靜）', price: '免費參觀',
+      transport: "St Mary's Rd, Sydney NSW 2000（Hyde Park 東側對面，St James 站步行 3 分鐘）",
+      desc: '澳洲最大的哥德復興式天主教座堂！氣勢宏偉的雙塔砂岩建築與絢麗彩繪玫瑰花窗，就在 Hyde Park 正對面，和 QVB、海德公園排成步行圈最順路。',
+      tags: ['哥德教堂', '免費參觀', 'Hyde Park旁'],
+      suggestedDay: '01/01'
     },
     {
       id: 'syd-si-operahouse', cat: 'sight', name: '雪梨歌劇院 & Circular Quay 港灣散步',
