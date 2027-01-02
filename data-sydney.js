@@ -13,6 +13,7 @@ window.SYDNEY_DATA = {
     'syd-si-harbourbridge': 'Sydney Harbour Bridge, Sydney Hbr Brg, Sydney NSW',
     'syd-si-pyrmontbridge': 'Pyrmont Bridge, Sydney NSW 2000',
     'syd-si-fishmarket': 'Sydney Fish Market, Corner Pyrmont Bridge Rd & Bank St, Pyrmont NSW 2009',
+    'syd-si-shepsmound': "Shep's Mound, Ross Smith Ave, Mascot NSW 2020",
     // Dulwich Hill
     'syd-di-calibre': 'Cafe Calibre, 66 Constitution Rd, Dulwich Hill NSW 2203',
     'syd-di-general': 'The General Eatery and Supplies, 514 Marrickville Rd, Dulwich Hill NSW 2203',
@@ -146,6 +147,15 @@ window.SYDNEY_DATA = {
       transport: 'L1 輕軌 Fish Market 站下車即達',
       desc: '南半球最大海鮮市場，搭 L1 輕軌直達！可買新鮮生蠔、熟甜蝦、生魚片或炸魚薯條，12/31 上午探路或 1/2 退房前來大吃一頓都很順。',
       tags: ['海鮮必吃', 'L1直達'],
+      suggestedDay: '01/02'
+    },
+    {
+      id: 'syd-si-shepsmound', cat: 'sight', name: "Shep's Mound（雪梨機場觀機台／看飛機起降）",
+      zone: 'Mascot 機場飯店圈', distCBD: 8.9, distStay: 1.5, lat: -33.9450173, lng: 151.180268,
+      dates: '全天候 24 小時開放', price: '免費',
+      transport: 'Ross Smith Ave, Mascot NSW 2020（距 Mantra 機場飯店約 1.5 km，沿 Ross Smith Ave 步行約 18–20 分鐘）',
+      desc: '雪梨機場官方打造的航空迷聖地！設有雙層架高觀景平台與遮陽棚，可近距離看 A380 等大型客機在主跑道起降，01/02 入住機場飯店後順路散步看飛機超讚。',
+      tags: ['看飛機起降', '機場飯店旁', '免費觀景'],
       suggestedDay: '01/02'
     },
 
