@@ -403,7 +403,7 @@ window.SYDNEY_DATA = {
     { id: 'syd-chk-misc', text: '常備藥（止痛/腸胃/OK繃）、少量現金、信用卡（感應搭 L1 輕軌）與預先下載離線影音', urgent: false },
     { id: 'syd-chk-flight', text: '1/2 晚上確認 1/3 13:25 Scoot（SYD ➔ SIN）T1 國際航廈接駁與報到時間', urgent: false }
   ],
-  DEFAULT_PLAN_VERSION: '2027-01-01-v1',
+  DEFAULT_PLAN_VERSION: '2027-01-02-v1',
   DEFAULT_PLAN: {
     '12/30': [
       { type: 'custom', time: '上午', text: '到墨爾本機場' },
@@ -425,7 +425,10 @@ window.SYDNEY_DATA = {
     ],
     '01/02': [
       { type: 'custom', time: '上午', text: '收拾行李' },
-      { type: 'custom', time: '下午', text: '到 Mantra on Sydney Airport飯店' }
+      { type: 'place', id: 'syd-di-kingship', time: '中午' },
+      { type: 'place', id: 'syd-di-woolworths-mascot', time: '中午' },
+      { type: 'custom', time: '下午', text: '到 Mantra on Sydney Airport飯店' },
+      { type: 'place', id: 'syd-si-shepsmound', time: '下午' }
     ]
   }
 };
