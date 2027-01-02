@@ -11,7 +11,7 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
   <script src="./data.js?v=20261228b"></script>
-  <script src="./data-sydney.js?v=20270101c"></script>
+  <script src="./data-sydney.js?v=20270102a"></script>
   <style>
     :root {
       --accent: #C86D51;
@@ -642,10 +642,11 @@
         mdTitle: '# 雪梨跨年 12/30–1/2 我的行程清單',
         weather: { lat: -33.8688, lng: 151.2093, tz: 'Australia/Sydney', cacheKey: 'syd_weather_cache_v1' },
         zones: [
-          ['all', '所有區域（3 大生活＆跨年圈）'],
+          ['all', '所有區域（4 大生活＆跨年圈）'],
           ['Dulwich Hill 住宿圈', 'Dulwich Hill 住宿步行圈 (0.6–0.9km)'],
           ['Pyrmont 跨年區', 'Pyrmont 跨年煙火＆Coles 補給 (L1 直達)'],
-          ['CBD & Haymarket', 'CBD / Haymarket 唐人街＆Coles (L1 直達)']
+          ['CBD & Haymarket', 'CBD / Haymarket 唐人街＆Coles (L1 直達)'],
+          ['Mascot 機場飯店圈', 'Mascot 機場飯店圈（01/02 住宿旁）']
         ],
         notesHtml: `
           <div class="surface-card rounded-xl p-4 flex items-start gap-3" style="border-left: 4px solid #2B5B84;">
@@ -1413,7 +1414,7 @@
     }
 
     function getOrderTipUrl(p) {
-      if (!p || p.cat !== 'dining' || p.id.startsWith('si-coles-') || p.id.startsWith('syd-di-coles-')) return null;
+      if (!p || p.cat !== 'dining' || p.id.startsWith('si-coles-') || p.id.startsWith('syd-di-coles-') || p.id.startsWith('syd-di-woolworths-')) return null;
       const placeInfo = p.gmapQuery || (currentCfg.data.GMAP_QUERIES && currentCfg.data.GMAP_QUERIES[p.id]) || p.name;
       const query = p.budget === 'cafe'
         ? `${currentCfg.name} ${placeInfo} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Piccolo / 換燕麥奶），今天有沒有營業`

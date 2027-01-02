@@ -30,7 +30,10 @@ window.SYDNEY_DATA = {
     'syd-di-gumshara': 'Gumshara Ramen, 25-29 Dixon St, Haymarket NSW 2000',
     'syd-di-marketcity': 'Market City, 9-13 Hay St, Haymarket NSW 2000',
     'syd-di-porkfat': 'Porkfat, 33 Ultimo Rd, Haymarket NSW 2000',
-    'syd-di-emperors': "Emperor's Garden Cakes & Bakery, 96-100 Hay St, Haymarket NSW 2000"
+    'syd-di-emperors': "Emperor's Garden Cakes & Bakery, 96-100 Hay St, Haymarket NSW 2000",
+    // Mascot (Airport Hotel)
+    'syd-di-woolworths-mascot': 'Woolworths Mascot, 55 Church Ave, Mascot NSW 2020',
+    'syd-di-kingship': 'Kingship Coffee Shop, 1/244 Coward St, Mascot NSW 2020'
   },
   STAYS: [
     {
@@ -285,6 +288,26 @@ window.SYDNEY_DATA = {
       desc: '唐人街排隊地標！窗口現擠溫熱香濃的卡士達奶油泡芙，路過買一盒邊走邊吃或帶去跨年野餐當甜點超幸福。',
       tags: ['甜點', '平價必吃', 'L1直達'],
       budget: 'budget', nyOpen: true, suggestedDay: '12/31'
+    },
+
+    // --- DINING & SUPERMARKETS: MASCOT (AIRPORT HOTEL) ---
+    {
+      id: 'syd-di-woolworths-mascot', cat: 'dining', name: 'Woolworths Mascot 超級市場（機場飯店旁補給）',
+      zone: 'Mascot 機場飯店圈', distCBD: 6.4, distStay: 1.1, lat: -33.9229274, lng: 151.1858394,
+      dates: '每日 07:00–22:00', price: '超市採買',
+      transport: '55 Church Ave, Mascot NSW 2020（Mascot Station 旁，距 Mantra 機場飯店步行約 13 分鐘）',
+      desc: '01/02 入住 Mantra on Sydney Airport 後最方便的大型 Woolworths！退房飛新加坡前買最後一波澳洲伴手禮、Tim Tam、零食或隔天早餐超順路。',
+      tags: ['超市', '機場飯店旁', '伴手禮採買'],
+      budget: 'budget', nyOpen: true, suggestedDay: '01/02'
+    },
+    {
+      id: 'syd-di-kingship', cat: 'dining', name: 'Kingship Coffee Shop（Mascot 機場飯店旁咖啡）',
+      zone: 'Mascot 機場飯店圈', distCBD: 6.5, distStay: 0.9, lat: -33.9240101, lng: 151.1869513,
+      dates: '週一～五 07:00–15:00｜週六日 07:00–12:00', price: 'A$5–18',
+      transport: '1/244 Coward St, Mascot NSW 2020（距 Mantra 機場飯店步行約 11 分鐘，近 Mascot Station）',
+      desc: '離 Mantra 機場飯店很近的在地精品咖啡小店！01/02 下午入住前後或 01/03 早上搭機前散步來喝杯澳洲最後一杯 Flat White 剛剛好。',
+      tags: ['咖啡', '機場飯店旁', '早鳥營業'],
+      budget: 'cafe', nyOpen: false, suggestedDay: '01/02'
     }
   ],
   DAYS: [

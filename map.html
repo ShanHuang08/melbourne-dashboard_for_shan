@@ -11,7 +11,7 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
   <script src="./data.js?v=20261228b"></script>
-  <script src="./data-sydney.js?v=20270101c"></script>
+  <script src="./data-sydney.js?v=20270102a"></script>
   <style>
     html, body {
       height: 100%;
@@ -619,7 +619,7 @@
       const gmapUrl = state.userLoc
         ? `https://www.google.com/maps/dir/?api=1&origin=${state.userLoc.lat},${state.userLoc.lng}&destination=${dest}&travelmode=walking`
         : `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=walking`;
-      const orderTipUrl = (p.cat === 'dining' && !p.id.startsWith('si-coles-') && !p.id.startsWith('syd-di-coles-'))
+      const orderTipUrl = (p.cat === 'dining' && !p.id.startsWith('si-coles-') && !p.id.startsWith('syd-di-coles-') && !p.id.startsWith('syd-di-woolworths-'))
         ? `https://www.google.com/search?q=${encodeURIComponent(
             p.budget === 'cafe'
               ? `${cityCfg.name} ${q} 招牌咖啡推薦與澳洲英文點咖啡句子（如 Flat White / Piccolo / 換燕麥奶），今天有沒有營業`
